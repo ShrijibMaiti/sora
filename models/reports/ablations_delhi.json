@@ -1,0 +1,307 @@
+{
+ "pairs": [
+  [
+   [
+    28.595,
+    77.2388
+   ],
+   [
+    28.6131,
+    77.1985
+   ]
+  ],
+  [
+   [
+    28.556,
+    77.2374
+   ],
+   [
+    28.5206,
+    77.2343
+   ]
+  ],
+  [
+   [
+    28.6156,
+    77.2131
+   ],
+   [
+    28.5564,
+    77.2017
+   ]
+  ],
+  [
+   [
+    28.5506,
+    77.2117
+   ],
+   [
+    28.5805,
+    77.2182
+   ]
+  ],
+  [
+   [
+    28.6395,
+    77.2326
+   ],
+   [
+    28.5947,
+    77.2443
+   ]
+  ],
+  [
+   [
+    28.5458,
+    77.1946
+   ],
+   [
+    28.5935,
+    77.1876
+   ]
+  ],
+  [
+   [
+    28.5243,
+    77.2159
+   ],
+   [
+    28.5759,
+    77.24
+   ]
+  ],
+  [
+   [
+    28.5214,
+    77.1965
+   ],
+   [
+    28.603,
+    77.197
+   ]
+  ],
+  [
+   [
+    28.5643,
+    77.1852
+   ],
+   [
+    28.6196,
+    77.1943
+   ]
+  ],
+  [
+   [
+    28.5521,
+    77.2378
+   ],
+   [
+    28.5812,
+    77.2358
+   ]
+  ],
+  [
+   [
+    28.5968,
+    77.2295
+   ],
+   [
+    28.531,
+    77.2175
+   ]
+  ],
+  [
+   [
+    28.5271,
+    77.2083
+   ],
+   [
+    28.5588,
+    77.194
+   ]
+  ],
+  [
+   [
+    28.5926,
+    77.2233
+   ],
+   [
+    28.6012,
+    77.194
+   ]
+  ],
+  [
+   [
+    28.6361,
+    77.1979
+   ],
+   [
+    28.6006,
+    77.203
+   ]
+  ],
+  [
+   [
+    28.6249,
+    77.2247
+   ],
+   [
+    28.5358,
+    77.2357
+   ]
+  ],
+  [
+   [
+    28.6334,
+    77.2392
+   ],
+   [
+    28.5884,
+    77.1937
+   ]
+  ],
+  [
+   [
+    28.5431,
+    77.2407
+   ],
+   [
+    28.5863,
+    77.1958
+   ]
+  ],
+  [
+   [
+    28.6261,
+    77.2235
+   ],
+   [
+    28.5884,
+    77.2076
+   ]
+  ],
+  [
+   [
+    28.5693,
+    77.1994
+   ],
+   [
+    28.5246,
+    77.2376
+   ]
+  ],
+  [
+   [
+    28.6361,
+    77.2245
+   ],
+   [
+    28.5714,
+    77.2164
+   ]
+  ],
+  [
+   [
+    28.6247,
+    77.2057
+   ],
+   [
+    28.5908,
+    77.226
+   ]
+  ],
+  [
+   [
+    28.5626,
+    77.2161
+   ],
+   [
+    28.6118,
+    77.2396
+   ]
+  ],
+  [
+   [
+    28.6173,
+    77.1932
+   ],
+   [
+    28.5703,
+    77.2339
+   ]
+  ],
+  [
+   [
+    28.5217,
+    77.2227
+   ],
+   [
+    28.6152,
+    77.2158
+   ]
+  ]
+ ],
+ "effects": {
+  "pm25": {
+   "correction": {
+    "n": 24,
+    "median_dose_change_pct": 0.0,
+    "p90_dose_change_pct": 0.0,
+    "recommendation_changed_share": 0.0,
+    "confidence_flipped_share": 0.0
+   },
+   "network_bias": {
+    "n": 24,
+    "median_dose_change_pct": 1.4,
+    "p90_dose_change_pct": 2.0,
+    "recommendation_changed_share": 0.0,
+    "confidence_flipped_share": 0.0
+   },
+   "station_layer": {
+    "n": 24,
+    "median_dose_change_pct": 7.8,
+    "p90_dose_change_pct": 21.4,
+    "recommendation_changed_share": 0.375,
+    "confidence_flipped_share": 0.083
+   },
+   "indoor_dynamic": {
+    "n": 24,
+    "median_dose_change_pct": 10.1,
+    "p90_dose_change_pct": 11.8,
+    "recommendation_changed_share": 0.042,
+    "confidence_flipped_share": 0.083
+   }
+  },
+  "no2": {
+   "correction": {
+    "n": 24,
+    "median_dose_change_pct": 16.3,
+    "p90_dose_change_pct": 37.0,
+    "recommendation_changed_share": 0.542,
+    "confidence_flipped_share": 0.167
+   },
+   "network_bias": {
+    "n": 24,
+    "median_dose_change_pct": 0.0,
+    "p90_dose_change_pct": 0.0,
+    "recommendation_changed_share": 0.0,
+    "confidence_flipped_share": 0.0
+   },
+   "station_layer": {
+    "n": 24,
+    "median_dose_change_pct": 4.2,
+    "p90_dose_change_pct": 9.5,
+    "recommendation_changed_share": 0.5,
+    "confidence_flipped_share": 0.083
+   },
+   "indoor_dynamic": {
+    "n": 24,
+    "median_dose_change_pct": 2.7,
+    "p90_dose_change_pct": 5.8,
+    "recommendation_changed_share": 0.0,
+    "confidence_flipped_share": 0.125
+   }
+  }
+ },
+ "when": "2026-11-29 10:40 UTC"
+}

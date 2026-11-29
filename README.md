@@ -31,9 +31,22 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 | Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals) and suggestions for your saved trip (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
 | Ops | One process serves API + app, gzip, security headers (CSP with hashed inline script, no framing), per-IP rate limits, `/api/health`, `/api/metrics` (Prometheus), Docker image. CI runs backend tests, the web build, the Docker build, and the browser smoke and accessibility tests on synthetic data (`SORA_FAKE_DATA=1`). |
 
+**Evaluation (Delhi, notebook 06, `sora/eval/`, report `models/reports/evaluation_delhi.json`).** One task for every model: forecast each station's reading 1–72 h ahead from what is known at issue time (station readings 4 h late), test months Aug 24 – Nov 22, 2026.
+
+| MAE at the stations, 1 h / 24 h / 72 h | PM2.5 µg/m³ | NO₂ µg/m³ | CO mg/m³ |
+|---|---|---|---|
+| Persistence (B0) | 33.9 / 42.0 / 51.3 | 15.7 / 16.7 / 18.2 | 0.64 / 0.70 / 0.76 |
+| Raw CAMS (B6) | 44.2 / 44.3 / 44.5 | 24.8 / 24.8 / 24.7 | 0.70 / 0.70 / 0.70 |
+| Best station-history model (LSTM per station, B3) | 26.0 / 29.7 / 34.8 | 10.3 / 11.9 / 13.3 | 0.38 / 0.44 / 0.48 |
+| **Sora as served** (correction + network bias + station layer) | 27.9 / 31.0 / 34.0 | 12.1 / 12.7 / 13.3 | 0.44 / 0.47 / 0.51 |
+
+Sora as served beats raw CAMS at every lead for all six pollutants (24–78%) and beats persistence, climatology and a seasonal AR. **At the stations themselves**, models fed each station's own history (XGBoost, LSTM, a station graph network) are 3–17% better at short leads (O₃: 40–76%, where Sora has no live layer); Sora catches up by 72 h. Sora needs a value everywhere, not just at 40 stations, so these are not drop-in replacements; carrying the LSTM's skill into the station layer is Wave 2 work. Long leads flatter every model that reads the CAMS and weather for the target hour: the archives hold near-analysis values, not 72 h-old forecasts, so the served ranges keep widening past 24 h. Layers switched off one at a time: the correction is worth 6–13% for PM2.5 and 23–68% for the other pollutants; the network bias 5–10% for PM up to 24 h, nothing by 72 h; the station layer 9–30% up to 24 h (measured at the stations it learns from, its best case; O₃ has none).
+
+Calibration (test months, at the stations): served 90% map ranges cover 90–93% up to 24 h (CO 86%, SO₂ 89%); re-fitting them per lead did not help, so they are unchanged. The production sampler was re-checked end to end and fixed: it now draws lopsided bands from p05 and p95 and lets each place's error fade hour to hour (measured, `rho_local`). 90% dose ranges now cover 86–92% (CO was 61%), and "chance it's lower" between now and 3 h later is honest (ECE 0.04–0.07, was 0.09–0.21; between two places 0.02–0.09). Corrected ranges are applied in the log1p space they were measured in. Travel mode on GeoLife, unseen people: exposure factor off by 18% with the model vs 32% with the old speed rule. Planner ablations on 24 real Delhi trips (`models/reports/ablations_delhi.json`): the station layer changes the recommended option in 38% of PM2.5 plans and 50% of NO₂ plans, the NO₂ correction in 54%; the dynamic indoor model moves doses 3–10% but rarely changes the advice.
+
 Research layer (T1), built and evaluated, not used: a Fourier Neural Operator (`sora/operator/`, notebook 05, no API keys: CAMS + ERA5 on a 9 × 10 grid around Delhi from Open-Meteo, plus a toy physics simulator `sora/sim/toy_mixed_layer.py`). It emulates CAMS's evolution better than persistence at every lead (3 h: 7.7 vs 10.7 µg/m³, 72 h: 20.2 vs 27.6), but moving today's station correction downwind lost to Sora's decaying correction (24 h: 42.4 vs 37.2): CAMS's error over Delhi is a persistent bias, not a passing plume. Scores in `models/delhi/operator.meta.json`.
 
-Placeholders (empty files in the tree below): physics constraints, street GNN, generative uncertainty, the other simulators (WRF-Chem, R-LINE, PALM), personal twin.
+Placeholders (empty files in the tree below): physics constraints, street GNN, GP and generative samplers, Sobol sensitivities, the other simulators (WRF-Chem, R-LINE, PALM), personal twin.
 
 Shortcuts the answers state in their caveats: fixed microenvironment, near-road, indoor and speed priors instead of
 fitted values and live traffic; one travel-time spread per mode; metro at typical speeds and waits, not the timetable; field uncertainty
@@ -124,7 +137,7 @@ sora/
 │
 ├── configs/                          placeholders for the ML work (cities live in sora/config.py)
 │   ├── sim/wrfchem_namelist.template · ensemble.yaml                                           §17.4, §34.2  T1
-│   └── experiments/{baselines,operator,ablations}.yaml                                         §35–36
+│   └── experiments/operator.yaml                                                               §35
 │
 ├── sora/                             ── backend + ML (Python) ──
 │   ├── config.py                     ● cities, featured places, example trip/day, constants   §3.3
@@ -139,7 +152,8 @@ sora/
 │   │   ├── qc.py                     ● range / stuck / spike checks                             §12.4  T0
 │   │   ├── osm.py                    ● road network, place names, metro lines (Overpass)        T0
 │   │   ├── fires.py                  ● FIRMS active fires                                       §11.3
-│   │   ├── cpcb.py · era5.py · cams.py · satellite.py · buildings.py · traffic.py              T1
+│   │   ├── training.py               ● CPCB years, OpenAQ recent months, CAMS/ERA5 history (notebook 01)
+│   │   ├── satellite.py · buildings.py · traffic.py                                            T1
 │   │   └── inventories.py · campaign.py                                                        T1
 │   │
 │   ├── fusion/                       L2 obs_operators.py · errors.py · lowcost_calibration.py  §12.3  T1
@@ -154,14 +168,15 @@ sora/
 │   │   ├── forecast.py               ● 0–72 h fields, six pollutants (CAMS, L3), cache, backoff  §18
 │   │   ├── correction.py · train_correction.py · live_check.py · recent_bias.py  ● CAMS correction + network bias §43
 │   │   ├── point_layers.py · lur.py   ● station layer and street layer for the planner's doses   §15.2
-│   │   └── correction.py · downscale_lur.py · aqi.py        station ML, LUR, NAQI             T0
+│   │   └── aqi.py                    NAQI
 │   │
-│   ├── physics/ · operator/ · gnn/   L4 physics layer, neural operator, street GNN             §14–17  T1/T2
+│   ├── physics/ · operator/          L4 physics layer, neural operator (notebook 05, off)      §14–17  T1/T2
 │   ├── sim/                          Layer-A simulators                                        §11.8   T1/T2
 │   │
 │   ├── uncertainty/                  L6                                                        §19
-│   │   ├── ensemble.py               ● joint field samples for paired comparisons (fixed prior)
-│   │   └── gp_sampler.py · generative.py · conformal.py · coverage.py · calibration.py · sobol.py
+│   │   ├── ensemble.py               ● joint field samples: lopsided bands, city + local error with measured memory
+│   │   ├── conformal.py · coverage.py · calibration.py  ● ranges, coverage, CRPS, reliability, ECE
+│   │   └── gp_sampler.py · generative.py · sobol.py
 │   │
 │   ├── events/                       abnormal episodes                                         §30
 │   │   ├── detect.py                 ● stagnation, rain, upwind-smoke alerts from forecasts
@@ -176,8 +191,7 @@ sora/
 │   │   ├── microenv.py               ● modes, buildings, breathing rates, near-road priors
 │   │   ├── dose.py                   ● inhaled dose on samples, indoor dwell
 │   │   ├── indoor.py                 ● dynamic mass-balance indoor model (lag, F_inf)
-│   │   ├── attribution.py            ● dose by indoor time, walking, named road
-│   │   └── ventilation.py
+│   │   └── attribution.py            ● dose by indoor time, walking, named road
 │   │
 │   ├── decision/                     L9                                                        §23–26, §31
 │   │   ├── routing.py                ● route × departure planning (/api/plan)
@@ -185,14 +199,15 @@ sora/
 │   │   ├── counterfactual.py         ● what-if engine (/api/counterfactual)
 │   │   ├── confidence.py             ● paired P(improvement), bands, "not reliably different"
 │   │   ├── risk.py                   ● risk-aware dose (mean + CVaR)
-│   │   ├── voi.py                    ● robustness margin of a recommendation
-│   │   └── departure.py · pareto.py  (front lives in routing.py)
+│   │   └── voi.py                    ● robustness margin of a recommendation (Pareto front lives in routing.py)
 │   │
 │   ├── assistant/                    L10                                                       §28–29
 │   │   ├── explain.py                ● template explanations and caveats
-│   │   └── proactive.py · nl_interface.py
+│   │   └── nl_interface.py
 │   ├── personal/                     L11 personal twin                                         §27
-│   ├── baselines/ · eval/            B0–B3, metrics, splits, ablations                         §34–37
+│   ├── baselines/                    ● persistence, climatology, seasonal AR, XGBoost, LSTM     §35
+│   ├── gnn/                          ● station graph network (B4) + shared sequence trainer; street_gnn.py placeholder
+│   ├── eval/                         ● splits, metrics, benchmark panel, calibration study, ablations  §34–37
 │   │
 │   └── api/                          FastAPI                                                   §41.2
 │       ├── main.py                   ● app, errors, /health, /metrics, serves web/dist, pipeline + push loops
@@ -203,11 +218,12 @@ sora/
 ├── scripts/
 │   ├── smoke.py                      ● end-to-end browser check: every screen, offline mode
 │   ├── a11y.py                       ● WCAG 2.1 AA audit (axe-core), dark/light, desktop/phone
-│   └── build_city.py · run_simulations.py · train_operator.py · train_street_gnn.py · run_baselines.py · run_ablations.py
+│   └── build_city.py · run_simulations.py · train_operator.py · train_street_gnn.py
 │
 ├── tests/                            ● synthetic data (sora/fake.py), no network
 │   ├── conftest.py · test_api.py · test_decision.py · test_pipeline.py · test_places.py · test_dose.py · test_ops.py
-│   └── test_{qc,aqi,physics,operator,uncertainty}.py   placeholders
+│   ├── test_eval.py · test_uncertainty.py · test_ablations.py   benchmark, calibration, ablations
+│   └── test_{qc,aqi,physics,operator}.py   placeholders
 │
 └── web/                              ── Frontend (Vite + React 18 + TypeScript + Leaflet) ──
     ├── package.json · tsconfig.json · vite.config.ts · index.html · scripts/spa-routes.mjs · scripts/make_icons.py

@@ -144,8 +144,10 @@
   "q95_cal": 1.0243
  },
  "error_structure": {
-  "share_city": 0.051,
-  "rho_h": 0.861
+  "share_city": 0.067,
+  "rho_h": 0.85,
+  "rho_local": 0.875,
+  "measured_on": "field as served (correction + network bias), lead 1 h, cal months (notebooks/06)"
  },
  "top_features": [
   "cams_so2",

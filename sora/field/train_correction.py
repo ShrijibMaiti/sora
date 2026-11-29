@@ -21,9 +21,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..eval.metrics import gain, metrics  # noqa: F401  (re-exported: notebooks and older scripts use tc.*)
+from ..eval.splits import part, splits_for  # noqa: F401
 from .correction import features
 
-TEST_DAYS, CAL_DAYS, ES_DAYS = 91, 122, 91
 PARAMS = dict(learning_rate=0.05, max_depth=7, min_child_weight=50, subsample=0.8, colsample_bytree=0.8,
               reg_lambda=1.0, tree_method="hist", max_bin=256)
 MAX_TREES, EARLY_STOP = 1500, 100
@@ -32,41 +33,6 @@ HALF_LIFE_DAYS = 365  # a row's training weight halves per year of age: CAMS's e
 GATE = {"test_mae_gain": 0.10, "lso_mae_gain": 0.05}  # use the model only if it beats raw CAMS by this much
 BIAS_GATE = 0.03  # recent-bias adjustment: ≥3% better at 1 h ahead and no lead worse than without it
 LSO_FOLDS = 4
-
-
-def splits_for(df: pd.DataFrame) -> dict:
-    """{name: (from, to)} as ISO dates, counted back from the newest row."""
-    end = df.time.max().normalize() + pd.Timedelta(days=1)
-    t = end - pd.Timedelta(days=TEST_DAYS)
-    c = t - pd.Timedelta(days=CAL_DAYS)
-    e = c - pd.Timedelta(days=ES_DAYS)
-    d = lambda x: f"{x:%Y-%m-%d}"
-    return {"train": (None, d(e)), "es": (d(e), d(c)), "cal": (d(c), d(t)), "test": (d(t), None)}
-
-
-def part(df: pd.DataFrame, name: str, splits: dict) -> np.ndarray:
-    lo, hi = splits[name]
-    m = np.ones(len(df), bool)
-    if lo:
-        m &= (df.time >= pd.Timestamp(lo, tz="UTC")).to_numpy()
-    if hi:
-        m &= (df.time < pd.Timestamp(hi, tz="UTC")).to_numpy()
-    return m
-
-
-def metrics(obs, pred) -> dict:
-    obs, pred = np.asarray(obs, float), np.asarray(pred, float)
-    ok = np.isfinite(obs) & np.isfinite(pred)
-    o, p = obs[ok], pred[ok]
-    if len(o) < 50:
-        return {"n": int(len(o))}
-    return {"n": int(len(o)), "mae": round(float(np.abs(p - o).mean()), 3),
-            "rmse": round(float(np.sqrt(((p - o) ** 2).mean())), 3), "bias": round(float((p - o).mean()), 3),
-            "corr": round(float(np.corrcoef(o, p)[0, 1]), 3)}
-
-
-def gain(model: dict, ref: dict) -> float | None:
-    return round(1 - model["mae"] / ref["mae"], 3) if "mae" in model and "mae" in ref else None
 
 
 def weights(df: pd.DataFrame) -> np.ndarray:
@@ -99,21 +65,32 @@ def baselines(df: pd.DataFrame, p: str, sp: dict) -> dict:
 
 def error_structure(df: pd.DataFrame, resid: np.ndarray) -> dict:
     """How the log errors hang together, for the ensemble sampler (uncertainty/ensemble.py): the share of error
-    variance common to all stations at an hour, and the hour-to-hour correlation of that city-wide part."""
+    variance common to all stations at an hour, and the hour-to-hour correlations of the city-wide part and of each
+    station's own part."""
     piv = pd.DataFrame({"time": df.time.to_numpy(), "station": df.station.to_numpy(), "r": resid}).dropna() \
             .pivot_table(index="time", columns="station", values="r")
     C = piv.corr(min_periods=500).to_numpy()
     share = float(np.nanmean(C[np.triu_indices_from(C, 1)]))
-    city = piv[piv.notna().sum(axis=1) >= min(10, piv.shape[1])].mean(axis=1)
-    rho = np.nan
+    busy = piv[piv.notna().sum(axis=1) >= min(10, piv.shape[1])]
+    city = busy.mean(axis=1)
+    rho = rho_local = np.nan
     for k in (1, 2, 3, 6):  # finest spacing with enough pairs, converted to a per-hour correlation
         pair = pd.concat([city, city.shift(freq=pd.Timedelta(hours=k))], axis=1, sort=True).dropna()
         if len(pair) >= 100:
             rho = max(float(pair.corr().iloc[0, 1]), 0.0) ** (1 / k)
             break
-    share = 0.7 if not np.isfinite(share) else share  # the sampler's prior when it can't be measured
+    local = busy.sub(city, axis=0)  # each station's own part of the error
+    for k in (1, 2, 3, 6):
+        a, b = local.to_numpy(), local.shift(freq=pd.Timedelta(hours=k)).reindex(local.index).to_numpy()
+        ok = np.isfinite(a) & np.isfinite(b)
+        if ok.sum() >= 100:
+            rho_local = max(float(np.corrcoef(a[ok], b[ok])[0, 1]), 0.0) ** (1 / k)
+            break
+    share = 0.7 if not np.isfinite(share) else share  # the sampler's priors when it can't be measured
     rho = 0.95 if not np.isfinite(rho) else rho
-    return {"share_city": round(min(max(share, 0.05), 0.95), 3), "rho_h": round(min(max(rho, 0.0), 0.99), 3)}
+    rho_local = 0.9 if not np.isfinite(rho_local) else rho_local
+    return {"share_city": round(min(max(share, 0.05), 0.95), 3), "rho_h": round(min(max(rho, 0.0), 0.99), 3),
+            "rho_local": round(min(max(rho_local, 0.0), 0.99), 3)}
 
 
 LAG_H = 4                       # station readings reach OpenAQ ~3–4 h late (measured Nov 2026; older metas used 2)

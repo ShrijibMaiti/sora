@@ -118,7 +118,7 @@ def apply(city: str, times, lats, lons, cams: dict, met: dict) -> dict:
 
     cams: {pollutant: (T, ny, nx) CAMS in contract units}; met: {MET variable: (T, ny*nx)}.
     Returns {pollutant: (median (T, ny, nx), q05, q95, meta)} for the pollutants with a usable model; q05/q95 are
-    log-space residual quantiles: p05 = median·e^q05, p95 = median·e^q95.
+    log1p-space residual quantiles: p05 = expm1(log1p(median) + q05), likewise p95.
     """
     models = load(city)
     todo = [p for p in models if p in cams]

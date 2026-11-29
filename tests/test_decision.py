@@ -133,8 +133,13 @@ def test_planning_other_pollutants(monkeypatch):
 
 
 def test_flat_field_is_not_reliably_different(monkeypatch):
+    """Flat air, the same kind of building at both ends, no rush-hour boundary in the window: nothing to choose.
+    (Each of those, when present, makes a real difference: leaving earlier from a ventilated home to a sealed office
+    means more of the window in cleaner indoor air; leaving outside the rush means fewer minutes in traffic.)"""
     monkeypatch.setattr(openmeteo, "fetch_points", fake_points(pm=lambda h: np.full_like(h, 100.0)))
-    p = client.post("/api/plan", json=plan_body()).json()
+    dep_h = (8 - t0().hour) % 24 or 24  # 08:00 UTC = 13:30 IST ± 1 h: no rush
+    same = dict(origin_building="naturally_ventilated", dest_building="naturally_ventilated")
+    p = client.post("/api/plan", json=plan_body(dep_h=dep_h, **same)).json()
     assert not p["reliable"] and "not reliably different" in p["explanation"][0]
 
 

@@ -1,0 +1,7738 @@
+{
+ "benchmark": {
+  "pm25": {
+   "1h": {
+    "persistence": {
+     "n": 24478,
+     "mae": 33.859,
+     "rmse": 58.78,
+     "bias": 0.068,
+     "corr": 0.756
+    },
+    "climatology": {
+     "n": 24661,
+     "mae": 42.373,
+     "rmse": 61.389,
+     "bias": 10.335,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 24661,
+     "mae": 28.697,
+     "rmse": 47.86,
+     "bias": -6.131,
+     "corr": 0.821
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24661,
+     "mae": 26.03,
+     "rmse": 44.125,
+     "bias": -2.554,
+     "corr": 0.848
+    },
+    "LSTM per station (B3)": {
+     "n": 24661,
+     "mae": 25.965,
+     "rmse": 44.762,
+     "bias": -5.509,
+     "corr": 0.845
+    },
+    "station graph network (B4)": {
+     "n": 24661,
+     "mae": 26.689,
+     "rmse": 47.067,
+     "bias": -7.987,
+     "corr": 0.833
+    },
+    "raw CAMS (B6)": {
+     "n": 24661,
+     "mae": 44.184,
+     "rmse": 70.04,
+     "bias": -5.137,
+     "corr": 0.54
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24661,
+     "mae": 29.762,
+     "rmse": 50.505,
+     "bias": -4.402,
+     "corr": 0.798
+    },
+    "Sora: correction only": {
+     "n": 24661,
+     "mae": 35.72,
+     "rmse": 56.961,
+     "bias": 4.844,
+     "corr": 0.755
+    },
+    "Sora: correction + network bias": {
+     "n": 24661,
+     "mae": 32.141,
+     "rmse": 51.717,
+     "bias": -4.18,
+     "corr": 0.788
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24661,
+     "mae": 27.921,
+     "rmse": 45.688,
+     "bias": -3.13,
+     "corr": 0.839
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 24389,
+     "mae": 38.908,
+     "rmse": 66.323,
+     "bias": 0.246,
+     "corr": 0.692
+    },
+    "climatology": {
+     "n": 24635,
+     "mae": 42.368,
+     "rmse": 61.393,
+     "bias": 10.381,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 24635,
+     "mae": 30.664,
+     "rmse": 50.492,
+     "bias": -7.065,
+     "corr": 0.8
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24635,
+     "mae": 26.59,
+     "rmse": 44.954,
+     "bias": -3.669,
+     "corr": 0.842
+    },
+    "LSTM per station (B3)": {
+     "n": 24635,
+     "mae": 26.793,
+     "rmse": 45.87,
+     "bias": -5.906,
+     "corr": 0.837
+    },
+    "station graph network (B4)": {
+     "n": 24635,
+     "mae": 27.494,
+     "rmse": 48.211,
+     "bias": -8.769,
+     "corr": 0.826
+    },
+    "raw CAMS (B6)": {
+     "n": 24635,
+     "mae": 44.204,
+     "rmse": 70.067,
+     "bias": -5.139,
+     "corr": 0.54
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24635,
+     "mae": 30.838,
+     "rmse": 52.154,
+     "bias": -4.317,
+     "corr": 0.783
+    },
+    "Sora: correction only": {
+     "n": 24635,
+     "mae": 35.716,
+     "rmse": 56.968,
+     "bias": 4.89,
+     "corr": 0.755
+    },
+    "Sora: correction + network bias": {
+     "n": 24635,
+     "mae": 32.443,
+     "rmse": 52.116,
+     "bias": -3.764,
+     "corr": 0.785
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24635,
+     "mae": 28.377,
+     "rmse": 46.354,
+     "bias": -2.698,
+     "corr": 0.834
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 24305,
+     "mae": 43.105,
+     "rmse": 72.493,
+     "bias": 0.11,
+     "corr": 0.635
+    },
+    "climatology": {
+     "n": 24598,
+     "mae": 42.384,
+     "rmse": 61.415,
+     "bias": 10.421,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 24598,
+     "mae": 31.033,
+     "rmse": 50.639,
+     "bias": -7.102,
+     "corr": 0.799
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24598,
+     "mae": 27.025,
+     "rmse": 45.486,
+     "bias": -4.78,
+     "corr": 0.839
+    },
+    "LSTM per station (B3)": {
+     "n": 24598,
+     "mae": 27.484,
+     "rmse": 46.687,
+     "bias": -6.313,
+     "corr": 0.831
+    },
+    "station graph network (B4)": {
+     "n": 24598,
+     "mae": 28.207,
+     "rmse": 48.977,
+     "bias": -9.515,
+     "corr": 0.824
+    },
+    "raw CAMS (B6)": {
+     "n": 24598,
+     "mae": 44.244,
+     "rmse": 70.113,
+     "bias": -5.149,
+     "corr": 0.54
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24598,
+     "mae": 31.818,
+     "rmse": 53.761,
+     "bias": -4.289,
+     "corr": 0.768
+    },
+    "Sora: correction only": {
+     "n": 24598,
+     "mae": 35.744,
+     "rmse": 57.001,
+     "bias": 4.916,
+     "corr": 0.755
+    },
+    "Sora: correction + network bias": {
+     "n": 24598,
+     "mae": 32.773,
+     "rmse": 52.632,
+     "bias": -3.18,
+     "corr": 0.781
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24598,
+     "mae": 28.879,
+     "rmse": 47.097,
+     "bias": -2.109,
+     "corr": 0.83
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 24189,
+     "mae": 44.257,
+     "rmse": 74.376,
+     "bias": -0.814,
+     "corr": 0.612
+    },
+    "climatology": {
+     "n": 24529,
+     "mae": 42.442,
+     "rmse": 61.467,
+     "bias": 10.417,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 24529,
+     "mae": 32.685,
+     "rmse": 52.685,
+     "bias": -7.248,
+     "corr": 0.779
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24529,
+     "mae": 28.951,
+     "rmse": 48.194,
+     "bias": -5.719,
+     "corr": 0.818
+    },
+    "LSTM per station (B3)": {
+     "n": 24529,
+     "mae": 28.427,
+     "rmse": 47.554,
+     "bias": -6.296,
+     "corr": 0.824
+    },
+    "station graph network (B4)": {
+     "n": 24529,
+     "mae": 28.633,
+     "rmse": 48.818,
+     "bias": -8.557,
+     "corr": 0.821
+    },
+    "raw CAMS (B6)": {
+     "n": 24529,
+     "mae": 44.283,
+     "rmse": 70.19,
+     "bias": -5.245,
+     "corr": 0.54
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24529,
+     "mae": 32.24,
+     "rmse": 54.438,
+     "bias": -4.556,
+     "corr": 0.761
+    },
+    "Sora: correction only": {
+     "n": 24529,
+     "mae": 35.792,
+     "rmse": 57.07,
+     "bias": 4.889,
+     "corr": 0.755
+    },
+    "Sora: correction + network bias": {
+     "n": 24529,
+     "mae": 33.153,
+     "rmse": 53.207,
+     "bias": -2.157,
+     "corr": 0.778
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24529,
+     "mae": 29.443,
+     "rmse": 47.801,
+     "bias": -1.072,
+     "corr": 0.826
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 23790,
+     "mae": 42.029,
+     "rmse": 70.439,
+     "bias": -0.804,
+     "corr": 0.663
+    },
+    "climatology": {
+     "n": 24385,
+     "mae": 42.504,
+     "rmse": 61.558,
+     "bias": 10.567,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 24385,
+     "mae": 36.757,
+     "rmse": 57.085,
+     "bias": -8.069,
+     "corr": 0.735
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24385,
+     "mae": 30.611,
+     "rmse": 50.157,
+     "bias": -4.993,
+     "corr": 0.801
+    },
+    "LSTM per station (B3)": {
+     "n": 24385,
+     "mae": 29.705,
+     "rmse": 48.837,
+     "bias": -7.085,
+     "corr": 0.815
+    },
+    "station graph network (B4)": {
+     "n": 24385,
+     "mae": 29.904,
+     "rmse": 49.818,
+     "bias": -8.035,
+     "corr": 0.811
+    },
+    "raw CAMS (B6)": {
+     "n": 24385,
+     "mae": 44.32,
+     "rmse": 70.307,
+     "bias": -5.431,
+     "corr": 0.54
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24385,
+     "mae": 34.012,
+     "rmse": 55.464,
+     "bias": -5.347,
+     "corr": 0.749
+    },
+    "Sora: correction only": {
+     "n": 24385,
+     "mae": 35.879,
+     "rmse": 57.194,
+     "bias": 5.015,
+     "corr": 0.755
+    },
+    "Sora: correction + network bias": {
+     "n": 24385,
+     "mae": 34.205,
+     "rmse": 54.439,
+     "bias": -0.293,
+     "corr": 0.769
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24385,
+     "mae": 31.026,
+     "rmse": 49.851,
+     "bias": 0.836,
+     "corr": 0.813
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 23023,
+     "mae": 48.14,
+     "rmse": 76.33,
+     "bias": -1.739,
+     "corr": 0.611
+    },
+    "climatology": {
+     "n": 24108,
+     "mae": 42.721,
+     "rmse": 61.777,
+     "bias": 10.698,
+     "corr": 0.709
+    },
+    "seasonal AR (B1)": {
+     "n": 24108,
+     "mae": 42.983,
+     "rmse": 64.262,
+     "bias": -9.018,
+     "corr": 0.649
+    },
+    "XGBoost with station history (B2)": {
+     "n": 24108,
+     "mae": 33.267,
+     "rmse": 53.9,
+     "bias": -6.35,
+     "corr": 0.769
+    },
+    "LSTM per station (B3)": {
+     "n": 24108,
+     "mae": 33.129,
+     "rmse": 53.69,
+     "bias": -7.658,
+     "corr": 0.772
+    },
+    "station graph network (B4)": {
+     "n": 24108,
+     "mae": 33.095,
+     "rmse": 53.951,
+     "bias": -6.233,
+     "corr": 0.768
+    },
+    "raw CAMS (B6)": {
+     "n": 24108,
+     "mae": 44.33,
+     "rmse": 70.492,
+     "bias": -5.961,
+     "corr": 0.542
+    },
+    "CAMS + network bias + station layer": {
+     "n": 24108,
+     "mae": 37.245,
+     "rmse": 60.104,
+     "bias": -5.562,
+     "corr": 0.698
+    },
+    "Sora: correction only": {
+     "n": 24108,
+     "mae": 36.139,
+     "rmse": 57.495,
+     "bias": 5.013,
+     "corr": 0.754
+    },
+    "Sora: correction + network bias": {
+     "n": 24108,
+     "mae": 35.644,
+     "rmse": 56.542,
+     "bias": 2.054,
+     "corr": 0.757
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 24108,
+     "mae": 33.033,
+     "rmse": 52.52,
+     "bias": 3.254,
+     "corr": 0.799
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 22568,
+     "mae": 51.306,
+     "rmse": 79.953,
+     "bias": -3.631,
+     "corr": 0.579
+    },
+    "climatology": {
+     "n": 23818,
+     "mae": 42.819,
+     "rmse": 61.963,
+     "bias": 11.06,
+     "corr": 0.71
+    },
+    "seasonal AR (B1)": {
+     "n": 23818,
+     "mae": 46.064,
+     "rmse": 68.564,
+     "bias": -8.702,
+     "corr": 0.591
+    },
+    "XGBoost with station history (B2)": {
+     "n": 23818,
+     "mae": 35.262,
+     "rmse": 57.337,
+     "bias": -7.044,
+     "corr": 0.739
+    },
+    "LSTM per station (B3)": {
+     "n": 23818,
+     "mae": 34.788,
+     "rmse": 56.584,
+     "bias": -7.81,
+     "corr": 0.745
+    },
+    "station graph network (B4)": {
+     "n": 23818,
+     "mae": 35.085,
+     "rmse": 56.299,
+     "bias": -3.409,
+     "corr": 0.743
+    },
+    "raw CAMS (B6)": {
+     "n": 23818,
+     "mae": 44.467,
+     "rmse": 70.795,
+     "bias": -6.366,
+     "corr": 0.543
+    },
+    "CAMS + network bias + station layer": {
+     "n": 23818,
+     "mae": 39.155,
+     "rmse": 62.525,
+     "bias": -5.572,
+     "corr": 0.671
+    },
+    "Sora: correction only": {
+     "n": 23818,
+     "mae": 36.352,
+     "rmse": 57.774,
+     "bias": 5.238,
+     "corr": 0.753
+    },
+    "Sora: correction + network bias": {
+     "n": 23818,
+     "mae": 36.238,
+     "rmse": 57.492,
+     "bias": 3.598,
+     "corr": 0.754
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 23818,
+     "mae": 33.995,
+     "rmse": 53.912,
+     "bias": 4.869,
+     "corr": 0.794
+    }
+   }
+  },
+  "pm10": {
+   "1h": {
+    "persistence": {
+     "n": 33611,
+     "mae": 65.735,
+     "rmse": 99.524,
+     "bias": 0.435,
+     "corr": 0.721
+    },
+    "climatology": {
+     "n": 33848,
+     "mae": 73.77,
+     "rmse": 102.441,
+     "bias": -0.78,
+     "corr": 0.657
+    },
+    "seasonal AR (B1)": {
+     "n": 33848,
+     "mae": 56.415,
+     "rmse": 98.058,
+     "bias": -12.519,
+     "corr": 0.693
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33848,
+     "mae": 50.689,
+     "rmse": 76.451,
+     "bias": -15.953,
+     "corr": 0.824
+    },
+    "LSTM per station (B3)": {
+     "n": 33848,
+     "mae": 49.601,
+     "rmse": 75.257,
+     "bias": -16.439,
+     "corr": 0.832
+    },
+    "station graph network (B4)": {
+     "n": 33848,
+     "mae": 52.14,
+     "rmse": 78.775,
+     "bias": -10.081,
+     "corr": 0.807
+    },
+    "raw CAMS (B6)": {
+     "n": 33848,
+     "mae": 116.112,
+     "rmse": 184.065,
+     "bias": -13.631,
+     "corr": 0.195
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33848,
+     "mae": 78.081,
+     "rmse": 123.915,
+     "bias": 1.369,
+     "corr": 0.587
+    },
+    "Sora: correction only": {
+     "n": 33848,
+     "mae": 64.53,
+     "rmse": 95.303,
+     "bias": -15.74,
+     "corr": 0.715
+    },
+    "Sora: correction + network bias": {
+     "n": 33848,
+     "mae": 59.481,
+     "rmse": 89.513,
+     "bias": -10.431,
+     "corr": 0.747
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33848,
+     "mae": 51.299,
+     "rmse": 76.203,
+     "bias": -10.03,
+     "corr": 0.82
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 33489,
+     "mae": 73.483,
+     "rmse": 109.974,
+     "bias": 0.862,
+     "corr": 0.663
+    },
+    "climatology": {
+     "n": 33812,
+     "mae": 73.756,
+     "rmse": 102.446,
+     "bias": -0.691,
+     "corr": 0.657
+    },
+    "seasonal AR (B1)": {
+     "n": 33812,
+     "mae": 59.679,
+     "rmse": 88.691,
+     "bias": -14.461,
+     "corr": 0.749
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33812,
+     "mae": 51.904,
+     "rmse": 78.134,
+     "bias": -16.86,
+     "corr": 0.816
+    },
+    "LSTM per station (B3)": {
+     "n": 33812,
+     "mae": 51.02,
+     "rmse": 76.948,
+     "bias": -16.51,
+     "corr": 0.823
+    },
+    "station graph network (B4)": {
+     "n": 33812,
+     "mae": 53.386,
+     "rmse": 80.182,
+     "bias": -10.622,
+     "corr": 0.799
+    },
+    "raw CAMS (B6)": {
+     "n": 33812,
+     "mae": 116.164,
+     "rmse": 184.14,
+     "bias": -13.581,
+     "corr": 0.195
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33812,
+     "mae": 81.217,
+     "rmse": 131.976,
+     "bias": 1.488,
+     "corr": 0.548
+    },
+    "Sora: correction only": {
+     "n": 33812,
+     "mae": 64.488,
+     "rmse": 95.273,
+     "bias": -15.645,
+     "corr": 0.715
+    },
+    "Sora: correction + network bias": {
+     "n": 33812,
+     "mae": 59.997,
+     "rmse": 90.097,
+     "bias": -10.955,
+     "corr": 0.743
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33812,
+     "mae": 52.127,
+     "rmse": 77.363,
+     "bias": -10.585,
+     "corr": 0.815
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 33372,
+     "mae": 78.144,
+     "rmse": 116.402,
+     "bias": 1.233,
+     "corr": 0.628
+    },
+    "climatology": {
+     "n": 33759,
+     "mae": 73.739,
+     "rmse": 102.437,
+     "bias": -0.564,
+     "corr": 0.657
+    },
+    "seasonal AR (B1)": {
+     "n": 33759,
+     "mae": 59.956,
+     "rmse": 88.733,
+     "bias": -15.044,
+     "corr": 0.75
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33759,
+     "mae": 52.388,
+     "rmse": 78.896,
+     "bias": -20.54,
+     "corr": 0.817
+    },
+    "LSTM per station (B3)": {
+     "n": 33759,
+     "mae": 52.171,
+     "rmse": 78.253,
+     "bias": -16.7,
+     "corr": 0.816
+    },
+    "station graph network (B4)": {
+     "n": 33759,
+     "mae": 54.233,
+     "rmse": 80.954,
+     "bias": -11.254,
+     "corr": 0.795
+    },
+    "raw CAMS (B6)": {
+     "n": 33759,
+     "mae": 116.241,
+     "rmse": 184.242,
+     "bias": -13.501,
+     "corr": 0.195
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33759,
+     "mae": 83.694,
+     "rmse": 138.469,
+     "bias": 0.713,
+     "corr": 0.513
+    },
+    "Sora: correction only": {
+     "n": 33759,
+     "mae": 64.479,
+     "rmse": 95.265,
+     "bias": -15.562,
+     "corr": 0.716
+    },
+    "Sora: correction + network bias": {
+     "n": 33759,
+     "mae": 60.626,
+     "rmse": 90.878,
+     "bias": -11.618,
+     "corr": 0.739
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33759,
+     "mae": 53.021,
+     "rmse": 78.622,
+     "bias": -11.288,
+     "corr": 0.809
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 33211,
+     "mae": 81.203,
+     "rmse": 120.991,
+     "bias": 0.716,
+     "corr": 0.596
+    },
+    "climatology": {
+     "n": 33664,
+     "mae": 73.833,
+     "rmse": 102.533,
+     "bias": -0.646,
+     "corr": 0.657
+    },
+    "seasonal AR (B1)": {
+     "n": 33664,
+     "mae": 63.02,
+     "rmse": 93.493,
+     "bias": -16.253,
+     "corr": 0.716
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33664,
+     "mae": 55.476,
+     "rmse": 82.907,
+     "bias": -22.129,
+     "corr": 0.796
+    },
+    "LSTM per station (B3)": {
+     "n": 33664,
+     "mae": 53.436,
+     "rmse": 79.705,
+     "bias": -18.309,
+     "corr": 0.81
+    },
+    "station graph network (B4)": {
+     "n": 33664,
+     "mae": 55.103,
+     "rmse": 81.703,
+     "bias": -11.808,
+     "corr": 0.791
+    },
+    "raw CAMS (B6)": {
+     "n": 33664,
+     "mae": 116.44,
+     "rmse": 184.478,
+     "bias": -13.636,
+     "corr": 0.194
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33664,
+     "mae": 84.678,
+     "rmse": 137.544,
+     "bias": -3.145,
+     "corr": 0.493
+    },
+    "Sora: correction only": {
+     "n": 33664,
+     "mae": 64.536,
+     "rmse": 95.357,
+     "bias": -15.703,
+     "corr": 0.715
+    },
+    "Sora: correction + network bias": {
+     "n": 33664,
+     "mae": 61.465,
+     "rmse": 91.744,
+     "bias": -12.914,
+     "corr": 0.735
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33664,
+     "mae": 54.121,
+     "rmse": 79.916,
+     "bias": -12.62,
+     "corr": 0.803
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 32713,
+     "mae": 80.635,
+     "rmse": 117.693,
+     "bias": -0.153,
+     "corr": 0.621
+    },
+    "climatology": {
+     "n": 33466,
+     "mae": 73.998,
+     "rmse": 102.711,
+     "bias": -0.521,
+     "corr": 0.656
+    },
+    "seasonal AR (B1)": {
+     "n": 33466,
+     "mae": 71.387,
+     "rmse": 103.561,
+     "bias": -18.509,
+     "corr": 0.638
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33466,
+     "mae": 59.277,
+     "rmse": 87.428,
+     "bias": -23.402,
+     "corr": 0.77
+    },
+    "LSTM per station (B3)": {
+     "n": 33466,
+     "mae": 55.409,
+     "rmse": 82.281,
+     "bias": -19.438,
+     "corr": 0.797
+    },
+    "station graph network (B4)": {
+     "n": 33466,
+     "mae": 58.919,
+     "rmse": 86.647,
+     "bias": -12.934,
+     "corr": 0.762
+    },
+    "raw CAMS (B6)": {
+     "n": 33466,
+     "mae": 116.862,
+     "rmse": 184.957,
+     "bias": -13.674,
+     "corr": 0.192
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33466,
+     "mae": 92.325,
+     "rmse": 147.962,
+     "bias": -5.43,
+     "corr": 0.424
+    },
+    "Sora: correction only": {
+     "n": 33466,
+     "mae": 64.712,
+     "rmse": 95.545,
+     "bias": -15.683,
+     "corr": 0.715
+    },
+    "Sora: correction + network bias": {
+     "n": 33466,
+     "mae": 63.302,
+     "rmse": 93.772,
+     "bias": -14.135,
+     "corr": 0.724
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33466,
+     "mae": 57.294,
+     "rmse": 83.933,
+     "bias": -13.926,
+     "corr": 0.782
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 31650,
+     "mae": 94.066,
+     "rmse": 132.28,
+     "bias": 0.177,
+     "corr": 0.53
+    },
+    "climatology": {
+     "n": 33096,
+     "mae": 74.362,
+     "rmse": 103.091,
+     "bias": -0.551,
+     "corr": 0.654
+    },
+    "seasonal AR (B1)": {
+     "n": 33096,
+     "mae": 82.135,
+     "rmse": 113.813,
+     "bias": -21.125,
+     "corr": 0.54
+    },
+    "XGBoost with station history (B2)": {
+     "n": 33096,
+     "mae": 63.963,
+     "rmse": 93.886,
+     "bias": -25.554,
+     "corr": 0.731
+    },
+    "LSTM per station (B3)": {
+     "n": 33096,
+     "mae": 59.461,
+     "rmse": 87.531,
+     "bias": -20.237,
+     "corr": 0.766
+    },
+    "station graph network (B4)": {
+     "n": 33096,
+     "mae": 63.746,
+     "rmse": 92.58,
+     "bias": -14.549,
+     "corr": 0.723
+    },
+    "raw CAMS (B6)": {
+     "n": 33096,
+     "mae": 117.72,
+     "rmse": 185.909,
+     "bias": -13.912,
+     "corr": 0.189
+    },
+    "CAMS + network bias + station layer": {
+     "n": 33096,
+     "mae": 102.313,
+     "rmse": 166.024,
+     "bias": -8.575,
+     "corr": 0.324
+    },
+    "Sora: correction only": {
+     "n": 33096,
+     "mae": 65.082,
+     "rmse": 95.973,
+     "bias": -15.926,
+     "corr": 0.713
+    },
+    "Sora: correction + network bias": {
+     "n": 33096,
+     "mae": 64.859,
+     "rmse": 95.723,
+     "bias": -15.361,
+     "corr": 0.714
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 33096,
+     "mae": 60.149,
+     "rmse": 87.776,
+     "bias": -15.334,
+     "corr": 0.762
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 31051,
+     "mae": 100.354,
+     "rmse": 139.715,
+     "bias": -1.93,
+     "corr": 0.476
+    },
+    "climatology": {
+     "n": 32693,
+     "mae": 74.492,
+     "rmse": 103.207,
+     "bias": 0.08,
+     "corr": 0.655
+    },
+    "seasonal AR (B1)": {
+     "n": 32693,
+     "mae": 86.342,
+     "rmse": 124.121,
+     "bias": -22.011,
+     "corr": 0.443
+    },
+    "XGBoost with station history (B2)": {
+     "n": 32693,
+     "mae": 66.341,
+     "rmse": 96.969,
+     "bias": -26.069,
+     "corr": 0.711
+    },
+    "LSTM per station (B3)": {
+     "n": 32693,
+     "mae": 63.382,
+     "rmse": 91.681,
+     "bias": -20.77,
+     "corr": 0.74
+    },
+    "station graph network (B4)": {
+     "n": 32693,
+     "mae": 66.184,
+     "rmse": 96.157,
+     "bias": -13.858,
+     "corr": 0.697
+    },
+    "raw CAMS (B6)": {
+     "n": 32693,
+     "mae": 118.537,
+     "rmse": 186.795,
+     "bias": -13.716,
+     "corr": 0.187
+    },
+    "CAMS + network bias + station layer": {
+     "n": 32693,
+     "mae": 106.4,
+     "rmse": 168.51,
+     "bias": -11.508,
+     "corr": 0.294
+    },
+    "Sora: correction only": {
+     "n": 32693,
+     "mae": 65.218,
+     "rmse": 96.056,
+     "bias": -15.53,
+     "corr": 0.714
+    },
+    "Sora: correction + network bias": {
+     "n": 32693,
+     "mae": 65.198,
+     "rmse": 96.039,
+     "bias": -15.329,
+     "corr": 0.714
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 32693,
+     "mae": 61.301,
+     "rmse": 89.321,
+     "bias": -15.502,
+     "corr": 0.754
+    }
+   }
+  },
+  "no2": {
+   "1h": {
+    "persistence": {
+     "n": 46160,
+     "mae": 15.682,
+     "rmse": 25.333,
+     "bias": 0.009,
+     "corr": 0.591
+    },
+    "climatology": {
+     "n": 46447,
+     "mae": 19.465,
+     "rmse": 28.964,
+     "bias": -5.501,
+     "corr": 0.342
+    },
+    "seasonal AR (B1)": {
+     "n": 46447,
+     "mae": 12.853,
+     "rmse": 20.366,
+     "bias": -2.937,
+     "corr": 0.694
+    },
+    "XGBoost with station history (B2)": {
+     "n": 46447,
+     "mae": 11.683,
+     "rmse": 18.874,
+     "bias": -3.451,
+     "corr": 0.748
+    },
+    "LSTM per station (B3)": {
+     "n": 46447,
+     "mae": 10.333,
+     "rmse": 17.078,
+     "bias": -3.031,
+     "corr": 0.8
+    },
+    "station graph network (B4)": {
+     "n": 46447,
+     "mae": 10.909,
+     "rmse": 17.764,
+     "bias": -3.955,
+     "corr": 0.785
+    },
+    "raw CAMS (B6)": {
+     "n": 46447,
+     "mae": 24.809,
+     "rmse": 34.083,
+     "bias": 2.13,
+     "corr": 0.271
+    },
+    "CAMS + network bias + station layer": {
+     "n": 46447,
+     "mae": 21.57,
+     "rmse": 30.299,
+     "bias": 4.045,
+     "corr": 0.526
+    },
+    "Sora: correction only": {
+     "n": 46447,
+     "mae": 16.684,
+     "rmse": 25.555,
+     "bias": -4.386,
+     "corr": 0.465
+    },
+    "Sora: correction + network bias": {
+     "n": 46447,
+     "mae": 16.684,
+     "rmse": 25.555,
+     "bias": -4.386,
+     "corr": 0.465
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 46447,
+     "mae": 12.092,
+     "rmse": 19.0,
+     "bias": -2.536,
+     "corr": 0.74
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 46007,
+     "mae": 17.126,
+     "rmse": 27.0,
+     "bias": -0.052,
+     "corr": 0.535
+    },
+    "climatology": {
+     "n": 46401,
+     "mae": 19.466,
+     "rmse": 28.97,
+     "bias": -5.495,
+     "corr": 0.342
+    },
+    "seasonal AR (B1)": {
+     "n": 46401,
+     "mae": 13.344,
+     "rmse": 20.819,
+     "bias": -3.141,
+     "corr": 0.678
+    },
+    "XGBoost with station history (B2)": {
+     "n": 46401,
+     "mae": 11.999,
+     "rmse": 19.325,
+     "bias": -3.687,
+     "corr": 0.735
+    },
+    "LSTM per station (B3)": {
+     "n": 46401,
+     "mae": 10.627,
+     "rmse": 17.524,
+     "bias": -3.162,
+     "corr": 0.788
+    },
+    "station graph network (B4)": {
+     "n": 46401,
+     "mae": 11.13,
+     "rmse": 18.066,
+     "bias": -3.868,
+     "corr": 0.776
+    },
+    "raw CAMS (B6)": {
+     "n": 46401,
+     "mae": 24.821,
+     "rmse": 34.096,
+     "bias": 2.128,
+     "corr": 0.271
+    },
+    "CAMS + network bias + station layer": {
+     "n": 46401,
+     "mae": 21.609,
+     "rmse": 30.35,
+     "bias": 4.031,
+     "corr": 0.524
+    },
+    "Sora: correction only": {
+     "n": 46401,
+     "mae": 16.688,
+     "rmse": 25.562,
+     "bias": -4.382,
+     "corr": 0.465
+    },
+    "Sora: correction + network bias": {
+     "n": 46401,
+     "mae": 16.688,
+     "rmse": 25.562,
+     "bias": -4.382,
+     "corr": 0.465
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 46401,
+     "mae": 12.165,
+     "rmse": 19.091,
+     "bias": -2.541,
+     "corr": 0.738
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 45869,
+     "mae": 17.841,
+     "rmse": 27.647,
+     "bias": -0.176,
+     "corr": 0.512
+    },
+    "climatology": {
+     "n": 46331,
+     "mae": 19.476,
+     "rmse": 28.983,
+     "bias": -5.494,
+     "corr": 0.342
+    },
+    "seasonal AR (B1)": {
+     "n": 46331,
+     "mae": 12.676,
+     "rmse": 20.002,
+     "bias": -2.874,
+     "corr": 0.707
+    },
+    "XGBoost with station history (B2)": {
+     "n": 46331,
+     "mae": 12.065,
+     "rmse": 19.35,
+     "bias": -3.816,
+     "corr": 0.735
+    },
+    "LSTM per station (B3)": {
+     "n": 46331,
+     "mae": 10.946,
+     "rmse": 17.966,
+     "bias": -3.466,
+     "corr": 0.777
+    },
+    "station graph network (B4)": {
+     "n": 46331,
+     "mae": 11.332,
+     "rmse": 18.343,
+     "bias": -3.748,
+     "corr": 0.767
+    },
+    "raw CAMS (B6)": {
+     "n": 46331,
+     "mae": 24.842,
+     "rmse": 34.118,
+     "bias": 2.127,
+     "corr": 0.271
+    },
+    "CAMS + network bias + station layer": {
+     "n": 46331,
+     "mae": 21.667,
+     "rmse": 30.413,
+     "bias": 4.022,
+     "corr": 0.522
+    },
+    "Sora: correction only": {
+     "n": 46331,
+     "mae": 16.698,
+     "rmse": 25.576,
+     "bias": -4.388,
+     "corr": 0.465
+    },
+    "Sora: correction + network bias": {
+     "n": 46331,
+     "mae": 16.698,
+     "rmse": 25.576,
+     "bias": -4.388,
+     "corr": 0.465
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 46331,
+     "mae": 12.225,
+     "rmse": 19.17,
+     "bias": -2.56,
+     "corr": 0.735
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 45689,
+     "mae": 18.017,
+     "rmse": 27.985,
+     "bias": -0.345,
+     "corr": 0.496
+    },
+    "climatology": {
+     "n": 46195,
+     "mae": 19.469,
+     "rmse": 28.977,
+     "bias": -5.463,
+     "corr": 0.343
+    },
+    "seasonal AR (B1)": {
+     "n": 46195,
+     "mae": 12.82,
+     "rmse": 20.442,
+     "bias": -3.001,
+     "corr": 0.692
+    },
+    "XGBoost with station history (B2)": {
+     "n": 46195,
+     "mae": 12.415,
+     "rmse": 19.75,
+     "bias": -3.517,
+     "corr": 0.72
+    },
+    "LSTM per station (B3)": {
+     "n": 46195,
+     "mae": 11.231,
+     "rmse": 18.367,
+     "bias": -3.815,
+     "corr": 0.768
+    },
+    "station graph network (B4)": {
+     "n": 46195,
+     "mae": 11.472,
+     "rmse": 18.56,
+     "bias": -3.87,
+     "corr": 0.761
+    },
+    "raw CAMS (B6)": {
+     "n": 46195,
+     "mae": 24.848,
+     "rmse": 34.122,
+     "bias": 2.195,
+     "corr": 0.271
+    },
+    "CAMS + network bias + station layer": {
+     "n": 46195,
+     "mae": 21.711,
+     "rmse": 30.476,
+     "bias": 4.065,
+     "corr": 0.52
+    },
+    "Sora: correction only": {
+     "n": 46195,
+     "mae": 16.695,
+     "rmse": 25.571,
+     "bias": -4.367,
+     "corr": 0.465
+    },
+    "Sora: correction + network bias": {
+     "n": 46195,
+     "mae": 16.695,
+     "rmse": 25.571,
+     "bias": -4.367,
+     "corr": 0.465
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 46195,
+     "mae": 12.271,
+     "rmse": 19.275,
+     "bias": -2.574,
+     "corr": 0.732
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 45056,
+     "mae": 16.737,
+     "rmse": 26.823,
+     "bias": -0.331,
+     "corr": 0.533
+    },
+    "climatology": {
+     "n": 45921,
+     "mae": 19.447,
+     "rmse": 28.918,
+     "bias": -5.392,
+     "corr": 0.345
+    },
+    "seasonal AR (B1)": {
+     "n": 45921,
+     "mae": 14.205,
+     "rmse": 22.282,
+     "bias": -3.385,
+     "corr": 0.618
+    },
+    "XGBoost with station history (B2)": {
+     "n": 45921,
+     "mae": 13.175,
+     "rmse": 20.971,
+     "bias": -4.609,
+     "corr": 0.682
+    },
+    "LSTM per station (B3)": {
+     "n": 45921,
+     "mae": 11.88,
+     "rmse": 19.229,
+     "bias": -3.767,
+     "corr": 0.739
+    },
+    "station graph network (B4)": {
+     "n": 45921,
+     "mae": 12.365,
+     "rmse": 19.767,
+     "bias": -4.262,
+     "corr": 0.723
+    },
+    "raw CAMS (B6)": {
+     "n": 45921,
+     "mae": 24.756,
+     "rmse": 34.016,
+     "bias": 2.047,
+     "corr": 0.274
+    },
+    "CAMS + network bias + station layer": {
+     "n": 45921,
+     "mae": 21.87,
+     "rmse": 30.688,
+     "bias": 3.849,
+     "corr": 0.507
+    },
+    "Sora: correction only": {
+     "n": 45921,
+     "mae": 16.685,
+     "rmse": 25.523,
+     "bias": -4.319,
+     "corr": 0.467
+    },
+    "Sora: correction + network bias": {
+     "n": 45921,
+     "mae": 16.685,
+     "rmse": 25.523,
+     "bias": -4.319,
+     "corr": 0.467
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 45921,
+     "mae": 12.703,
+     "rmse": 19.82,
+     "bias": -2.574,
+     "corr": 0.714
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 43675,
+     "mae": 17.509,
+     "rmse": 27.539,
+     "bias": -0.073,
+     "corr": 0.504
+    },
+    "climatology": {
+     "n": 45402,
+     "mae": 19.421,
+     "rmse": 28.835,
+     "bias": -5.289,
+     "corr": 0.348
+    },
+    "seasonal AR (B1)": {
+     "n": 45402,
+     "mae": 15.255,
+     "rmse": 23.605,
+     "bias": -3.857,
+     "corr": 0.558
+    },
+    "XGBoost with station history (B2)": {
+     "n": 45402,
+     "mae": 13.843,
+     "rmse": 21.76,
+     "bias": -5.004,
+     "corr": 0.653
+    },
+    "LSTM per station (B3)": {
+     "n": 45402,
+     "mae": 12.747,
+     "rmse": 20.286,
+     "bias": -4.415,
+     "corr": 0.706
+    },
+    "station graph network (B4)": {
+     "n": 45402,
+     "mae": 13.034,
+     "rmse": 20.426,
+     "bias": -4.436,
+     "corr": 0.7
+    },
+    "raw CAMS (B6)": {
+     "n": 45402,
+     "mae": 24.707,
+     "rmse": 33.955,
+     "bias": 1.99,
+     "corr": 0.277
+    },
+    "CAMS + network bias + station layer": {
+     "n": 45402,
+     "mae": 21.976,
+     "rmse": 30.767,
+     "bias": 3.619,
+     "corr": 0.494
+    },
+    "Sora: correction only": {
+     "n": 45402,
+     "mae": 16.678,
+     "rmse": 25.445,
+     "bias": -4.265,
+     "corr": 0.47
+    },
+    "Sora: correction + network bias": {
+     "n": 45402,
+     "mae": 16.678,
+     "rmse": 25.445,
+     "bias": -4.265,
+     "corr": 0.47
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 45402,
+     "mae": 13.077,
+     "rmse": 20.214,
+     "bias": -2.647,
+     "corr": 0.7
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 42884,
+     "mae": 18.221,
+     "rmse": 28.265,
+     "bias": -0.647,
+     "corr": 0.476
+    },
+    "climatology": {
+     "n": 44864,
+     "mae": 19.395,
+     "rmse": 28.698,
+     "bias": -5.183,
+     "corr": 0.351
+    },
+    "seasonal AR (B1)": {
+     "n": 44864,
+     "mae": 15.642,
+     "rmse": 23.921,
+     "bias": -4.341,
+     "corr": 0.54
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44864,
+     "mae": 14.236,
+     "rmse": 22.147,
+     "bias": -5.338,
+     "corr": 0.637
+    },
+    "LSTM per station (B3)": {
+     "n": 44864,
+     "mae": 13.298,
+     "rmse": 20.94,
+     "bias": -5.08,
+     "corr": 0.684
+    },
+    "station graph network (B4)": {
+     "n": 44864,
+     "mae": 13.459,
+     "rmse": 20.877,
+     "bias": -4.716,
+     "corr": 0.683
+    },
+    "raw CAMS (B6)": {
+     "n": 44864,
+     "mae": 24.684,
+     "rmse": 33.917,
+     "bias": 1.956,
+     "corr": 0.278
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44864,
+     "mae": 22.065,
+     "rmse": 30.854,
+     "bias": 3.485,
+     "corr": 0.486
+    },
+    "Sora: correction only": {
+     "n": 44864,
+     "mae": 16.668,
+     "rmse": 25.326,
+     "bias": -4.212,
+     "corr": 0.473
+    },
+    "Sora: correction + network bias": {
+     "n": 44864,
+     "mae": 16.668,
+     "rmse": 25.326,
+     "bias": -4.212,
+     "corr": 0.473
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44864,
+     "mae": 13.316,
+     "rmse": 20.392,
+     "bias": -2.654,
+     "corr": 0.692
+    }
+   }
+  },
+  "o3": {
+   "1h": {
+    "persistence": {
+     "n": 21567,
+     "mae": 17.646,
+     "rmse": 31.073,
+     "bias": 1.117,
+     "corr": 0.375
+    },
+    "climatology": {
+     "n": 21730,
+     "mae": 15.222,
+     "rmse": 26.163,
+     "bias": -4.635,
+     "corr": 0.371
+    },
+    "seasonal AR (B1)": {
+     "n": 21730,
+     "mae": 11.585,
+     "rmse": 20.339,
+     "bias": -2.963,
+     "corr": 0.673
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21730,
+     "mae": 10.342,
+     "rmse": 19.613,
+     "bias": -2.693,
+     "corr": 0.699
+    },
+    "LSTM per station (B3)": {
+     "n": 21730,
+     "mae": 7.869,
+     "rmse": 14.67,
+     "bias": -1.742,
+     "corr": 0.844
+    },
+    "station graph network (B4)": {
+     "n": 21730,
+     "mae": 7.868,
+     "rmse": 14.764,
+     "bias": -1.888,
+     "corr": 0.845
+    },
+    "raw CAMS (B6)": {
+     "n": 21730,
+     "mae": 62.176,
+     "rmse": 82.084,
+     "bias": 59.924,
+     "corr": 0.513
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21730,
+     "mae": 18.094,
+     "rmse": 26.7,
+     "bias": 3.545,
+     "corr": 0.453
+    },
+    "Sora: correction only": {
+     "n": 21730,
+     "mae": 13.827,
+     "rmse": 24.692,
+     "bias": -4.218,
+     "corr": 0.448
+    },
+    "Sora: correction + network bias": {
+     "n": 21730,
+     "mae": 13.827,
+     "rmse": 24.692,
+     "bias": -4.218,
+     "corr": 0.448
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21730,
+     "mae": 13.827,
+     "rmse": 24.692,
+     "bias": -4.218,
+     "corr": 0.448
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 21484,
+     "mae": 21.615,
+     "rmse": 36.028,
+     "bias": 1.617,
+     "corr": 0.164
+    },
+    "climatology": {
+     "n": 21707,
+     "mae": 15.229,
+     "rmse": 26.174,
+     "bias": -4.642,
+     "corr": 0.371
+    },
+    "seasonal AR (B1)": {
+     "n": 21707,
+     "mae": 12.475,
+     "rmse": 21.91,
+     "bias": -3.614,
+     "corr": 0.607
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21707,
+     "mae": 10.129,
+     "rmse": 19.41,
+     "bias": -3.747,
+     "corr": 0.73
+    },
+    "LSTM per station (B3)": {
+     "n": 21707,
+     "mae": 8.013,
+     "rmse": 14.875,
+     "bias": -1.976,
+     "corr": 0.84
+    },
+    "station graph network (B4)": {
+     "n": 21707,
+     "mae": 8.006,
+     "rmse": 14.902,
+     "bias": -1.931,
+     "corr": 0.841
+    },
+    "raw CAMS (B6)": {
+     "n": 21707,
+     "mae": 62.197,
+     "rmse": 82.114,
+     "bias": 59.943,
+     "corr": 0.513
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21707,
+     "mae": 18.637,
+     "rmse": 27.227,
+     "bias": 4.782,
+     "corr": 0.453
+    },
+    "Sora: correction only": {
+     "n": 21707,
+     "mae": 13.833,
+     "rmse": 24.703,
+     "bias": -4.223,
+     "corr": 0.447
+    },
+    "Sora: correction + network bias": {
+     "n": 21707,
+     "mae": 13.833,
+     "rmse": 24.703,
+     "bias": -4.223,
+     "corr": 0.447
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21707,
+     "mae": 13.833,
+     "rmse": 24.703,
+     "bias": -4.223,
+     "corr": 0.447
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 21403,
+     "mae": 24.787,
+     "rmse": 39.432,
+     "bias": 2.032,
+     "corr": 0.005
+    },
+    "climatology": {
+     "n": 21671,
+     "mae": 15.23,
+     "rmse": 26.183,
+     "bias": -4.645,
+     "corr": 0.371
+    },
+    "seasonal AR (B1)": {
+     "n": 21671,
+     "mae": 11.665,
+     "rmse": 21.411,
+     "bias": -3.67,
+     "corr": 0.631
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21671,
+     "mae": 10.014,
+     "rmse": 19.281,
+     "bias": -4.348,
+     "corr": 0.749
+    },
+    "LSTM per station (B3)": {
+     "n": 21671,
+     "mae": 8.286,
+     "rmse": 15.364,
+     "bias": -2.165,
+     "corr": 0.829
+    },
+    "station graph network (B4)": {
+     "n": 21671,
+     "mae": 8.198,
+     "rmse": 15.109,
+     "bias": -1.868,
+     "corr": 0.834
+    },
+    "raw CAMS (B6)": {
+     "n": 21671,
+     "mae": 62.165,
+     "rmse": 82.107,
+     "bias": 59.906,
+     "corr": 0.513
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21671,
+     "mae": 19.4,
+     "rmse": 27.936,
+     "bias": 6.499,
+     "corr": 0.457
+    },
+    "Sora: correction only": {
+     "n": 21671,
+     "mae": 13.829,
+     "rmse": 24.709,
+     "bias": -4.228,
+     "corr": 0.448
+    },
+    "Sora: correction + network bias": {
+     "n": 21671,
+     "mae": 13.829,
+     "rmse": 24.709,
+     "bias": -4.228,
+     "corr": 0.448
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21671,
+     "mae": 13.829,
+     "rmse": 24.709,
+     "bias": -4.228,
+     "corr": 0.448
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 21302,
+     "mae": 23.67,
+     "rmse": 38.304,
+     "bias": 2.687,
+     "corr": 0.085
+    },
+    "climatology": {
+     "n": 21606,
+     "mae": 15.223,
+     "rmse": 26.195,
+     "bias": -4.676,
+     "corr": 0.372
+    },
+    "seasonal AR (B1)": {
+     "n": 21606,
+     "mae": 11.069,
+     "rmse": 20.493,
+     "bias": -4.055,
+     "corr": 0.679
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21606,
+     "mae": 9.73,
+     "rmse": 18.448,
+     "bias": -3.569,
+     "corr": 0.765
+    },
+    "LSTM per station (B3)": {
+     "n": 21606,
+     "mae": 8.423,
+     "rmse": 15.71,
+     "bias": -2.553,
+     "corr": 0.822
+    },
+    "station graph network (B4)": {
+     "n": 21606,
+     "mae": 8.587,
+     "rmse": 15.752,
+     "bias": -1.63,
+     "corr": 0.818
+    },
+    "raw CAMS (B6)": {
+     "n": 21606,
+     "mae": 61.793,
+     "rmse": 81.565,
+     "bias": 59.528,
+     "corr": 0.518
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21606,
+     "mae": 20.881,
+     "rmse": 29.292,
+     "bias": 9.655,
+     "corr": 0.47
+    },
+    "Sora: correction only": {
+     "n": 21606,
+     "mae": 13.807,
+     "rmse": 24.712,
+     "bias": -4.271,
+     "corr": 0.449
+    },
+    "Sora: correction + network bias": {
+     "n": 21606,
+     "mae": 13.807,
+     "rmse": 24.712,
+     "bias": -4.271,
+     "corr": 0.449
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21606,
+     "mae": 13.807,
+     "rmse": 24.712,
+     "bias": -4.271,
+     "corr": 0.449
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 20982,
+     "mae": 17.283,
+     "rmse": 29.885,
+     "bias": 1.227,
+     "corr": 0.422
+    },
+    "climatology": {
+     "n": 21474,
+     "mae": 15.252,
+     "rmse": 26.253,
+     "bias": -4.735,
+     "corr": 0.372
+    },
+    "seasonal AR (B1)": {
+     "n": 21474,
+     "mae": 11.968,
+     "rmse": 20.732,
+     "bias": -3.815,
+     "corr": 0.669
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21474,
+     "mae": 10.996,
+     "rmse": 20.418,
+     "bias": -2.955,
+     "corr": 0.671
+    },
+    "LSTM per station (B3)": {
+     "n": 21474,
+     "mae": 8.94,
+     "rmse": 16.187,
+     "bias": -2.054,
+     "corr": 0.808
+    },
+    "station graph network (B4)": {
+     "n": 21474,
+     "mae": 8.903,
+     "rmse": 16.18,
+     "bias": -2.269,
+     "corr": 0.813
+    },
+    "raw CAMS (B6)": {
+     "n": 21474,
+     "mae": 61.951,
+     "rmse": 81.724,
+     "bias": 59.694,
+     "corr": 0.518
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21474,
+     "mae": 25.754,
+     "rmse": 35.649,
+     "bias": 17.445,
+     "corr": 0.483
+    },
+    "Sora: correction only": {
+     "n": 21474,
+     "mae": 13.839,
+     "rmse": 24.773,
+     "bias": -4.312,
+     "corr": 0.449
+    },
+    "Sora: correction + network bias": {
+     "n": 21474,
+     "mae": 13.839,
+     "rmse": 24.773,
+     "bias": -4.312,
+     "corr": 0.449
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21474,
+     "mae": 13.839,
+     "rmse": 24.773,
+     "bias": -4.312,
+     "corr": 0.449
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 20326,
+     "mae": 17.905,
+     "rmse": 30.609,
+     "bias": 1.073,
+     "corr": 0.398
+    },
+    "climatology": {
+     "n": 21227,
+     "mae": 15.256,
+     "rmse": 26.297,
+     "bias": -4.788,
+     "corr": 0.374
+    },
+    "seasonal AR (B1)": {
+     "n": 21227,
+     "mae": 12.615,
+     "rmse": 21.771,
+     "bias": -4.212,
+     "corr": 0.626
+    },
+    "XGBoost with station history (B2)": {
+     "n": 21227,
+     "mae": 11.392,
+     "rmse": 20.898,
+     "bias": -3.065,
+     "corr": 0.653
+    },
+    "LSTM per station (B3)": {
+     "n": 21227,
+     "mae": 9.378,
+     "rmse": 16.741,
+     "bias": -2.268,
+     "corr": 0.795
+    },
+    "station graph network (B4)": {
+     "n": 21227,
+     "mae": 9.456,
+     "rmse": 16.899,
+     "bias": -2.502,
+     "corr": 0.796
+    },
+    "raw CAMS (B6)": {
+     "n": 21227,
+     "mae": 61.513,
+     "rmse": 80.944,
+     "bias": 59.245,
+     "corr": 0.524
+    },
+    "CAMS + network bias + station layer": {
+     "n": 21227,
+     "mae": 35.113,
+     "rmse": 47.584,
+     "bias": 29.94,
+     "corr": 0.505
+    },
+    "Sora: correction only": {
+     "n": 21227,
+     "mae": 13.842,
+     "rmse": 24.814,
+     "bias": -4.369,
+     "corr": 0.45
+    },
+    "Sora: correction + network bias": {
+     "n": 21227,
+     "mae": 13.842,
+     "rmse": 24.814,
+     "bias": -4.369,
+     "corr": 0.45
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 21227,
+     "mae": 13.842,
+     "rmse": 24.814,
+     "bias": -4.369,
+     "corr": 0.45
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 19914,
+     "mae": 18.72,
+     "rmse": 31.665,
+     "bias": 1.199,
+     "corr": 0.37
+    },
+    "climatology": {
+     "n": 20961,
+     "mae": 15.236,
+     "rmse": 26.24,
+     "bias": -4.8,
+     "corr": 0.377
+    },
+    "seasonal AR (B1)": {
+     "n": 20961,
+     "mae": 13.021,
+     "rmse": 22.244,
+     "bias": -4.378,
+     "corr": 0.603
+    },
+    "XGBoost with station history (B2)": {
+     "n": 20961,
+     "mae": 11.713,
+     "rmse": 21.063,
+     "bias": -3.084,
+     "corr": 0.646
+    },
+    "LSTM per station (B3)": {
+     "n": 20961,
+     "mae": 9.807,
+     "rmse": 17.519,
+     "bias": -2.252,
+     "corr": 0.771
+    },
+    "station graph network (B4)": {
+     "n": 20961,
+     "mae": 9.895,
+     "rmse": 17.613,
+     "bias": -2.553,
+     "corr": 0.775
+    },
+    "raw CAMS (B6)": {
+     "n": 20961,
+     "mae": 60.913,
+     "rmse": 79.763,
+     "bias": 58.617,
+     "corr": 0.53
+    },
+    "CAMS + network bias + station layer": {
+     "n": 20961,
+     "mae": 42.905,
+     "rmse": 57.261,
+     "bias": 39.153,
+     "corr": 0.519
+    },
+    "Sora: correction only": {
+     "n": 20961,
+     "mae": 13.812,
+     "rmse": 24.75,
+     "bias": -4.389,
+     "corr": 0.454
+    },
+    "Sora: correction + network bias": {
+     "n": 20961,
+     "mae": 13.812,
+     "rmse": 24.75,
+     "bias": -4.389,
+     "corr": 0.454
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 20961,
+     "mae": 13.812,
+     "rmse": 24.75,
+     "bias": -4.389,
+     "corr": 0.454
+    }
+   }
+  },
+  "co": {
+   "1h": {
+    "persistence": {
+     "n": 44719,
+     "mae": 0.642,
+     "rmse": 1.134,
+     "bias": 0.001,
+     "corr": 0.516
+    },
+    "climatology": {
+     "n": 44998,
+     "mae": 0.63,
+     "rmse": 0.943,
+     "bias": -0.007,
+     "corr": 0.571
+    },
+    "seasonal AR (B1)": {
+     "n": 44998,
+     "mae": 0.494,
+     "rmse": 0.883,
+     "bias": -0.107,
+     "corr": 0.646
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44998,
+     "mae": 0.423,
+     "rmse": 0.783,
+     "bias": -0.112,
+     "corr": 0.744
+    },
+    "LSTM per station (B3)": {
+     "n": 44998,
+     "mae": 0.377,
+     "rmse": 0.707,
+     "bias": -0.102,
+     "corr": 0.796
+    },
+    "station graph network (B4)": {
+     "n": 44998,
+     "mae": 0.399,
+     "rmse": 0.73,
+     "bias": -0.054,
+     "corr": 0.779
+    },
+    "raw CAMS (B6)": {
+     "n": 44998,
+     "mae": 0.699,
+     "rmse": 1.109,
+     "bias": -0.425,
+     "corr": 0.464
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44998,
+     "mae": 0.618,
+     "rmse": 1.012,
+     "bias": -0.386,
+     "corr": 0.588
+    },
+    "Sora: correction only": {
+     "n": 44998,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora: correction + network bias": {
+     "n": 44998,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44998,
+     "mae": 0.442,
+     "rmse": 0.789,
+     "bias": -0.068,
+     "corr": 0.729
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 44573,
+     "mae": 0.748,
+     "rmse": 1.281,
+     "bias": -0.003,
+     "corr": 0.382
+    },
+    "climatology": {
+     "n": 44954,
+     "mae": 0.631,
+     "rmse": 0.943,
+     "bias": -0.007,
+     "corr": 0.572
+    },
+    "seasonal AR (B1)": {
+     "n": 44954,
+     "mae": 0.529,
+     "rmse": 0.932,
+     "bias": -0.127,
+     "corr": 0.595
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44954,
+     "mae": 0.44,
+     "rmse": 0.809,
+     "bias": -0.122,
+     "corr": 0.726
+    },
+    "LSTM per station (B3)": {
+     "n": 44954,
+     "mae": 0.393,
+     "rmse": 0.732,
+     "bias": -0.111,
+     "corr": 0.78
+    },
+    "station graph network (B4)": {
+     "n": 44954,
+     "mae": 0.411,
+     "rmse": 0.747,
+     "bias": -0.056,
+     "corr": 0.766
+    },
+    "raw CAMS (B6)": {
+     "n": 44954,
+     "mae": 0.699,
+     "rmse": 1.109,
+     "bias": -0.425,
+     "corr": 0.464
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44954,
+     "mae": 0.624,
+     "rmse": 1.022,
+     "bias": -0.386,
+     "corr": 0.577
+    },
+    "Sora: correction only": {
+     "n": 44954,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora: correction + network bias": {
+     "n": 44954,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44954,
+     "mae": 0.451,
+     "rmse": 0.802,
+     "bias": -0.068,
+     "corr": 0.719
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 44438,
+     "mae": 0.819,
+     "rmse": 1.364,
+     "bias": -0.007,
+     "corr": 0.301
+    },
+    "climatology": {
+     "n": 44887,
+     "mae": 0.631,
+     "rmse": 0.944,
+     "bias": -0.007,
+     "corr": 0.572
+    },
+    "seasonal AR (B1)": {
+     "n": 44887,
+     "mae": 0.51,
+     "rmse": 0.91,
+     "bias": -0.122,
+     "corr": 0.62
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44887,
+     "mae": 0.449,
+     "rmse": 0.816,
+     "bias": -0.132,
+     "corr": 0.723
+    },
+    "LSTM per station (B3)": {
+     "n": 44887,
+     "mae": 0.407,
+     "rmse": 0.752,
+     "bias": -0.12,
+     "corr": 0.767
+    },
+    "station graph network (B4)": {
+     "n": 44887,
+     "mae": 0.419,
+     "rmse": 0.758,
+     "bias": -0.061,
+     "corr": 0.758
+    },
+    "raw CAMS (B6)": {
+     "n": 44887,
+     "mae": 0.699,
+     "rmse": 1.109,
+     "bias": -0.425,
+     "corr": 0.464
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44887,
+     "mae": 0.626,
+     "rmse": 1.023,
+     "bias": -0.386,
+     "corr": 0.577
+    },
+    "Sora: correction only": {
+     "n": 44887,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora: correction + network bias": {
+     "n": 44887,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.108,
+     "corr": 0.667
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44887,
+     "mae": 0.454,
+     "rmse": 0.803,
+     "bias": -0.069,
+     "corr": 0.717
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 44251,
+     "mae": 0.806,
+     "rmse": 1.348,
+     "bias": -0.023,
+     "corr": 0.304
+    },
+    "climatology": {
+     "n": 44752,
+     "mae": 0.631,
+     "rmse": 0.944,
+     "bias": -0.006,
+     "corr": 0.572
+    },
+    "seasonal AR (B1)": {
+     "n": 44752,
+     "mae": 0.508,
+     "rmse": 0.906,
+     "bias": -0.125,
+     "corr": 0.626
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44752,
+     "mae": 0.455,
+     "rmse": 0.822,
+     "bias": -0.126,
+     "corr": 0.717
+    },
+    "LSTM per station (B3)": {
+     "n": 44752,
+     "mae": 0.422,
+     "rmse": 0.772,
+     "bias": -0.132,
+     "corr": 0.752
+    },
+    "station graph network (B4)": {
+     "n": 44752,
+     "mae": 0.427,
+     "rmse": 0.77,
+     "bias": -0.075,
+     "corr": 0.749
+    },
+    "raw CAMS (B6)": {
+     "n": 44752,
+     "mae": 0.699,
+     "rmse": 1.109,
+     "bias": -0.425,
+     "corr": 0.464
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44752,
+     "mae": 0.615,
+     "rmse": 1.004,
+     "bias": -0.386,
+     "corr": 0.599
+    },
+    "Sora: correction only": {
+     "n": 44752,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.107,
+     "corr": 0.667
+    },
+    "Sora: correction + network bias": {
+     "n": 44752,
+     "mae": 0.532,
+     "rmse": 0.869,
+     "bias": -0.107,
+     "corr": 0.667
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44752,
+     "mae": 0.447,
+     "rmse": 0.789,
+     "bias": -0.069,
+     "corr": 0.73
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 43635,
+     "mae": 0.697,
+     "rmse": 1.204,
+     "bias": -0.028,
+     "corr": 0.442
+    },
+    "climatology": {
+     "n": 44477,
+     "mae": 0.63,
+     "rmse": 0.943,
+     "bias": -0.002,
+     "corr": 0.574
+    },
+    "seasonal AR (B1)": {
+     "n": 44477,
+     "mae": 0.555,
+     "rmse": 0.953,
+     "bias": -0.137,
+     "corr": 0.573
+    },
+    "XGBoost with station history (B2)": {
+     "n": 44477,
+     "mae": 0.474,
+     "rmse": 0.854,
+     "bias": -0.15,
+     "corr": 0.694
+    },
+    "LSTM per station (B3)": {
+     "n": 44477,
+     "mae": 0.435,
+     "rmse": 0.786,
+     "bias": -0.135,
+     "corr": 0.742
+    },
+    "station graph network (B4)": {
+     "n": 44477,
+     "mae": 0.445,
+     "rmse": 0.796,
+     "bias": -0.087,
+     "corr": 0.731
+    },
+    "raw CAMS (B6)": {
+     "n": 44477,
+     "mae": 0.699,
+     "rmse": 1.11,
+     "bias": -0.426,
+     "corr": 0.465
+    },
+    "CAMS + network bias + station layer": {
+     "n": 44477,
+     "mae": 0.637,
+     "rmse": 1.037,
+     "bias": -0.391,
+     "corr": 0.561
+    },
+    "Sora: correction only": {
+     "n": 44477,
+     "mae": 0.531,
+     "rmse": 0.868,
+     "bias": -0.105,
+     "corr": 0.668
+    },
+    "Sora: correction + network bias": {
+     "n": 44477,
+     "mae": 0.531,
+     "rmse": 0.868,
+     "bias": -0.105,
+     "corr": 0.668
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 44477,
+     "mae": 0.474,
+     "rmse": 0.824,
+     "bias": -0.069,
+     "corr": 0.701
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 42304,
+     "mae": 0.733,
+     "rmse": 1.233,
+     "bias": -0.038,
+     "corr": 0.399
+    },
+    "climatology": {
+     "n": 43962,
+     "mae": 0.63,
+     "rmse": 0.944,
+     "bias": 0.002,
+     "corr": 0.576
+    },
+    "seasonal AR (B1)": {
+     "n": 43962,
+     "mae": 0.591,
+     "rmse": 0.992,
+     "bias": -0.147,
+     "corr": 0.528
+    },
+    "XGBoost with station history (B2)": {
+     "n": 43962,
+     "mae": 0.5,
+     "rmse": 0.877,
+     "bias": -0.15,
+     "corr": 0.674
+    },
+    "LSTM per station (B3)": {
+     "n": 43962,
+     "mae": 0.464,
+     "rmse": 0.823,
+     "bias": -0.139,
+     "corr": 0.714
+    },
+    "station graph network (B4)": {
+     "n": 43962,
+     "mae": 0.476,
+     "rmse": 0.835,
+     "bias": -0.104,
+     "corr": 0.7
+    },
+    "raw CAMS (B6)": {
+     "n": 43962,
+     "mae": 0.699,
+     "rmse": 1.112,
+     "bias": -0.43,
+     "corr": 0.467
+    },
+    "CAMS + network bias + station layer": {
+     "n": 43962,
+     "mae": 0.648,
+     "rmse": 1.054,
+     "bias": -0.397,
+     "corr": 0.546
+    },
+    "Sora: correction only": {
+     "n": 43962,
+     "mae": 0.531,
+     "rmse": 0.869,
+     "bias": -0.103,
+     "corr": 0.669
+    },
+    "Sora: correction + network bias": {
+     "n": 43962,
+     "mae": 0.531,
+     "rmse": 0.869,
+     "bias": -0.103,
+     "corr": 0.669
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 43962,
+     "mae": 0.489,
+     "rmse": 0.84,
+     "bias": -0.069,
+     "corr": 0.688
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 41550,
+     "mae": 0.759,
+     "rmse": 1.262,
+     "bias": -0.067,
+     "corr": 0.372
+    },
+    "climatology": {
+     "n": 43434,
+     "mae": 0.632,
+     "rmse": 0.947,
+     "bias": 0.003,
+     "corr": 0.577
+    },
+    "seasonal AR (B1)": {
+     "n": 43434,
+     "mae": 0.603,
+     "rmse": 1.007,
+     "bias": -0.159,
+     "corr": 0.515
+    },
+    "XGBoost with station history (B2)": {
+     "n": 43434,
+     "mae": 0.518,
+     "rmse": 0.898,
+     "bias": -0.153,
+     "corr": 0.655
+    },
+    "LSTM per station (B3)": {
+     "n": 43434,
+     "mae": 0.481,
+     "rmse": 0.841,
+     "bias": -0.138,
+     "corr": 0.699
+    },
+    "station graph network (B4)": {
+     "n": 43434,
+     "mae": 0.498,
+     "rmse": 0.864,
+     "bias": -0.125,
+     "corr": 0.678
+    },
+    "raw CAMS (B6)": {
+     "n": 43434,
+     "mae": 0.701,
+     "rmse": 1.116,
+     "bias": -0.434,
+     "corr": 0.469
+    },
+    "CAMS + network bias + station layer": {
+     "n": 43434,
+     "mae": 0.66,
+     "rmse": 1.068,
+     "bias": -0.402,
+     "corr": 0.535
+    },
+    "Sora: correction only": {
+     "n": 43434,
+     "mae": 0.532,
+     "rmse": 0.872,
+     "bias": -0.103,
+     "corr": 0.67
+    },
+    "Sora: correction + network bias": {
+     "n": 43434,
+     "mae": 0.532,
+     "rmse": 0.872,
+     "bias": -0.103,
+     "corr": 0.67
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 43434,
+     "mae": 0.506,
+     "rmse": 0.857,
+     "bias": -0.071,
+     "corr": 0.676
+    }
+   }
+  },
+  "so2": {
+   "1h": {
+    "persistence": {
+     "n": 30428,
+     "mae": 4.302,
+     "rmse": 8.233,
+     "bias": 0.015,
+     "corr": 0.714
+    },
+    "climatology": {
+     "n": 30638,
+     "mae": 8.053,
+     "rmse": 11.331,
+     "bias": -5.05,
+     "corr": 0.355
+    },
+    "seasonal AR (B1)": {
+     "n": 30638,
+     "mae": 3.875,
+     "rmse": 6.929,
+     "bias": -1.244,
+     "corr": 0.768
+    },
+    "XGBoost with station history (B2)": {
+     "n": 30638,
+     "mae": 3.873,
+     "rmse": 6.982,
+     "bias": -1.391,
+     "corr": 0.766
+    },
+    "LSTM per station (B3)": {
+     "n": 30638,
+     "mae": 3.871,
+     "rmse": 6.882,
+     "bias": -1.362,
+     "corr": 0.773
+    },
+    "station graph network (B4)": {
+     "n": 30638,
+     "mae": 4.195,
+     "rmse": 7.214,
+     "bias": -1.832,
+     "corr": 0.755
+    },
+    "raw CAMS (B6)": {
+     "n": 30638,
+     "mae": 17.181,
+     "rmse": 21.554,
+     "bias": 14.307,
+     "corr": 0.075
+    },
+    "CAMS + network bias + station layer": {
+     "n": 30638,
+     "mae": 6.266,
+     "rmse": 9.467,
+     "bias": 0.901,
+     "corr": 0.617
+    },
+    "Sora: correction only": {
+     "n": 30638,
+     "mae": 6.874,
+     "rmse": 10.201,
+     "bias": -3.256,
+     "corr": 0.456
+    },
+    "Sora: correction + network bias": {
+     "n": 30638,
+     "mae": 6.874,
+     "rmse": 10.201,
+     "bias": -3.256,
+     "corr": 0.456
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 30638,
+     "mae": 4.827,
+     "rmse": 7.64,
+     "bias": -2.657,
+     "corr": 0.739
+    }
+   },
+   "3h": {
+    "persistence": {
+     "n": 30321,
+     "mae": 4.464,
+     "rmse": 8.64,
+     "bias": 0.024,
+     "corr": 0.687
+    },
+    "climatology": {
+     "n": 30606,
+     "mae": 8.051,
+     "rmse": 11.327,
+     "bias": -5.048,
+     "corr": 0.355
+    },
+    "seasonal AR (B1)": {
+     "n": 30606,
+     "mae": 4.037,
+     "rmse": 7.19,
+     "bias": -1.304,
+     "corr": 0.747
+    },
+    "XGBoost with station history (B2)": {
+     "n": 30606,
+     "mae": 3.992,
+     "rmse": 7.123,
+     "bias": -1.407,
+     "corr": 0.754
+    },
+    "LSTM per station (B3)": {
+     "n": 30606,
+     "mae": 3.945,
+     "rmse": 7.013,
+     "bias": -1.356,
+     "corr": 0.762
+    },
+    "station graph network (B4)": {
+     "n": 30606,
+     "mae": 4.294,
+     "rmse": 7.359,
+     "bias": -1.922,
+     "corr": 0.744
+    },
+    "raw CAMS (B6)": {
+     "n": 30606,
+     "mae": 17.185,
+     "rmse": 21.56,
+     "bias": 14.311,
+     "corr": 0.075
+    },
+    "CAMS + network bias + station layer": {
+     "n": 30606,
+     "mae": 6.618,
+     "rmse": 9.95,
+     "bias": 1.428,
+     "corr": 0.6
+    },
+    "Sora: correction only": {
+     "n": 30606,
+     "mae": 6.872,
+     "rmse": 10.197,
+     "bias": -3.254,
+     "corr": 0.456
+    },
+    "Sora: correction + network bias": {
+     "n": 30606,
+     "mae": 6.872,
+     "rmse": 10.197,
+     "bias": -3.254,
+     "corr": 0.456
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 30606,
+     "mae": 4.903,
+     "rmse": 7.754,
+     "bias": -2.66,
+     "corr": 0.728
+    }
+   },
+   "6h": {
+    "persistence": {
+     "n": 30218,
+     "mae": 4.652,
+     "rmse": 8.973,
+     "bias": 0.023,
+     "corr": 0.663
+    },
+    "climatology": {
+     "n": 30558,
+     "mae": 8.05,
+     "rmse": 11.326,
+     "bias": -5.046,
+     "corr": 0.355
+    },
+    "seasonal AR (B1)": {
+     "n": 30558,
+     "mae": 4.174,
+     "rmse": 7.353,
+     "bias": -1.299,
+     "corr": 0.733
+    },
+    "XGBoost with station history (B2)": {
+     "n": 30558,
+     "mae": 4.142,
+     "rmse": 7.34,
+     "bias": -1.627,
+     "corr": 0.74
+    },
+    "LSTM per station (B3)": {
+     "n": 30558,
+     "mae": 4.109,
+     "rmse": 7.224,
+     "bias": -1.404,
+     "corr": 0.746
+    },
+    "station graph network (B4)": {
+     "n": 30558,
+     "mae": 4.44,
+     "rmse": 7.546,
+     "bias": -2.028,
+     "corr": 0.73
+    },
+    "raw CAMS (B6)": {
+     "n": 30558,
+     "mae": 17.187,
+     "rmse": 21.565,
+     "bias": 14.313,
+     "corr": 0.075
+    },
+    "CAMS + network bias + station layer": {
+     "n": 30558,
+     "mae": 7.059,
+     "rmse": 10.506,
+     "bias": 2.141,
+     "corr": 0.584
+    },
+    "Sora: correction only": {
+     "n": 30558,
+     "mae": 6.87,
+     "rmse": 10.195,
+     "bias": -3.251,
+     "corr": 0.456
+    },
+    "Sora: correction + network bias": {
+     "n": 30558,
+     "mae": 6.87,
+     "rmse": 10.195,
+     "bias": -3.251,
+     "corr": 0.456
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 30558,
+     "mae": 5.021,
+     "rmse": 7.895,
+     "bias": -2.664,
+     "corr": 0.715
+    }
+   },
+   "12h": {
+    "persistence": {
+     "n": 30072,
+     "mae": 5.054,
+     "rmse": 9.601,
+     "bias": 0.044,
+     "corr": 0.615
+    },
+    "climatology": {
+     "n": 30468,
+     "mae": 8.042,
+     "rmse": 11.315,
+     "bias": -5.037,
+     "corr": 0.355
+    },
+    "seasonal AR (B1)": {
+     "n": 30468,
+     "mae": 4.433,
+     "rmse": 7.72,
+     "bias": -1.382,
+     "corr": 0.701
+    },
+    "XGBoost with station history (B2)": {
+     "n": 30468,
+     "mae": 4.4,
+     "rmse": 7.649,
+     "bias": -1.676,
+     "corr": 0.712
+    },
+    "LSTM per station (B3)": {
+     "n": 30468,
+     "mae": 4.319,
+     "rmse": 7.49,
+     "bias": -1.457,
+     "corr": 0.723
+    },
+    "station graph network (B4)": {
+     "n": 30468,
+     "mae": 4.639,
+     "rmse": 7.796,
+     "bias": -2.036,
+     "corr": 0.706
+    },
+    "raw CAMS (B6)": {
+     "n": 30468,
+     "mae": 17.194,
+     "rmse": 21.575,
+     "bias": 14.32,
+     "corr": 0.075
+    },
+    "CAMS + network bias + station layer": {
+     "n": 30468,
+     "mae": 7.743,
+     "rmse": 11.345,
+     "bias": 3.437,
+     "corr": 0.569
+    },
+    "Sora: correction only": {
+     "n": 30468,
+     "mae": 6.859,
+     "rmse": 10.18,
+     "bias": -3.236,
+     "corr": 0.457
+    },
+    "Sora: correction + network bias": {
+     "n": 30468,
+     "mae": 6.859,
+     "rmse": 10.18,
+     "bias": -3.236,
+     "corr": 0.457
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 30468,
+     "mae": 5.111,
+     "rmse": 8.013,
+     "bias": -2.672,
+     "corr": 0.704
+    }
+   },
+   "24h": {
+    "persistence": {
+     "n": 29629,
+     "mae": 5.44,
+     "rmse": 10.018,
+     "bias": -0.012,
+     "corr": 0.58
+    },
+    "climatology": {
+     "n": 30292,
+     "mae": 8.021,
+     "rmse": 11.283,
+     "bias": -5.014,
+     "corr": 0.356
+    },
+    "seasonal AR (B1)": {
+     "n": 30292,
+     "mae": 4.823,
+     "rmse": 8.192,
+     "bias": -1.592,
+     "corr": 0.657
+    },
+    "XGBoost with station history (B2)": {
+     "n": 30292,
+     "mae": 4.776,
+     "rmse": 8.123,
+     "bias": -1.878,
+     "corr": 0.668
+    },
+    "LSTM per station (B3)": {
+     "n": 30292,
+     "mae": 4.707,
+     "rmse": 7.968,
+     "bias": -1.495,
+     "corr": 0.678
+    },
+    "station graph network (B4)": {
+     "n": 30292,
+     "mae": 4.951,
+     "rmse": 8.212,
+     "bias": -2.126,
+     "corr": 0.664
+    },
+    "raw CAMS (B6)": {
+     "n": 30292,
+     "mae": 17.167,
+     "rmse": 21.544,
+     "bias": 14.281,
+     "corr": 0.073
+    },
+    "CAMS + network bias + station layer": {
+     "n": 30292,
+     "mae": 9.478,
+     "rmse": 13.329,
+     "bias": 5.749,
+     "corr": 0.52
+    },
+    "Sora: correction only": {
+     "n": 30292,
+     "mae": 6.833,
+     "rmse": 10.141,
+     "bias": -3.204,
+     "corr": 0.459
+    },
+    "Sora: correction + network bias": {
+     "n": 30292,
+     "mae": 6.833,
+     "rmse": 10.141,
+     "bias": -3.204,
+     "corr": 0.459
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 30292,
+     "mae": 5.399,
+     "rmse": 8.422,
+     "bias": -2.685,
+     "corr": 0.661
+    }
+   },
+   "48h": {
+    "persistence": {
+     "n": 28710,
+     "mae": 5.973,
+     "rmse": 10.762,
+     "bias": -0.036,
+     "corr": 0.516
+    },
+    "climatology": {
+     "n": 29935,
+     "mae": 8.006,
+     "rmse": 11.274,
+     "bias": -4.991,
+     "corr": 0.355
+    },
+    "seasonal AR (B1)": {
+     "n": 29935,
+     "mae": 5.323,
+     "rmse": 8.797,
+     "bias": -1.78,
+     "corr": 0.594
+    },
+    "XGBoost with station history (B2)": {
+     "n": 29935,
+     "mae": 5.242,
+     "rmse": 8.693,
+     "bias": -2.049,
+     "corr": 0.609
+    },
+    "LSTM per station (B3)": {
+     "n": 29935,
+     "mae": 5.176,
+     "rmse": 8.541,
+     "bias": -1.766,
+     "corr": 0.623
+    },
+    "station graph network (B4)": {
+     "n": 29935,
+     "mae": 5.374,
+     "rmse": 8.733,
+     "bias": -2.345,
+     "corr": 0.611
+    },
+    "raw CAMS (B6)": {
+     "n": 29935,
+     "mae": 17.021,
+     "rmse": 21.376,
+     "bias": 14.109,
+     "corr": 0.072
+    },
+    "CAMS + network bias + station layer": {
+     "n": 29935,
+     "mae": 11.958,
+     "rmse": 16.136,
+     "bias": 8.976,
+     "corr": 0.462
+    },
+    "Sora: correction only": {
+     "n": 29935,
+     "mae": 6.807,
+     "rmse": 10.121,
+     "bias": -3.159,
+     "corr": 0.46
+    },
+    "Sora: correction + network bias": {
+     "n": 29935,
+     "mae": 6.807,
+     "rmse": 10.121,
+     "bias": -3.159,
+     "corr": 0.46
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 29935,
+     "mae": 5.673,
+     "rmse": 8.821,
+     "bias": -2.689,
+     "corr": 0.618
+    }
+   },
+   "72h": {
+    "persistence": {
+     "n": 28214,
+     "mae": 6.373,
+     "rmse": 11.222,
+     "bias": -0.132,
+     "corr": 0.472
+    },
+    "climatology": {
+     "n": 29589,
+     "mae": 8.0,
+     "rmse": 11.284,
+     "bias": -4.992,
+     "corr": 0.354
+    },
+    "seasonal AR (B1)": {
+     "n": 29589,
+     "mae": 5.614,
+     "rmse": 9.103,
+     "bias": -1.939,
+     "corr": 0.56
+    },
+    "XGBoost with station history (B2)": {
+     "n": 29589,
+     "mae": 5.527,
+     "rmse": 9.006,
+     "bias": -2.192,
+     "corr": 0.576
+    },
+    "LSTM per station (B3)": {
+     "n": 29589,
+     "mae": 5.473,
+     "rmse": 8.822,
+     "bias": -2.038,
+     "corr": 0.595
+    },
+    "station graph network (B4)": {
+     "n": 29589,
+     "mae": 5.634,
+     "rmse": 8.974,
+     "bias": -2.527,
+     "corr": 0.586
+    },
+    "raw CAMS (B6)": {
+     "n": 29589,
+     "mae": 16.877,
+     "rmse": 21.177,
+     "bias": 13.945,
+     "corr": 0.073
+    },
+    "CAMS + network bias + station layer": {
+     "n": 29589,
+     "mae": 13.524,
+     "rmse": 17.801,
+     "bias": 10.971,
+     "corr": 0.419
+    },
+    "Sora: correction only": {
+     "n": 29589,
+     "mae": 6.792,
+     "rmse": 10.122,
+     "bias": -3.141,
+     "corr": 0.46
+    },
+    "Sora: correction + network bias": {
+     "n": 29589,
+     "mae": 6.792,
+     "rmse": 10.122,
+     "bias": -3.141,
+     "corr": 0.46
+    },
+    "Sora as served (correction + network bias + station layer)": {
+     "n": 29589,
+     "mae": 5.856,
+     "rmse": 9.057,
+     "bias": -2.687,
+     "corr": 0.592
+    }
+   }
+  }
+ },
+ "calibration": {
+  "pm25": {
+   "q_by_lead": {
+    "1": [
+     -0.906,
+     0.7982
+    ],
+    "3": [
+     -0.9088,
+     0.7985
+    ],
+    "6": [
+     -0.919,
+     0.8033
+    ],
+    "12": [
+     -0.9381,
+     0.7901
+    ],
+    "24": [
+     -0.9594,
+     0.78
+    ],
+    "48": [
+     -0.9835,
+     0.7544
+    ],
+    "72": [
+     -0.9947,
+     0.7424
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 24661,
+      "coverage": 0.902,
+      "rel_width": 1.438
+     },
+     "per_lead_range": {
+      "n": 24661,
+      "coverage": 0.903,
+      "rel_width": 1.402
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 24635,
+      "coverage": 0.902,
+      "rel_width": 1.438
+     },
+     "per_lead_range": {
+      "n": 24635,
+      "coverage": 0.902,
+      "rel_width": 1.404
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 24598,
+      "coverage": 0.902,
+      "rel_width": 1.438
+     },
+     "per_lead_range": {
+      "n": 24598,
+      "coverage": 0.903,
+      "rel_width": 1.412
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 24529,
+      "coverage": 0.903,
+      "rel_width": 1.437
+     },
+     "per_lead_range": {
+      "n": 24529,
+      "coverage": 0.904,
+      "rel_width": 1.415
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 24385,
+      "coverage": 0.9,
+      "rel_width": 1.437
+     },
+     "per_lead_range": {
+      "n": 24385,
+      "coverage": 0.902,
+      "rel_width": 1.421
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 24108,
+      "coverage": 0.934,
+      "rel_width": 1.545
+     },
+     "per_lead_range": {
+      "n": 24108,
+      "coverage": 0.898,
+      "rel_width": 1.42
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 23818,
+      "coverage": 0.956,
+      "rel_width": 1.634
+     },
+     "per_lead_range": {
+      "n": 23818,
+      "coverage": 0.898,
+      "rel_width": 1.42
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 4061,
+      "coverage": 0.832,
+      "rel_width": 1.202,
+      "crps": 22.38
+     },
+     "start 1h, 3h": {
+      "n": 3874,
+      "coverage": 0.851,
+      "rel_width": 1.184,
+      "crps": 65.14
+     },
+     "start 1h, 8h": {
+      "n": 3538,
+      "coverage": 0.889,
+      "rel_width": 1.151,
+      "crps": 158.71
+     },
+     "start 6h, 1h": {
+      "n": 4087,
+      "coverage": 0.825,
+      "rel_width": 1.206,
+      "crps": 23.07
+     },
+     "start 6h, 3h": {
+      "n": 3903,
+      "coverage": 0.855,
+      "rel_width": 1.186,
+      "crps": 65.51
+     },
+     "start 6h, 8h": {
+      "n": 3611,
+      "coverage": 0.884,
+      "rel_width": 1.152,
+      "crps": 160.3
+     },
+     "start 24h, 1h": {
+      "n": 4091,
+      "coverage": 0.822,
+      "rel_width": 1.206,
+      "crps": 24.19
+     },
+     "start 24h, 3h": {
+      "n": 3911,
+      "coverage": 0.839,
+      "rel_width": 1.19,
+      "crps": 69.03
+     },
+     "start 24h, 8h": {
+      "n": 3620,
+      "coverage": 0.875,
+      "rel_width": 1.171,
+      "crps": 171.73
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3774,
+      "brier": 0.2829,
+      "ece": 0.1928,
+      "confident_share": 0.641,
+      "confident_right": 0.62,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.038,
+        "observed": 0.357,
+        "n": 474
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.147,
+        "observed": 0.427,
+        "n": 370
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.248,
+        "observed": 0.402,
+        "n": 341
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.351,
+        "observed": 0.459,
+        "n": 331
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.55,
+        "n": 327
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.548,
+        "observed": 0.489,
+        "n": 350
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.549,
+        "n": 346
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.752,
+        "observed": 0.538,
+        "n": 329
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.852,
+        "observed": 0.633,
+        "n": 379
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.962,
+        "observed": 0.687,
+        "n": 527
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1894,
+      "brier": 0.2306,
+      "ece": 0.0631,
+      "confident_share": 0.44,
+      "confident_right": 0.711,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.054,
+        "observed": 0.172,
+        "n": 64
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.153,
+        "observed": 0.252,
+        "n": 131
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.256,
+        "observed": 0.333,
+        "n": 231
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.35,
+        "observed": 0.396,
+        "n": 230
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.447,
+        "observed": 0.454,
+        "n": 280
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.502,
+        "n": 259
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.596,
+        "n": 292
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.751,
+        "observed": 0.671,
+        "n": 222
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.733,
+        "n": 120
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.943,
+        "observed": 0.769,
+        "n": 65
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 4061,
+      "coverage": 0.873,
+      "rel_width": 1.301,
+      "crps": 22.48
+     },
+     "start 1h, 3h": {
+      "n": 3874,
+      "coverage": 0.885,
+      "rel_width": 1.283,
+      "crps": 65.51
+     },
+     "start 1h, 8h": {
+      "n": 3538,
+      "coverage": 0.918,
+      "rel_width": 1.251,
+      "crps": 160.43
+     },
+     "start 6h, 1h": {
+      "n": 4087,
+      "coverage": 0.868,
+      "rel_width": 1.31,
+      "crps": 23.14
+     },
+     "start 6h, 3h": {
+      "n": 3903,
+      "coverage": 0.889,
+      "rel_width": 1.289,
+      "crps": 65.92
+     },
+     "start 6h, 8h": {
+      "n": 3611,
+      "coverage": 0.914,
+      "rel_width": 1.247,
+      "crps": 161.85
+     },
+     "start 24h, 1h": {
+      "n": 4091,
+      "coverage": 0.85,
+      "rel_width": 1.284,
+      "crps": 24.21
+     },
+     "start 24h, 3h": {
+      "n": 3911,
+      "coverage": 0.871,
+      "rel_width": 1.267,
+      "crps": 69.3
+     },
+     "start 24h, 8h": {
+      "n": 3620,
+      "coverage": 0.899,
+      "rel_width": 1.243,
+      "crps": 172.88
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3774,
+      "brier": 0.2762,
+      "ece": 0.1734,
+      "confident_share": 0.605,
+      "confident_right": 0.623,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.041,
+        "observed": 0.327,
+        "n": 391
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.146,
+        "observed": 0.45,
+        "n": 347
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.248,
+        "observed": 0.399,
+        "n": 376
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.447,
+        "n": 367
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.538,
+        "n": 351
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.504,
+        "n": 401
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.552,
+        "n": 373
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.75,
+        "observed": 0.568,
+        "n": 352
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.849,
+        "observed": 0.633,
+        "n": 376
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.956,
+        "observed": 0.689,
+        "n": 440
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1894,
+      "brier": 0.2288,
+      "ece": 0.0474,
+      "confident_share": 0.382,
+      "confident_right": 0.717,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.059,
+        "observed": 0.146,
+        "n": 48
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.157,
+        "observed": 0.231,
+        "n": 108
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.344,
+        "n": 212
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.349,
+        "observed": 0.362,
+        "n": 265
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.455,
+        "n": 301
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.548,
+        "observed": 0.505,
+        "n": 305
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.609,
+        "n": 299
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.687,
+        "n": 201
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.741,
+        "n": 108
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.936,
+        "observed": 0.809,
+        "n": 47
+       }
+      ]
+     }
+    }
+   }
+  },
+  "pm10": {
+   "q_by_lead": {
+    "1": [
+     -0.8442,
+     0.7928
+    ],
+    "3": [
+     -0.837,
+     0.8192
+    ],
+    "6": [
+     -0.8267,
+     0.8339
+    ],
+    "12": [
+     -0.8316,
+     0.8463
+    ],
+    "24": [
+     -0.8206,
+     0.8654
+    ],
+    "48": [
+     -0.8145,
+     0.8886
+    ],
+    "72": [
+     -0.8111,
+     0.8956
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 33848,
+      "coverage": 0.927,
+      "rel_width": 1.355
+     },
+     "per_lead_range": {
+      "n": 33848,
+      "coverage": 0.927,
+      "rel_width": 1.355
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 33812,
+      "coverage": 0.926,
+      "rel_width": 1.355
+     },
+     "per_lead_range": {
+      "n": 33812,
+      "coverage": 0.929,
+      "rel_width": 1.365
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 33759,
+      "coverage": 0.924,
+      "rel_width": 1.355
+     },
+     "per_lead_range": {
+      "n": 33759,
+      "coverage": 0.927,
+      "rel_width": 1.368
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 33664,
+      "coverage": 0.924,
+      "rel_width": 1.355
+     },
+     "per_lead_range": {
+      "n": 33664,
+      "coverage": 0.93,
+      "rel_width": 1.377
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 33466,
+      "coverage": 0.92,
+      "rel_width": 1.355
+     },
+     "per_lead_range": {
+      "n": 33466,
+      "coverage": 0.927,
+      "rel_width": 1.382
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 33096,
+      "coverage": 0.949,
+      "rel_width": 1.474
+     },
+     "per_lead_range": {
+      "n": 33096,
+      "coverage": 0.928,
+      "rel_width": 1.39
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 32693,
+      "coverage": 0.967,
+      "rel_width": 1.574
+     },
+     "per_lead_range": {
+      "n": 32693,
+      "coverage": 0.928,
+      "rel_width": 1.392
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5569,
+      "coverage": 0.921,
+      "rel_width": 1.347,
+      "crps": 43.6
+     },
+     "start 1h, 3h": {
+      "n": 5295,
+      "coverage": 0.93,
+      "rel_width": 1.326,
+      "crps": 126.01
+     },
+     "start 1h, 8h": {
+      "n": 4826,
+      "coverage": 0.955,
+      "rel_width": 1.288,
+      "crps": 304.31
+     },
+     "start 6h, 1h": {
+      "n": 5596,
+      "coverage": 0.922,
+      "rel_width": 1.352,
+      "crps": 43.96
+     },
+     "start 6h, 3h": {
+      "n": 5337,
+      "coverage": 0.934,
+      "rel_width": 1.329,
+      "crps": 125.35
+     },
+     "start 6h, 8h": {
+      "n": 4918,
+      "coverage": 0.949,
+      "rel_width": 1.289,
+      "crps": 306.8
+     },
+     "start 24h, 1h": {
+      "n": 5602,
+      "coverage": 0.913,
+      "rel_width": 1.35,
+      "crps": 45.4
+     },
+     "start 24h, 3h": {
+      "n": 5348,
+      "coverage": 0.931,
+      "rel_width": 1.331,
+      "crps": 130.28
+     },
+     "start 24h, 8h": {
+      "n": 4931,
+      "coverage": 0.95,
+      "rel_width": 1.305,
+      "crps": 321.29
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 5160,
+      "brier": 0.257,
+      "ece": 0.1133,
+      "confident_share": 0.496,
+      "confident_right": 0.65,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.047,
+        "observed": 0.265,
+        "n": 344
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.319,
+        "n": 433
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.379,
+        "n": 525
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.44,
+        "n": 643
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.453,
+        "n": 645
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.533,
+        "n": 670
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.59,
+        "n": 644
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.623,
+        "n": 507
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.848,
+        "observed": 0.598,
+        "n": 400
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.958,
+        "observed": 0.668,
+        "n": 349
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2627,
+      "brier": 0.2417,
+      "ece": 0.0557,
+      "confident_share": 0.307,
+      "confident_right": 0.694,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.067,
+        "observed": 0.355,
+        "n": 31
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.157,
+        "observed": 0.293,
+        "n": 123
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.29,
+        "n": 252
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.416,
+        "n": 387
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.481,
+        "n": 497
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.533,
+        "n": 542
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.597,
+        "n": 395
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.671,
+        "n": 225
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.719,
+        "n": 135
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.936,
+        "observed": 0.625,
+        "n": 40
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5569,
+      "coverage": 0.909,
+      "rel_width": 1.296,
+      "crps": 43.2
+     },
+     "start 1h, 3h": {
+      "n": 5295,
+      "coverage": 0.922,
+      "rel_width": 1.289,
+      "crps": 125.08
+     },
+     "start 1h, 8h": {
+      "n": 4826,
+      "coverage": 0.951,
+      "rel_width": 1.269,
+      "crps": 302.78
+     },
+     "start 6h, 1h": {
+      "n": 5596,
+      "coverage": 0.92,
+      "rel_width": 1.345,
+      "crps": 43.91
+     },
+     "start 6h, 3h": {
+      "n": 5337,
+      "coverage": 0.933,
+      "rel_width": 1.325,
+      "crps": 125.24
+     },
+     "start 6h, 8h": {
+      "n": 4918,
+      "coverage": 0.949,
+      "rel_width": 1.291,
+      "crps": 306.93
+     },
+     "start 24h, 1h": {
+      "n": 5602,
+      "coverage": 0.922,
+      "rel_width": 1.377,
+      "crps": 45.6
+     },
+     "start 24h, 3h": {
+      "n": 5348,
+      "coverage": 0.938,
+      "rel_width": 1.359,
+      "crps": 131.01
+     },
+     "start 24h, 8h": {
+      "n": 4931,
+      "coverage": 0.959,
+      "rel_width": 1.335,
+      "crps": 323.68
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 5160,
+      "brier": 0.2583,
+      "ece": 0.116,
+      "confident_share": 0.51,
+      "confident_right": 0.647,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.046,
+        "observed": 0.273,
+        "n": 366
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.147,
+        "observed": 0.317,
+        "n": 435
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.377,
+        "n": 525
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.442,
+        "n": 647
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.448,
+        "n": 630
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.539,
+        "n": 651
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.599,
+        "n": 601
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.61,
+        "n": 526
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.85,
+        "observed": 0.595,
+        "n": 405
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.959,
+        "observed": 0.671,
+        "n": 374
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2627,
+      "brier": 0.2425,
+      "ece": 0.0608,
+      "confident_share": 0.325,
+      "confident_right": 0.692,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.065,
+        "observed": 0.317,
+        "n": 41
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.157,
+        "observed": 0.287,
+        "n": 136
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.256,
+        "observed": 0.298,
+        "n": 252
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.423,
+        "n": 385
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.481,
+        "n": 476
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.527,
+        "n": 514
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.601,
+        "n": 398
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.68,
+        "n": 228
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.687,
+        "n": 147
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.939,
+        "observed": 0.66,
+        "n": 50
+       }
+      ]
+     }
+    }
+   }
+  },
+  "no2": {
+   "q_by_lead": {
+    "1": [
+     -1.1719,
+     1.0392
+    ],
+    "3": [
+     -1.1806,
+     1.0386
+    ],
+    "6": [
+     -1.1801,
+     1.0388
+    ],
+    "12": [
+     -1.1799,
+     1.0395
+    ],
+    "24": [
+     -1.1787,
+     1.0411
+    ],
+    "48": [
+     -1.1793,
+     1.0426
+    ],
+    "72": [
+     -1.1794,
+     1.0448
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 46447,
+      "coverage": 0.92,
+      "rel_width": 1.601
+     },
+     "per_lead_range": {
+      "n": 46447,
+      "coverage": 0.931,
+      "rel_width": 1.638
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 46401,
+      "coverage": 0.92,
+      "rel_width": 1.601
+     },
+     "per_lead_range": {
+      "n": 46401,
+      "coverage": 0.932,
+      "rel_width": 1.641
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 46331,
+      "coverage": 0.92,
+      "rel_width": 1.601
+     },
+     "per_lead_range": {
+      "n": 46331,
+      "coverage": 0.932,
+      "rel_width": 1.641
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 46195,
+      "coverage": 0.921,
+      "rel_width": 1.601
+     },
+     "per_lead_range": {
+      "n": 46195,
+      "coverage": 0.932,
+      "rel_width": 1.641
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 45921,
+      "coverage": 0.921,
+      "rel_width": 1.601
+     },
+     "per_lead_range": {
+      "n": 45921,
+      "coverage": 0.932,
+      "rel_width": 1.641
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 45402,
+      "coverage": 0.944,
+      "rel_width": 1.683
+     },
+     "per_lead_range": {
+      "n": 45402,
+      "coverage": 0.932,
+      "rel_width": 1.642
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 44864,
+      "coverage": 0.961,
+      "rel_width": 1.749
+     },
+     "per_lead_range": {
+      "n": 44864,
+      "coverage": 0.933,
+      "rel_width": 1.643
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7665,
+      "coverage": 0.888,
+      "rel_width": 1.509,
+      "crps": 12.58
+     },
+     "start 1h, 3h": {
+      "n": 7365,
+      "coverage": 0.899,
+      "rel_width": 1.502,
+      "crps": 35.93
+     },
+     "start 1h, 8h": {
+      "n": 6878,
+      "coverage": 0.923,
+      "rel_width": 1.494,
+      "crps": 89.92
+     },
+     "start 6h, 1h": {
+      "n": 7709,
+      "coverage": 0.882,
+      "rel_width": 1.51,
+      "crps": 12.69
+     },
+     "start 6h, 3h": {
+      "n": 7431,
+      "coverage": 0.896,
+      "rel_width": 1.503,
+      "crps": 36.49
+     },
+     "start 6h, 8h": {
+      "n": 6998,
+      "coverage": 0.92,
+      "rel_width": 1.495,
+      "crps": 90.05
+     },
+     "start 24h, 1h": {
+      "n": 7714,
+      "coverage": 0.882,
+      "rel_width": 1.508,
+      "crps": 12.7
+     },
+     "start 24h, 3h": {
+      "n": 7437,
+      "coverage": 0.898,
+      "rel_width": 1.507,
+      "crps": 36.45
+     },
+     "start 24h, 8h": {
+      "n": 7006,
+      "coverage": 0.925,
+      "rel_width": 1.509,
+      "crps": 90.22
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 7245,
+      "brier": 0.2473,
+      "ece": 0.151,
+      "confident_share": 0.675,
+      "confident_right": 0.692,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.038,
+        "observed": 0.259,
+        "n": 1104
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.146,
+        "observed": 0.283,
+        "n": 912
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.251,
+        "observed": 0.285,
+        "n": 799
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.355,
+        "n": 664
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.447,
+        "observed": 0.401,
+        "n": 614
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.405,
+        "n": 573
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.487,
+        "n": 505
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.489,
+        "n": 487
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.852,
+        "observed": 0.589,
+        "n": 462
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.97,
+        "observed": 0.74,
+        "n": 1125
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3219,
+      "brier": 0.2213,
+      "ece": 0.0507,
+      "confident_share": 0.441,
+      "confident_right": 0.751,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.057,
+        "observed": 0.14,
+        "n": 114
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.151,
+        "observed": 0.255,
+        "n": 235
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.256,
+        "observed": 0.297,
+        "n": 377
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.411,
+        "n": 414
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.509,
+        "n": 440
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.539,
+        "n": 482
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.582,
+        "n": 464
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.712,
+        "n": 372
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.792,
+        "n": 226
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.939,
+        "observed": 0.884,
+        "n": 95
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7665,
+      "coverage": 0.894,
+      "rel_width": 1.534,
+      "crps": 12.61
+     },
+     "start 1h, 3h": {
+      "n": 7365,
+      "coverage": 0.907,
+      "rel_width": 1.528,
+      "crps": 36.04
+     },
+     "start 1h, 8h": {
+      "n": 6878,
+      "coverage": 0.93,
+      "rel_width": 1.52,
+      "crps": 90.34
+     },
+     "start 6h, 1h": {
+      "n": 7709,
+      "coverage": 0.888,
+      "rel_width": 1.535,
+      "crps": 12.71
+     },
+     "start 6h, 3h": {
+      "n": 7431,
+      "coverage": 0.905,
+      "rel_width": 1.529,
+      "crps": 36.6
+     },
+     "start 6h, 8h": {
+      "n": 6998,
+      "coverage": 0.926,
+      "rel_width": 1.521,
+      "crps": 90.47
+     },
+     "start 24h, 1h": {
+      "n": 7714,
+      "coverage": 0.89,
+      "rel_width": 1.536,
+      "crps": 12.74
+     },
+     "start 24h, 3h": {
+      "n": 7437,
+      "coverage": 0.908,
+      "rel_width": 1.534,
+      "crps": 36.58
+     },
+     "start 24h, 8h": {
+      "n": 7006,
+      "coverage": 0.931,
+      "rel_width": 1.536,
+      "crps": 90.72
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 7245,
+      "brier": 0.2458,
+      "ece": 0.1465,
+      "confident_share": 0.664,
+      "confident_right": 0.696,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.038,
+        "observed": 0.255,
+        "n": 1041
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.147,
+        "observed": 0.287,
+        "n": 930
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.279,
+        "n": 795
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.349,
+        "n": 693
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.447,
+        "observed": 0.406,
+        "n": 633
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.403,
+        "n": 591
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.478,
+        "n": 517
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.508,
+        "n": 494
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.852,
+        "observed": 0.593,
+        "n": 459
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.969,
+        "observed": 0.745,
+        "n": 1092
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3219,
+      "brier": 0.2208,
+      "ece": 0.0457,
+      "confident_share": 0.426,
+      "confident_right": 0.75,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.059,
+        "observed": 0.137,
+        "n": 102
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.152,
+        "observed": 0.229,
+        "n": 231
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.315,
+        "n": 362
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.351,
+        "observed": 0.397,
+        "n": 423
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.502,
+        "n": 456
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.539,
+        "n": 503
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.595,
+        "n": 467
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.705,
+        "n": 369
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.849,
+        "observed": 0.804,
+        "n": 219
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.937,
+        "observed": 0.885,
+        "n": 87
+       }
+      ]
+     }
+    }
+   }
+  },
+  "o3": {
+   "q_by_lead": {
+    "1": [
+     -1.4728,
+     1.4056
+    ],
+    "3": [
+     -1.5102,
+     1.4124
+    ],
+    "6": [
+     -1.5114,
+     1.4122
+    ],
+    "12": [
+     -1.5154,
+     1.414
+    ],
+    "24": [
+     -1.5135,
+     1.4135
+    ],
+    "48": [
+     -1.5167,
+     1.4167
+    ],
+    "72": [
+     -1.5102,
+     1.4212
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 21730,
+      "coverage": 0.924,
+      "rel_width": 1.815
+     },
+     "per_lead_range": {
+      "n": 21730,
+      "coverage": 0.933,
+      "rel_width": 1.839
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 21707,
+      "coverage": 0.924,
+      "rel_width": 1.815
+     },
+     "per_lead_range": {
+      "n": 21707,
+      "coverage": 0.937,
+      "rel_width": 1.848
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 21671,
+      "coverage": 0.924,
+      "rel_width": 1.816
+     },
+     "per_lead_range": {
+      "n": 21671,
+      "coverage": 0.937,
+      "rel_width": 1.848
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 21606,
+      "coverage": 0.925,
+      "rel_width": 1.816
+     },
+     "per_lead_range": {
+      "n": 21606,
+      "coverage": 0.938,
+      "rel_width": 1.849
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 21474,
+      "coverage": 0.925,
+      "rel_width": 1.816
+     },
+     "per_lead_range": {
+      "n": 21474,
+      "coverage": 0.938,
+      "rel_width": 1.848
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 21227,
+      "coverage": 0.946,
+      "rel_width": 1.859
+     },
+     "per_lead_range": {
+      "n": 21227,
+      "coverage": 0.939,
+      "rel_width": 1.85
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 20961,
+      "coverage": 0.964,
+      "rel_width": 1.893
+     },
+     "per_lead_range": {
+      "n": 20961,
+      "coverage": 0.94,
+      "rel_width": 1.849
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 3554,
+      "coverage": 0.893,
+      "rel_width": 1.75,
+      "crps": 9.9
+     },
+     "start 1h, 3h": {
+      "n": 3379,
+      "coverage": 0.901,
+      "rel_width": 1.743,
+      "crps": 29.18
+     },
+     "start 1h, 8h": {
+      "n": 3019,
+      "coverage": 0.912,
+      "rel_width": 1.733,
+      "crps": 75.28
+     },
+     "start 6h, 1h": {
+      "n": 3604,
+      "coverage": 0.89,
+      "rel_width": 1.751,
+      "crps": 10.58
+     },
+     "start 6h, 3h": {
+      "n": 3414,
+      "coverage": 0.909,
+      "rel_width": 1.744,
+      "crps": 28.84
+     },
+     "start 6h, 8h": {
+      "n": 3082,
+      "coverage": 0.913,
+      "rel_width": 1.734,
+      "crps": 76.34
+     },
+     "start 24h, 1h": {
+      "n": 3606,
+      "coverage": 0.889,
+      "rel_width": 1.749,
+      "crps": 10.52
+     },
+     "start 24h, 3h": {
+      "n": 3418,
+      "coverage": 0.907,
+      "rel_width": 1.746,
+      "crps": 28.67
+     },
+     "start 24h, 8h": {
+      "n": 3086,
+      "coverage": 0.92,
+      "rel_width": 1.742,
+      "crps": 76.15
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3261,
+      "brier": 0.1897,
+      "ece": 0.0949,
+      "confident_share": 0.587,
+      "confident_right": 0.811,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.039,
+        "observed": 0.161,
+        "n": 347
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.15,
+        "observed": 0.215,
+        "n": 265
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.248,
+        "observed": 0.303,
+        "n": 297
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.349,
+        "observed": 0.344,
+        "n": 401
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.32,
+        "n": 369
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.466,
+        "n": 335
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.446,
+        "n": 242
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.753,
+        "observed": 0.495,
+        "n": 111
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.854,
+        "observed": 0.588,
+        "n": 97
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.988,
+        "observed": 0.921,
+        "n": 797
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1654,
+      "brier": 0.2636,
+      "ece": 0.1008,
+      "confident_share": 0.236,
+      "confident_right": 0.541,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.073,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.162,
+        "observed": 0.6,
+        "n": 45
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.258,
+        "observed": 0.421,
+        "n": 152
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.357,
+        "observed": 0.431,
+        "n": 253
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.467,
+        "n": 360
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.43,
+        "n": 384
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.643,
+        "observed": 0.603,
+        "n": 267
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.741,
+        "observed": 0.579,
+        "n": 145
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.837,
+        "observed": 0.476,
+        "n": 42
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.927,
+        "observed": 0.333,
+        "n": 3
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 3554,
+      "coverage": 0.899,
+      "rel_width": 1.758,
+      "crps": 9.92
+     },
+     "start 1h, 3h": {
+      "n": 3379,
+      "coverage": 0.906,
+      "rel_width": 1.753,
+      "crps": 29.25
+     },
+     "start 1h, 8h": {
+      "n": 3019,
+      "coverage": 0.917,
+      "rel_width": 1.744,
+      "crps": 75.54
+     },
+     "start 6h, 1h": {
+      "n": 3604,
+      "coverage": 0.893,
+      "rel_width": 1.762,
+      "crps": 10.61
+     },
+     "start 6h, 3h": {
+      "n": 3414,
+      "coverage": 0.914,
+      "rel_width": 1.756,
+      "crps": 28.94
+     },
+     "start 6h, 8h": {
+      "n": 3082,
+      "coverage": 0.917,
+      "rel_width": 1.746,
+      "crps": 76.64
+     },
+     "start 24h, 1h": {
+      "n": 3606,
+      "coverage": 0.895,
+      "rel_width": 1.761,
+      "crps": 10.55
+     },
+     "start 24h, 3h": {
+      "n": 3418,
+      "coverage": 0.913,
+      "rel_width": 1.757,
+      "crps": 28.77
+     },
+     "start 24h, 8h": {
+      "n": 3086,
+      "coverage": 0.925,
+      "rel_width": 1.754,
+      "crps": 76.47
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3261,
+      "brier": 0.1893,
+      "ece": 0.0926,
+      "confident_share": 0.583,
+      "confident_right": 0.813,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.04,
+        "observed": 0.165,
+        "n": 339
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.151,
+        "observed": 0.215,
+        "n": 265
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.249,
+        "observed": 0.29,
+        "n": 297
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.349,
+        "observed": 0.342,
+        "n": 401
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.337,
+        "n": 374
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.444,
+        "n": 347
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.462,
+        "n": 238
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.754,
+        "observed": 0.5,
+        "n": 110
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.855,
+        "observed": 0.586,
+        "n": 99
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.988,
+        "observed": 0.923,
+        "n": 791
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1654,
+      "brier": 0.2633,
+      "ece": 0.0988,
+      "confident_share": 0.229,
+      "confident_right": 0.54,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.076,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.163,
+        "observed": 0.628,
+        "n": 43
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.258,
+        "observed": 0.415,
+        "n": 147
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.437,
+        "n": 254
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.46,
+        "n": 365
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.432,
+        "n": 391
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.605,
+        "n": 266
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.743,
+        "observed": 0.568,
+        "n": 146
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.84,
+        "observed": 0.5,
+        "n": 36
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.924,
+        "observed": 0.333,
+        "n": 3
+       }
+      ]
+     }
+    }
+   }
+  },
+  "co": {
+   "q_by_lead": {
+    "1": [
+     -0.3441,
+     0.3995
+    ],
+    "3": [
+     -0.3465,
+     0.4006
+    ],
+    "6": [
+     -0.3463,
+     0.401
+    ],
+    "12": [
+     -0.3461,
+     0.4024
+    ],
+    "24": [
+     -0.3465,
+     0.4024
+    ],
+    "48": [
+     -0.3468,
+     0.4027
+    ],
+    "72": [
+     -0.3476,
+     0.4024
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 44998,
+      "coverage": 0.864,
+      "rel_width": 1.409
+     },
+     "per_lead_range": {
+      "n": 44998,
+      "coverage": 0.828,
+      "rel_width": 1.29
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 44954,
+      "coverage": 0.864,
+      "rel_width": 1.409
+     },
+     "per_lead_range": {
+      "n": 44954,
+      "coverage": 0.829,
+      "rel_width": 1.295
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 44887,
+      "coverage": 0.864,
+      "rel_width": 1.409
+     },
+     "per_lead_range": {
+      "n": 44887,
+      "coverage": 0.829,
+      "rel_width": 1.295
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 44752,
+      "coverage": 0.864,
+      "rel_width": 1.408
+     },
+     "per_lead_range": {
+      "n": 44752,
+      "coverage": 0.83,
+      "rel_width": 1.295
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 44477,
+      "coverage": 0.865,
+      "rel_width": 1.408
+     },
+     "per_lead_range": {
+      "n": 44477,
+      "coverage": 0.83,
+      "rel_width": 1.296
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 43962,
+      "coverage": 0.933,
+      "rel_width": 1.682
+     },
+     "per_lead_range": {
+      "n": 43962,
+      "coverage": 0.831,
+      "rel_width": 1.297
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 43434,
+      "coverage": 0.967,
+      "rel_width": 1.89
+     },
+     "per_lead_range": {
+      "n": 43434,
+      "coverage": 0.831,
+      "rel_width": 1.297
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7439,
+      "coverage": 0.614,
+      "rel_width": 0.809,
+      "crps": 0.41
+     },
+     "start 1h, 3h": {
+      "n": 7108,
+      "coverage": 0.627,
+      "rel_width": 0.803,
+      "crps": 1.17
+     },
+     "start 1h, 8h": {
+      "n": 6559,
+      "coverage": 0.664,
+      "rel_width": 0.795,
+      "crps": 2.81
+     },
+     "start 6h, 1h": {
+      "n": 7497,
+      "coverage": 0.614,
+      "rel_width": 0.809,
+      "crps": 0.41
+     },
+     "start 6h, 3h": {
+      "n": 7171,
+      "coverage": 0.629,
+      "rel_width": 0.804,
+      "crps": 1.17
+     },
+     "start 6h, 8h": {
+      "n": 6684,
+      "coverage": 0.66,
+      "rel_width": 0.795,
+      "crps": 2.8
+     },
+     "start 24h, 1h": {
+      "n": 7496,
+      "coverage": 0.616,
+      "rel_width": 0.809,
+      "crps": 0.41
+     },
+     "start 24h, 3h": {
+      "n": 7171,
+      "coverage": 0.636,
+      "rel_width": 0.812,
+      "crps": 1.17
+     },
+     "start 24h, 8h": {
+      "n": 6683,
+      "coverage": 0.679,
+      "rel_width": 0.823,
+      "crps": 2.79
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 6954,
+      "brier": 0.2293,
+      "ece": 0.1725,
+      "confident_share": 0.816,
+      "confident_right": 0.739,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.016,
+        "observed": 0.192,
+        "n": 2357
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.145,
+        "observed": 0.324,
+        "n": 497
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.247,
+        "observed": 0.383,
+        "n": 363
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.385,
+        "n": 366
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.457,
+        "n": 313
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.544,
+        "observed": 0.46,
+        "n": 291
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.65,
+        "observed": 0.555,
+        "n": 308
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.508,
+        "n": 295
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.854,
+        "observed": 0.587,
+        "n": 373
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.986,
+        "observed": 0.758,
+        "n": 1791
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3216,
+      "brier": 0.2183,
+      "ece": 0.0855,
+      "confident_share": 0.588,
+      "confident_right": 0.741,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.046,
+        "observed": 0.167,
+        "n": 329
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.3,
+        "n": 300
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.248,
+        "observed": 0.371,
+        "n": 310
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.35,
+        "observed": 0.346,
+        "n": 338
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.463,
+        "n": 322
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.549,
+        "observed": 0.459,
+        "n": 333
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.569,
+        "n": 332
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.66,
+        "n": 318
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.85,
+        "observed": 0.777,
+        "n": 314
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.958,
+        "observed": 0.838,
+        "n": 320
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7439,
+      "coverage": 0.577,
+      "rel_width": 0.742,
+      "crps": 0.41
+     },
+     "start 1h, 3h": {
+      "n": 7108,
+      "coverage": 0.588,
+      "rel_width": 0.738,
+      "crps": 1.19
+     },
+     "start 1h, 8h": {
+      "n": 6559,
+      "coverage": 0.625,
+      "rel_width": 0.731,
+      "crps": 2.84
+     },
+     "start 6h, 1h": {
+      "n": 7497,
+      "coverage": 0.572,
+      "rel_width": 0.745,
+      "crps": 0.42
+     },
+     "start 6h, 3h": {
+      "n": 7171,
+      "coverage": 0.592,
+      "rel_width": 0.74,
+      "crps": 1.19
+     },
+     "start 6h, 8h": {
+      "n": 6684,
+      "coverage": 0.622,
+      "rel_width": 0.732,
+      "crps": 2.83
+     },
+     "start 24h, 1h": {
+      "n": 7496,
+      "coverage": 0.579,
+      "rel_width": 0.747,
+      "crps": 0.42
+     },
+     "start 24h, 3h": {
+      "n": 7171,
+      "coverage": 0.603,
+      "rel_width": 0.751,
+      "crps": 1.19
+     },
+     "start 24h, 8h": {
+      "n": 6683,
+      "coverage": 0.644,
+      "rel_width": 0.763,
+      "crps": 2.82
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 6954,
+      "brier": 0.233,
+      "ece": 0.1819,
+      "confident_share": 0.832,
+      "confident_right": 0.736,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.015,
+        "observed": 0.197,
+        "n": 2482
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.145,
+        "observed": 0.323,
+        "n": 470
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.248,
+        "observed": 0.42,
+        "n": 319
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.391,
+        "n": 338
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.458,
+        "n": 288
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.544,
+        "observed": 0.434,
+        "n": 265
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.65,
+        "observed": 0.557,
+        "n": 280
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.519,
+        "n": 291
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.857,
+        "observed": 0.577,
+        "n": 350
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.986,
+        "observed": 0.751,
+        "n": 1871
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3216,
+      "brier": 0.2213,
+      "ece": 0.1014,
+      "confident_share": 0.624,
+      "confident_right": 0.735,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.042,
+        "observed": 0.181,
+        "n": 392
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.336,
+        "n": 307
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.249,
+        "observed": 0.352,
+        "n": 293
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.351,
+        "observed": 0.371,
+        "n": 318
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.467,
+        "n": 287
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.463,
+        "n": 298
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.533,
+        "n": 306
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.646,
+        "n": 319
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.853,
+        "observed": 0.739,
+        "n": 318
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.961,
+        "observed": 0.844,
+        "n": 378
+       }
+      ]
+     }
+    }
+   }
+  },
+  "so2": {
+   "q_by_lead": {
+    "1": [
+     -0.7597,
+     1.0263
+    ],
+    "3": [
+     -0.7562,
+     1.0145
+    ],
+    "6": [
+     -0.7561,
+     1.0145
+    ],
+    "12": [
+     -0.7567,
+     1.0157
+    ],
+    "24": [
+     -0.7606,
+     1.0168
+    ],
+    "48": [
+     -0.7623,
+     1.0179
+    ],
+    "72": [
+     -0.7722,
+     1.0158
+    ]
+   },
+   "map_ranges": {
+    "1h": {
+     "meta_range": {
+      "n": 30638,
+      "coverage": 0.886,
+      "rel_width": 1.551
+     },
+     "per_lead_range": {
+      "n": 30638,
+      "coverage": 0.874,
+      "rel_width": 1.506
+     }
+    },
+    "3h": {
+     "meta_range": {
+      "n": 30606,
+      "coverage": 0.886,
+      "rel_width": 1.551
+     },
+     "per_lead_range": {
+      "n": 30606,
+      "coverage": 0.871,
+      "rel_width": 1.498
+     }
+    },
+    "6h": {
+     "meta_range": {
+      "n": 30558,
+      "coverage": 0.885,
+      "rel_width": 1.551
+     },
+     "per_lead_range": {
+      "n": 30558,
+      "coverage": 0.871,
+      "rel_width": 1.498
+     }
+    },
+    "12h": {
+     "meta_range": {
+      "n": 30468,
+      "coverage": 0.886,
+      "rel_width": 1.551
+     },
+     "per_lead_range": {
+      "n": 30468,
+      "coverage": 0.872,
+      "rel_width": 1.499
+     }
+    },
+    "24h": {
+     "meta_range": {
+      "n": 30292,
+      "coverage": 0.886,
+      "rel_width": 1.551
+     },
+     "per_lead_range": {
+      "n": 30292,
+      "coverage": 0.873,
+      "rel_width": 1.502
+     }
+    },
+    "48h": {
+     "meta_range": {
+      "n": 29935,
+      "coverage": 0.915,
+      "rel_width": 1.648
+     },
+     "per_lead_range": {
+      "n": 29935,
+      "coverage": 0.873,
+      "rel_width": 1.503
+     }
+    },
+    "72h": {
+     "meta_range": {
+      "n": 29589,
+      "coverage": 0.939,
+      "rel_width": 1.728
+     },
+     "per_lead_range": {
+      "n": 29589,
+      "coverage": 0.875,
+      "rel_width": 1.507
+     }
+    }
+   },
+   "current": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5043,
+      "coverage": 0.868,
+      "rel_width": 1.529,
+      "crps": 5.11
+     },
+     "start 1h, 3h": {
+      "n": 4811,
+      "coverage": 0.882,
+      "rel_width": 1.525,
+      "crps": 14.95
+     },
+     "start 1h, 8h": {
+      "n": 4340,
+      "coverage": 0.901,
+      "rel_width": 1.521,
+      "crps": 38.38
+     },
+     "start 6h, 1h": {
+      "n": 5109,
+      "coverage": 0.863,
+      "rel_width": 1.528,
+      "crps": 5.06
+     },
+     "start 6h, 3h": {
+      "n": 4850,
+      "coverage": 0.875,
+      "rel_width": 1.525,
+      "crps": 14.98
+     },
+     "start 6h, 8h": {
+      "n": 4430,
+      "coverage": 0.898,
+      "rel_width": 1.522,
+      "crps": 38.18
+     },
+     "start 24h, 1h": {
+      "n": 5113,
+      "coverage": 0.867,
+      "rel_width": 1.529,
+      "crps": 5.03
+     },
+     "start 24h, 3h": {
+      "n": 4858,
+      "coverage": 0.879,
+      "rel_width": 1.53,
+      "crps": 14.9
+     },
+     "start 24h, 8h": {
+      "n": 4439,
+      "coverage": 0.908,
+      "rel_width": 1.536,
+      "crps": 37.87
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 4644,
+      "brier": 0.3051,
+      "ece": 0.2104,
+      "confident_share": 0.55,
+      "confident_right": 0.549,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.043,
+        "observed": 0.388,
+        "n": 412
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.148,
+        "observed": 0.46,
+        "n": 428
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.492,
+        "n": 518
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.5,
+        "n": 568
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.493,
+        "n": 523
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.495,
+        "n": 519
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.506,
+        "n": 482
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.75,
+        "observed": 0.522,
+        "n": 347
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.849,
+        "observed": 0.478,
+        "n": 372
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.963,
+        "observed": 0.625,
+        "n": 475
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2375,
+      "brier": 0.2106,
+      "ece": 0.05,
+      "confident_share": 0.483,
+      "confident_right": 0.769,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.062,
+        "observed": 0.046,
+        "n": 130
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.152,
+        "observed": 0.246,
+        "n": 199
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.25,
+        "observed": 0.349,
+        "n": 252
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.35,
+        "observed": 0.425,
+        "n": 315
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.434,
+        "n": 295
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.543,
+        "n": 326
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.572,
+        "n": 292
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.696,
+        "n": 240
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.85,
+        "observed": 0.819,
+        "n": 215
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.938,
+        "observed": 0.91,
+        "n": 111
+       }
+      ]
+     }
+    }
+   },
+   "per_lead": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5043,
+      "coverage": 0.867,
+      "rel_width": 1.524,
+      "crps": 5.1
+     },
+     "start 1h, 3h": {
+      "n": 4811,
+      "coverage": 0.878,
+      "rel_width": 1.515,
+      "crps": 14.94
+     },
+     "start 1h, 8h": {
+      "n": 4340,
+      "coverage": 0.897,
+      "rel_width": 1.508,
+      "crps": 38.34
+     },
+     "start 6h, 1h": {
+      "n": 5109,
+      "coverage": 0.859,
+      "rel_width": 1.514,
+      "crps": 5.05
+     },
+     "start 6h, 3h": {
+      "n": 4850,
+      "coverage": 0.869,
+      "rel_width": 1.511,
+      "crps": 14.96
+     },
+     "start 6h, 8h": {
+      "n": 4430,
+      "coverage": 0.893,
+      "rel_width": 1.507,
+      "crps": 38.13
+     },
+     "start 24h, 1h": {
+      "n": 5113,
+      "coverage": 0.862,
+      "rel_width": 1.516,
+      "crps": 5.03
+     },
+     "start 24h, 3h": {
+      "n": 4858,
+      "coverage": 0.874,
+      "rel_width": 1.517,
+      "crps": 14.88
+     },
+     "start 24h, 8h": {
+      "n": 4439,
+      "coverage": 0.903,
+      "rel_width": 1.524,
+      "crps": 37.81
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 4644,
+      "brier": 0.3063,
+      "ece": 0.2112,
+      "confident_share": 0.556,
+      "confident_right": 0.546,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.044,
+        "observed": 0.395,
+        "n": 430
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.465,
+        "n": 419
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.488,
+        "n": 525
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.507,
+        "n": 560
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.479,
+        "n": 516
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.504,
+        "n": 510
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.515,
+        "n": 478
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.75,
+        "observed": 0.501,
+        "n": 347
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.85,
+        "observed": 0.481,
+        "n": 374
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.963,
+        "observed": 0.623,
+        "n": 485
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2375,
+      "brier": 0.2107,
+      "ece": 0.0513,
+      "confident_share": 0.488,
+      "confident_right": 0.767,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.061,
+        "observed": 0.045,
+        "n": 134
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.152,
+        "observed": 0.245,
+        "n": 200
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.251,
+        "observed": 0.356,
+        "n": 253
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.349,
+        "observed": 0.426,
+        "n": 310
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.435,
+        "n": 294
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.542,
+        "observed": 0.542,
+        "n": 323
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.576,
+        "n": 290
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.687,
+        "n": 243
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.821,
+        "n": 212
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.939,
+        "observed": 0.905,
+        "n": 116
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "train_info": {
+  "pm25": {
+   "LSTM per station (B3)": {
+    "epochs": 13,
+    "best_es_loss": 0.2442,
+    "seconds": 203
+   },
+   "station graph network (B4)": {
+    "epochs": 12,
+    "best_es_loss": 0.2464,
+    "seconds": 187
+   }
+  },
+  "pm10": {
+   "LSTM per station (B3)": {
+    "epochs": 21,
+    "best_es_loss": 0.3121,
+    "seconds": 341
+   },
+   "station graph network (B4)": {
+    "epochs": 10,
+    "best_es_loss": 0.3369,
+    "seconds": 170
+   }
+  },
+  "no2": {
+   "LSTM per station (B3)": {
+    "epochs": 37,
+    "best_es_loss": 0.2627,
+    "seconds": 596
+   },
+   "station graph network (B4)": {
+    "epochs": 15,
+    "best_es_loss": 0.2776,
+    "seconds": 242
+   }
+  },
+  "o3": {
+   "LSTM per station (B3)": {
+    "epochs": 16,
+    "best_es_loss": 0.3068,
+    "seconds": 251
+   },
+   "station graph network (B4)": {
+    "epochs": 13,
+    "best_es_loss": 0.3056,
+    "seconds": 218
+   }
+  },
+  "co": {
+   "LSTM per station (B3)": {
+    "epochs": 25,
+    "best_es_loss": 0.3264,
+    "seconds": 398
+   },
+   "station graph network (B4)": {
+    "epochs": 23,
+    "best_es_loss": 0.3296,
+    "seconds": 377
+   }
+  },
+  "so2": {
+   "LSTM per station (B3)": {
+    "epochs": 29,
+    "best_es_loss": 0.2889,
+    "seconds": 444
+   },
+   "station graph network (B4)": {
+    "epochs": 11,
+    "best_es_loss": 0.3169,
+    "seconds": 174
+   }
+  }
+ },
+ "travel_mode": {
+  "windows": 26063,
+  "people": 62,
+  "exposure_error_pct": {
+   "speed rule": 31.7,
+   "model": 18.1
+  },
+  "by_true_mode": {
+   "walk": {
+    "speed rule": 4.6,
+    "model": 3.8
+   },
+   "cycle": {
+    "speed rule": 57.4,
+    "model": 8.2
+   },
+   "bus": {
+    "speed rule": 21.7,
+    "model": 18.1
+   },
+   "car": {
+    "speed rule": 11.0,
+    "model": 22.2
+   },
+   "rail": {
+    "speed rule": 120.4,
+    "model": 58.1
+   }
+  }
+ },
+ "sampler_v2": {
+  "pm25": {
+   "error_structure_cal": {
+    "share_city": 0.448,
+    "rho_h": 0.86,
+    "rho_local": 0.616
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 4061,
+     "coverage": 0.896,
+     "rel_width": 1.425,
+     "crps": 22.25
+    },
+    "start 1h, 3h": {
+     "n": 3874,
+     "coverage": 0.883,
+     "rel_width": 1.296,
+     "crps": 64.74
+    },
+    "start 1h, 8h": {
+     "n": 3538,
+     "coverage": 0.863,
+     "rel_width": 1.116,
+     "crps": 158.39
+    },
+    "start 6h, 1h": {
+     "n": 4087,
+     "coverage": 0.89,
+     "rel_width": 1.423,
+     "crps": 23.05
+    },
+    "start 6h, 3h": {
+     "n": 3903,
+     "coverage": 0.885,
+     "rel_width": 1.298,
+     "crps": 65.51
+    },
+    "start 6h, 8h": {
+     "n": 3611,
+     "coverage": 0.866,
+     "rel_width": 1.114,
+     "crps": 160.15
+    },
+    "start 24h, 1h": {
+     "n": 4091,
+     "coverage": 0.894,
+     "rel_width": 1.422,
+     "crps": 23.89
+    },
+    "start 24h, 3h": {
+     "n": 3911,
+     "coverage": 0.883,
+     "rel_width": 1.298,
+     "crps": 68.25
+    },
+    "start 24h, 8h": {
+     "n": 3620,
+     "coverage": 0.859,
+     "rel_width": 1.128,
+     "crps": 170.8
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 3774,
+     "brier": 0.2447,
+     "ece": 0.0612,
+     "confident_share": 0.287,
+     "confident_right": 0.653,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.051,
+       "observed": 0.164,
+       "n": 55
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.158,
+       "observed": 0.347,
+       "n": 121
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.256,
+       "observed": 0.408,
+       "n": 333
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.356,
+       "observed": 0.418,
+       "n": 632
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.473,
+       "n": 715
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.545,
+       "observed": 0.528,
+       "n": 742
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.646,
+       "observed": 0.615,
+       "n": 600
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.744,
+       "observed": 0.628,
+       "n": 390
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.845,
+       "observed": 0.748,
+       "n": 151
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.927,
+       "observed": 0.8,
+       "n": 35
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 1894,
+     "brier": 0.2287,
+     "ece": 0.0365,
+     "confident_share": 0.356,
+     "confident_right": 0.73,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.067,
+       "observed": 0.135,
+       "n": 37
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.153,
+       "observed": 0.234,
+       "n": 107
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.254,
+       "observed": 0.294,
+       "n": 201
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.354,
+       "observed": 0.376,
+       "n": 282
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.452,
+       "n": 312
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.545,
+       "observed": 0.547,
+       "n": 316
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.647,
+       "observed": 0.597,
+       "n": 310
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.745,
+       "observed": 0.692,
+       "n": 185
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.847,
+       "observed": 0.713,
+       "n": 108
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.934,
+       "observed": 0.861,
+       "n": 36
+      }
+     ]
+    }
+   }
+  },
+  "pm10": {
+   "error_structure_cal": {
+    "share_city": 0.512,
+    "rho_h": 0.856,
+    "rho_local": 0.685
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 5569,
+     "coverage": 0.921,
+     "rel_width": 1.337,
+     "crps": 43.63
+    },
+    "start 1h, 3h": {
+     "n": 5295,
+     "coverage": 0.91,
+     "rel_width": 1.244,
+     "crps": 125.06
+    },
+    "start 1h, 8h": {
+     "n": 4826,
+     "coverage": 0.904,
+     "rel_width": 1.105,
+     "crps": 298.87
+    },
+    "start 6h, 1h": {
+     "n": 5596,
+     "coverage": 0.918,
+     "rel_width": 1.335,
+     "crps": 43.76
+    },
+    "start 6h, 3h": {
+     "n": 5337,
+     "coverage": 0.911,
+     "rel_width": 1.247,
+     "crps": 124.68
+    },
+    "start 6h, 8h": {
+     "n": 4918,
+     "coverage": 0.901,
+     "rel_width": 1.103,
+     "crps": 301.15
+    },
+    "start 24h, 1h": {
+     "n": 5602,
+     "coverage": 0.914,
+     "rel_width": 1.336,
+     "crps": 45.21
+    },
+    "start 24h, 3h": {
+     "n": 5348,
+     "coverage": 0.905,
+     "rel_width": 1.249,
+     "crps": 129.17
+    },
+    "start 24h, 8h": {
+     "n": 4931,
+     "coverage": 0.896,
+     "rel_width": 1.122,
+     "crps": 318.04
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 5160,
+     "brier": 0.2409,
+     "ece": 0.043,
+     "confident_share": 0.272,
+     "confident_right": 0.664,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.057,
+       "observed": 0.215,
+       "n": 65
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.159,
+       "observed": 0.294,
+       "n": 197
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.256,
+       "observed": 0.332,
+       "n": 449
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.354,
+       "observed": 0.375,
+       "n": 861
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.449,
+       "n": 979
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.546,
+       "observed": 0.542,
+       "n": 1119
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.644,
+       "observed": 0.621,
+       "n": 795
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.746,
+       "observed": 0.607,
+       "n": 425
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.846,
+       "observed": 0.667,
+       "n": 189
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.942,
+       "observed": 0.741,
+       "n": 81
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 2627,
+     "brier": 0.2425,
+     "ece": 0.0654,
+     "confident_share": 0.338,
+     "confident_right": 0.698,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.064,
+       "observed": 0.333,
+       "n": 48
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.152,
+       "observed": 0.296,
+       "n": 135
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.253,
+       "observed": 0.293,
+       "n": 256
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.353,
+       "observed": 0.429,
+       "n": 415
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.453,
+       "observed": 0.482,
+       "n": 423
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.546,
+       "observed": 0.537,
+       "n": 520
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.645,
+       "observed": 0.562,
+       "n": 381
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.746,
+       "observed": 0.718,
+       "n": 245
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.849,
+       "observed": 0.673,
+       "n": 147
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.937,
+       "observed": 0.649,
+       "n": 57
+      }
+     ]
+    }
+   }
+  },
+  "no2": {
+   "error_structure_cal": {
+    "share_city": 0.101,
+    "rho_h": 0.836,
+    "rho_local": 0.9
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 7665,
+     "coverage": 0.909,
+     "rel_width": 1.587,
+     "crps": 12.64
+    },
+    "start 1h, 3h": {
+     "n": 7365,
+     "coverage": 0.909,
+     "rel_width": 1.544,
+     "crps": 36.07
+    },
+    "start 1h, 8h": {
+     "n": 6878,
+     "coverage": 0.916,
+     "rel_width": 1.468,
+     "crps": 89.88
+    },
+    "start 6h, 1h": {
+     "n": 7709,
+     "coverage": 0.905,
+     "rel_width": 1.586,
+     "crps": 12.72
+    },
+    "start 6h, 3h": {
+     "n": 7431,
+     "coverage": 0.908,
+     "rel_width": 1.545,
+     "crps": 36.52
+    },
+    "start 6h, 8h": {
+     "n": 6998,
+     "coverage": 0.913,
+     "rel_width": 1.467,
+     "crps": 90.08
+    },
+    "start 24h, 1h": {
+     "n": 7714,
+     "coverage": 0.904,
+     "rel_width": 1.586,
+     "crps": 12.72
+    },
+    "start 24h, 3h": {
+     "n": 7437,
+     "coverage": 0.912,
+     "rel_width": 1.548,
+     "crps": 36.5
+    },
+    "start 24h, 8h": {
+     "n": 7006,
+     "coverage": 0.916,
+     "rel_width": 1.482,
+     "crps": 89.98
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 7245,
+     "brier": 0.2235,
+     "ece": 0.0696,
+     "confident_share": 0.254,
+     "confident_right": 0.762,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.064,
+       "observed": 0.071,
+       "n": 56
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.161,
+       "observed": 0.255,
+       "n": 200
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.259,
+       "observed": 0.247,
+       "n": 660
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.356,
+       "observed": 0.295,
+       "n": 1480
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.358,
+       "n": 1657
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.543,
+       "observed": 0.442,
+       "n": 1379
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.644,
+       "observed": 0.576,
+       "n": 890
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.747,
+       "observed": 0.72,
+       "n": 515
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.847,
+       "observed": 0.823,
+       "n": 317
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.936,
+       "observed": 0.791,
+       "n": 91
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 3219,
+     "brier": 0.2218,
+     "ece": 0.0435,
+     "confident_share": 0.413,
+     "confident_right": 0.738,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.063,
+       "observed": 0.121,
+       "n": 91
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.154,
+       "observed": 0.255,
+       "n": 216
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.252,
+       "observed": 0.293,
+       "n": 362
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.351,
+       "observed": 0.404,
+       "n": 458
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.451,
+       "observed": 0.493,
+       "n": 460
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.548,
+       "observed": 0.529,
+       "n": 486
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.646,
+       "observed": 0.649,
+       "n": 487
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.745,
+       "observed": 0.666,
+       "n": 371
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.85,
+       "observed": 0.79,
+       "n": 224
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.937,
+       "observed": 0.922,
+       "n": 64
+      }
+     ]
+    }
+   }
+  },
+  "o3": {
+   "error_structure_cal": {
+    "share_city": 0.147,
+    "rho_h": 0.816,
+    "rho_local": 0.93
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 3554,
+     "coverage": 0.922,
+     "rel_width": 1.81,
+     "crps": 9.95
+    },
+    "start 1h, 3h": {
+     "n": 3379,
+     "coverage": 0.921,
+     "rel_width": 1.786,
+     "crps": 29.38
+    },
+    "start 1h, 8h": {
+     "n": 3019,
+     "coverage": 0.92,
+     "rel_width": 1.739,
+     "crps": 75.88
+    },
+    "start 6h, 1h": {
+     "n": 3604,
+     "coverage": 0.913,
+     "rel_width": 1.807,
+     "crps": 10.59
+    },
+    "start 6h, 3h": {
+     "n": 3414,
+     "coverage": 0.924,
+     "rel_width": 1.786,
+     "crps": 28.94
+    },
+    "start 6h, 8h": {
+     "n": 3082,
+     "coverage": 0.915,
+     "rel_width": 1.737,
+     "crps": 76.85
+    },
+    "start 24h, 1h": {
+     "n": 3606,
+     "coverage": 0.913,
+     "rel_width": 1.805,
+     "crps": 10.54
+    },
+    "start 24h, 3h": {
+     "n": 3418,
+     "coverage": 0.926,
+     "rel_width": 1.787,
+     "crps": 28.82
+    },
+    "start 24h, 8h": {
+     "n": 3086,
+     "coverage": 0.919,
+     "rel_width": 1.746,
+     "crps": 76.86
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 3261,
+     "brier": 0.1835,
+     "ece": 0.0707,
+     "confident_share": 0.405,
+     "confident_right": 0.877,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.059,
+       "observed": 0.16,
+       "n": 50
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.157,
+       "observed": 0.154,
+       "n": 149
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.257,
+       "observed": 0.172,
+       "n": 273
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.356,
+       "observed": 0.276,
+       "n": 511
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.36,
+       "n": 659
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.54,
+       "observed": 0.433,
+       "n": 561
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.641,
+       "observed": 0.51,
+       "n": 210
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.749,
+       "observed": 0.711,
+       "n": 152
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.857,
+       "observed": 0.877,
+       "n": 228
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.964,
+       "observed": 0.972,
+       "n": 468
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 1654,
+     "brier": 0.2632,
+     "ece": 0.0878,
+     "confident_share": 0.203,
+     "confident_right": 0.519,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.078,
+       "observed": 1.0,
+       "n": 3
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.169,
+       "observed": 0.675,
+       "n": 40
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.258,
+       "observed": 0.443,
+       "n": 115
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.354,
+       "observed": 0.409,
+       "n": 286
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.446,
+       "n": 372
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.546,
+       "observed": 0.472,
+       "n": 396
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.644,
+       "observed": 0.581,
+       "n": 265
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.74,
+       "observed": 0.553,
+       "n": 141
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.835,
+       "observed": 0.531,
+       "n": 32
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.924,
+       "observed": 0.5,
+       "n": 4
+      }
+     ]
+    }
+   }
+  },
+  "co": {
+   "error_structure_cal": {
+    "share_city": 0.178,
+    "rho_h": 0.886,
+    "rho_local": 0.9
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 7439,
+     "coverage": 0.862,
+     "rel_width": 1.383,
+     "crps": 0.39
+    },
+    "start 1h, 3h": {
+     "n": 7108,
+     "coverage": 0.858,
+     "rel_width": 1.333,
+     "crps": 1.12
+    },
+    "start 1h, 8h": {
+     "n": 6559,
+     "coverage": 0.86,
+     "rel_width": 1.237,
+     "crps": 2.71
+    },
+    "start 6h, 1h": {
+     "n": 7497,
+     "coverage": 0.858,
+     "rel_width": 1.39,
+     "crps": 0.39
+    },
+    "start 6h, 3h": {
+     "n": 7171,
+     "coverage": 0.859,
+     "rel_width": 1.332,
+     "crps": 1.12
+    },
+    "start 6h, 8h": {
+     "n": 6684,
+     "coverage": 0.865,
+     "rel_width": 1.243,
+     "crps": 2.7
+    },
+    "start 24h, 1h": {
+     "n": 7496,
+     "coverage": 0.857,
+     "rel_width": 1.39,
+     "crps": 0.4
+    },
+    "start 24h, 3h": {
+     "n": 7171,
+     "coverage": 0.863,
+     "rel_width": 1.345,
+     "crps": 1.13
+    },
+    "start 24h, 8h": {
+     "n": 6683,
+     "coverage": 0.876,
+     "rel_width": 1.284,
+     "crps": 2.71
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 6954,
+     "brier": 0.1982,
+     "ece": 0.0416,
+     "confident_share": 0.422,
+     "confident_right": 0.817,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.055,
+       "observed": 0.103,
+       "n": 331
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.15,
+       "observed": 0.152,
+       "n": 552
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.251,
+       "observed": 0.188,
+       "n": 749
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.355,
+       "observed": 0.291,
+       "n": 1008
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.451,
+       "observed": 0.394,
+       "n": 1180
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.543,
+       "observed": 0.528,
+       "n": 1157
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.646,
+       "observed": 0.615,
+       "n": 675
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.749,
+       "observed": 0.717,
+       "n": 544
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.847,
+       "observed": 0.828,
+       "n": 447
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.946,
+       "observed": 0.852,
+       "n": 311
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 3216,
+     "brier": 0.2119,
+     "ece": 0.0247,
+     "confident_share": 0.359,
+     "confident_right": 0.788,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.049,
+       "observed": 0.134,
+       "n": 67
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.159,
+       "observed": 0.175,
+       "n": 166
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.252,
+       "observed": 0.28,
+       "n": 347
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.354,
+       "observed": 0.34,
+       "n": 462
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.449,
+       "observed": 0.438,
+       "n": 530
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.544,
+       "observed": 0.495,
+       "n": 586
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.648,
+       "observed": 0.645,
+       "n": 485
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.747,
+       "observed": 0.782,
+       "n": 312
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.843,
+       "observed": 0.839,
+       "n": 193
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.942,
+       "observed": 0.838,
+       "n": 68
+      }
+     ]
+    }
+   }
+  },
+  "so2": {
+   "error_structure_cal": {
+    "share_city": 0.067,
+    "rho_h": 0.85,
+    "rho_local": 0.875
+   },
+   "dose": {
+    "start 1h, 1h": {
+     "n": 5043,
+     "coverage": 0.873,
+     "rel_width": 1.531,
+     "crps": 5.09
+    },
+    "start 1h, 3h": {
+     "n": 4811,
+     "coverage": 0.877,
+     "rel_width": 1.483,
+     "crps": 14.81
+    },
+    "start 1h, 8h": {
+     "n": 4340,
+     "coverage": 0.87,
+     "rel_width": 1.396,
+     "crps": 37.62
+    },
+    "start 6h, 1h": {
+     "n": 5109,
+     "coverage": 0.875,
+     "rel_width": 1.53,
+     "crps": 5.03
+    },
+    "start 6h, 3h": {
+     "n": 4850,
+     "coverage": 0.871,
+     "rel_width": 1.485,
+     "crps": 14.83
+    },
+    "start 6h, 8h": {
+     "n": 4430,
+     "coverage": 0.866,
+     "rel_width": 1.399,
+     "crps": 37.43
+    },
+    "start 24h, 1h": {
+     "n": 5113,
+     "coverage": 0.875,
+     "rel_width": 1.531,
+     "crps": 5.0
+    },
+    "start 24h, 3h": {
+     "n": 4858,
+     "coverage": 0.875,
+     "rel_width": 1.488,
+     "crps": 14.73
+    },
+    "start 24h, 8h": {
+     "n": 4439,
+     "coverage": 0.878,
+     "rel_width": 1.415,
+     "crps": 37.09
+    }
+   },
+   "chance_lower": {
+    "time (now vs 3 h later)": {
+     "n": 4644,
+     "brier": 0.2507,
+     "ece": 0.0568,
+     "confident_share": 0.069,
+     "confident_right": 0.677,
+     "reliability": [
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.165,
+       "observed": 0.455,
+       "n": 11
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.265,
+       "observed": 0.365,
+       "n": 126
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.364,
+       "observed": 0.435,
+       "n": 637
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.452,
+       "observed": 0.494,
+       "n": 1613
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.54,
+       "observed": 0.496,
+       "n": 1497
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.639,
+       "observed": 0.542,
+       "n": 578
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.741,
+       "observed": 0.652,
+       "n": 135
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.845,
+       "observed": 0.844,
+       "n": 32
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.928,
+       "observed": 1.0,
+       "n": 15
+      }
+     ]
+    },
+    "place (one station vs another)": {
+     "n": 2375,
+     "brier": 0.2128,
+     "ece": 0.0623,
+     "confident_share": 0.517,
+     "confident_right": 0.756,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "stated": 0.057,
+       "observed": 0.075,
+       "n": 159
+      },
+      {
+       "bin": "0.1-0.2",
+       "stated": 0.149,
+       "observed": 0.229,
+       "n": 210
+      },
+      {
+       "bin": "0.2-0.3",
+       "stated": 0.25,
+       "observed": 0.388,
+       "n": 260
+      },
+      {
+       "bin": "0.3-0.4",
+       "stated": 0.353,
+       "observed": 0.445,
+       "n": 272
+      },
+      {
+       "bin": "0.4-0.5",
+       "stated": 0.45,
+       "observed": 0.415,
+       "n": 287
+      },
+      {
+       "bin": "0.5-0.6",
+       "stated": 0.547,
+       "observed": 0.55,
+       "n": 318
+      },
+      {
+       "bin": "0.6-0.7",
+       "stated": 0.649,
+       "observed": 0.58,
+       "n": 269
+      },
+      {
+       "bin": "0.7-0.8",
+       "stated": 0.749,
+       "observed": 0.658,
+       "n": 243
+      },
+      {
+       "bin": "0.8-0.9",
+       "stated": 0.851,
+       "observed": 0.82,
+       "n": 211
+      },
+      {
+       "bin": "0.9-1.0",
+       "stated": 0.94,
+       "observed": 0.877,
+       "n": 146
+      }
+     ]
+    }
+   }
+  }
+ }
+}

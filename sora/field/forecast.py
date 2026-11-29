@@ -116,7 +116,8 @@ def build(key: str, now: datetime) -> dict:
         if p in fixed:  # station-trained correction: calibrated log-range, widening past the 24 h it was checked on
             median, q05, q95, m = fixed[p]
             grow = (1.645 * SIGMA_PER_H * np.maximum(0, np.arange(T) - 24))[:, None, None]
-            lo, hi = median * np.exp(q05 - grow), median * np.exp(q95 + grow)
+            lo = np.expm1(np.log1p(median) + q05 - grow).clip(0, None)  # residuals were measured on log1p
+            hi = np.expm1(np.log1p(median) + q95 + grow)
             meta = {**meta, "background": f"CAMS global forecast, corrected with {m['trained_on']['stations']} "
                                           f"CPCB stations (model {m['version']})", "error": m["error_structure"]}
         else:
