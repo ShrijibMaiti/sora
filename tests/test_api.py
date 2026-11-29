@@ -105,3 +105,18 @@ def test_stagnant_nights_merge_into_one_event():
     assert inv["title"] == "Stagnant nights" and inv["start"] == "t00" and inv["end"] == "t62"
     assert "about 100 m" in inv["body"] and inv["probability"] == 0.8
     assert all(0 < e["probability"] <= 1 for e in ev)
+
+
+def test_negative_cams_values_are_zero_not_unavailable(monkeypatch):
+    """CAMS ozone dips below zero now and then; one such cell must not blank the whole layer."""
+    import numpy as np
+    base = fake_points(gases={"ozone": 40.0})
+
+    def dips(*a, **k):
+        times, data = base(*a, **k)
+        data["ozone"] = data["ozone"].copy()
+        data["ozone"][5, 3] = -6.0
+        return times, data
+    monkeypatch.setattr(openmeteo, "fetch_points", dips)
+    f = client.get("/api/field", params={"city": "delhi", "pollutant": "o3"})
+    assert f.status_code == 200 and np.min(f.json()["median"]) >= 0

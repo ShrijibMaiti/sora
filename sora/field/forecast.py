@@ -1,8 +1,8 @@
-"""Hourly 0–72 h PM2.5 field served by /api/field (spec §18, docs/api_contract.md).
+"""Hourly 0–72 h fields for six pollutants served by /api/field (spec §18, docs/api_contract.md).
 
-shortcut: CAMS background only (no station correction, no LUR downscaling) with a fixed log-normal
-error prior for p05/p95, so the field is labelled degradation L3 (spec §39: fallback forecast); replace with the T0
-field model (spec §43: station ML + LUR + ensemble) once it exists.
+CAMS background, corrected where a station-trained model passed its quality gate (field/correction.py: ranges
+calibrated on held-out station-hours); otherwise raw CAMS with a fixed log-normal error prior.
+shortcut: no live assimilation and no LUR street layer yet (spec §43), so the field is labelled L3 (§39 fallback).
 """
 import logging
 import threading
@@ -14,6 +14,7 @@ import numpy as np
 
 from .. import config
 from ..data import fires, openaq, openmeteo
+from . import correction
 
 HORIZON_H = config.FORECAST_DAYS * 24
 STALE_OK = timedelta(hours=3)  # an older field still beats no field (spec §39)
@@ -76,11 +77,14 @@ def build(key: str, now: datetime) -> dict:
     grids = {}
     for key_p, (var, unit, scale, s0) in POLLUTANTS.items():
         a = _ffill(data[var][sl].copy()) if var in data else None
-        if a is None or np.isnan(a).any() or (a < 0).any():
+        if a is None or np.isnan(a).any():
             if key_p == "pm25":
-                raise ValueError("CAMS PM2.5 has missing or negative values")
+                raise ValueError("CAMS PM2.5 has missing values")
             log.warning("%s: no usable CAMS %s; served as unavailable", key, var)
             continue
+        if (a < 0).any():  # CAMS chemistry dips below zero now and then (O₃ ~0.07% of hours): that's zero, not no data
+            log.info("%s: %d negative CAMS %s values set to 0", key, int((a < 0).sum()), var)
+            a = np.clip(a, 0, None)
         grids[key_p] = (a.reshape(T, config.GRID_N, config.GRID_N) * scale, unit, (s0 + SIGMA_PER_H * np.arange(T))[:, None, None])
 
     # Open-Meteo gives the direction wind blows FROM; the contract wants where it blows TO
@@ -104,15 +108,36 @@ def build(key: str, now: datetime) -> dict:
             "background": "CAMS global forecast",
         },
     }
+    fixed = _corrected(key, times[sl], lats, lons, grids, data, sl)
     fields = {}
     for p, (median, unit, sigma) in grids.items():
         d = 3 if unit == "mg/m³" else 1  # CO is ~0.5–3 mg/m³
-        fields[p] = {**shared, "pollutant": p, "unit": unit, "median": r(median, d),
-                     "p05": r(median * np.exp(-1.645 * sigma), d), "p95": r(median * np.exp(1.645 * sigma), d)}
+        meta = shared["meta"]
+        if p in fixed:  # station-trained correction: calibrated log-range, widening past the 24 h it was checked on
+            median, q05, q95, m = fixed[p]
+            grow = (1.645 * SIGMA_PER_H * np.maximum(0, np.arange(T) - 24))[:, None, None]
+            lo, hi = median * np.exp(q05 - grow), median * np.exp(q95 + grow)
+            meta = {**meta, "background": f"CAMS global forecast, corrected with {m['trained_on']['stations']} "
+                                          f"CPCB stations (model {m['version']})", "error": m["error_structure"]}
+        else:
+            lo, hi = median * np.exp(-1.645 * sigma), median * np.exp(1.645 * sigma)
+        fields[p] = {**shared, "meta": meta, "pollutant": p, "unit": unit, "median": r(median, d),
+                     "p05": r(lo, d), "p95": r(hi, d)}
     met = {k: np.nanmean(data[k][sl], 1) for k in ("boundary_layer_height", "wind_speed_10m", "precipitation")}
     met["wind_from_deg"] = (to_deg + 180) % 360
     met["times"] = tt
     return {"field": fields["pm25"], "fields": fields, "met": met}
+
+
+def _corrected(key, times, lats, lons, grids, data, sl) -> dict:
+    """Station-trained correction for the pollutants that have a usable model; never blocks the field."""
+    try:
+        cams = {p: g[0] for p, g in grids.items()}
+        met = {k: data[k][sl] for k in correction.MET if k in data}
+        return correction.apply(key, times, lats, lons, cams, met)
+    except Exception:  # a bad model file must not take the forecast down: serve raw CAMS
+        log.exception("CAMS correction failed for %s; serving raw CAMS", key)
+        return {}
 
 
 def get(key: str, now: datetime | None = None) -> dict:

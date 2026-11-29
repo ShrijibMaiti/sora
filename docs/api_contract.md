@@ -81,7 +81,9 @@ arrival, including indoor time at both ends.
     analysis_time: ISO; next_update: ISO; built_at: ISO;
     degradation: "L0" | "L1" | "L2" | "L3" | "L4" | "L5" | "L6" | "L7";  // spec §39
     n_stations: number; n_reporting: number;
-    background: string;          // e.g. "CAMS 00 UTC run"
+    background: string;          // "CAMS global forecast", or "…, corrected with 40 CPCB stations (model 2026-11-29)"
+    error?: { share_city: number; rho_h: number };  // corrected fields only: measured error structure the
+                                 // sampler uses (share of error common to the city, hour-to-hour correlation)
   }
 }
 ```

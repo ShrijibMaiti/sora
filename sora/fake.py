@@ -14,6 +14,7 @@ import pandas as pd
 
 from . import config
 from .data import openmeteo, osm
+from .field import correction
 from .representation import road_graph
 
 N = config.GRID_N ** 2
@@ -117,6 +118,7 @@ def install():
     """Swap every network source for synthetic data, with a scratch cache folder (never the real data_cache)."""
     grids: dict[str, road_graph.RoadGraph] = {}
     config.CACHE = Path(tempfile.gettempdir()) / "sora_fake_cache"
+    correction.MODELS = config.CACHE / "no_models"  # trained models are for real CAMS, not the synthetic forecast
     openmeteo.fetch_points = fake_points()
     road_graph.get = lambda key: grids.setdefault(key, street_grid(key))
     osm.fetch_places = write_places

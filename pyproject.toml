@@ -13,11 +13,13 @@ dependencies = [
   "httpx>=0.27",
   "fastapi>=0.110",
   "uvicorn>=0.29",
+  "xgboost-cpu>=3.0",  # applies the station-trained CAMS correction (models/); CPU build, 6 MB
 ]
 
 [project.optional-dependencies]
 operator = ["torch>=2.2"]
 dev = ["pytest>=8"]
+training = ["pyarrow>=15"]  # notebooks/ (Colab already has it)
 e2e = ["playwright>=1.40"]
 
 [build-system]

@@ -14,6 +14,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY pyproject.toml ./
 COPY sora/ sora/
+COPY models/ models/
 RUN pip install --no-cache-dir . && mkdir /data && chown nobody /data
 COPY --from=web /web/dist /app/web/dist
 ENV SORA_CACHE=/data SORA_WEB_DIST=/app/web/dist PYTHONUNBUFFERED=1
