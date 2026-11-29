@@ -1,0 +1,300 @@
+{
+ "sensors": [
+  {
+   "id": 2860223,
+   "name": "GK1 (Oberoi Terrace)",
+   "kind": "low-cost",
+   "lat": 28.5500047,
+   "lon": 77.2431058,
+   "nearest_station": "site_119",
+   "km": 2.65,
+   "hours": 6143,
+   "bias": -5.4,
+   "mae": 30.2,
+   "use": true
+  },
+  {
+   "id": 3409496,
+   "name": "New Moti Bagh, Delhi - MHUA",
+   "kind": "unverified government",
+   "lat": 28.57834,
+   "lon": 77.184,
+   "nearest_station": "site_5395",
+   "km": 3.84,
+   "hours": 0,
+   "bias": NaN,
+   "mae": null,
+   "use": false
+  },
+  {
+   "id": 4712609,
+   "name": "Air Check",
+   "kind": "low-cost",
+   "lat": 28.623056,
+   "lon": 77.234167,
+   "nearest_station": "site_117",
+   "km": 0.91,
+   "hours": 6115,
+   "bias": 6.9,
+   "mae": 19.4,
+   "use": true
+  },
+  {
+   "id": 6145551,
+   "name": "Anand Lok",
+   "kind": "low-cost",
+   "lat": 28.5587,
+   "lon": 77.21886,
+   "nearest_station": "site_119",
+   "km": 0.96,
+   "hours": 6923,
+   "bias": 0.9,
+   "mae": 21.4,
+   "use": true
+  },
+  {
+   "id": 6148686,
+   "name": "IIT Delhi, Delhi - IITM",
+   "kind": "unverified government",
+   "lat": 28.54246,
+   "lon": 77.191651,
+   "nearest_station": "site_6060",
+   "km": 0.0,
+   "hours": 6727,
+   "bias": 0.0,
+   "mae": 0.0,
+   "use": false
+  },
+  {
+   "id": 6254594,
+   "name": "Talkatora Garden, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.62181,
+   "lon": 77.1944633,
+   "nearest_station": "site_5395",
+   "km": 4.57,
+   "hours": 664,
+   "bias": 75.0,
+   "mae": 77.3,
+   "use": false
+  },
+  {
+   "id": 6254663,
+   "name": "JNU, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.540721,
+   "lon": 77.168544,
+   "nearest_station": "site_6060",
+   "km": 2.27,
+   "hours": 5556,
+   "bias": 1.8,
+   "mae": 15.5,
+   "use": true
+  },
+  {
+   "id": 6254664,
+   "name": "NSUT Jaffarpur, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.594004,
+   "lon": 76.909423,
+   "nearest_station": "site_1427",
+   "km": 3.56,
+   "hours": 5444,
+   "bias": 18.1,
+   "mae": 22.3,
+   "use": true
+  },
+  {
+   "id": 6254665,
+   "name": "Commonwealth Sports Complex, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.615828,
+   "lon": 77.271992,
+   "nearest_station": "site_117",
+   "km": 3.34,
+   "hours": 5384,
+   "bias": 1.2,
+   "mae": 16.4,
+   "use": true
+  },
+  {
+   "id": 6254666,
+   "name": "IGNOU_Maidan Garhi, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.493624,
+   "lon": 77.201159,
+   "nearest_station": "site_1562",
+   "km": 4.33,
+   "hours": 5524,
+   "bias": -10.8,
+   "mae": 26.6,
+   "use": true
+  },
+  {
+   "id": 6257818,
+   "name": "Cantonment Area, Delhi - DPCC",
+   "kind": "unverified government",
+   "lat": 28.594169,
+   "lon": 77.1251,
+   "nearest_station": "site_106",
+   "km": 3.56,
+   "hours": 5371,
+   "bias": -24.0,
+   "mae": 29.9,
+   "use": false
+  },
+  {
+   "id": 6299494,
+   "name": "Prashant Garden, Khora - UPPCB",
+   "kind": "unverified government",
+   "lat": 28.61119,
+   "lon": 77.34206,
+   "nearest_station": "site_301",
+   "km": 4.71,
+   "hours": 2915,
+   "bias": 5.0,
+   "mae": 31.8,
+   "use": true
+  },
+  {
+   "id": 6299678,
+   "name": "Ved Vihar-Loni, Ghaziabad - UPPCB",
+   "kind": "unverified government",
+   "lat": 28.739153,
+   "lon": 77.273668,
+   "nearest_station": "site_301",
+   "km": 11.07,
+   "hours": 2592,
+   "bias": -11.8,
+   "mae": 36.4,
+   "use": true
+  },
+  {
+   "id": 6551511,
+   "name": "Sector-26, Noida",
+   "kind": "low-cost",
+   "lat": 28.57957,
+   "lon": 77.33481,
+   "nearest_station": "site_301",
+   "km": 7.7,
+   "hours": 853,
+   "bias": 79.5,
+   "mae": 85.0,
+   "use": false
+  }
+ ],
+ "model": "raw (AirGradient corrects upstream; no local fit beat raw out of sample)",
+ "use": true,
+ "layer_test": {
+  "lead_1h": {
+   "stations": 4,
+   "lead_h": 1,
+   "references only": 43.298,
+   "references + sensors": 41.354,
+   "no station layer": 44.078,
+   "gain": 0.0449
+  },
+  "lead_5h": {
+   "stations": 4,
+   "lead_h": 5,
+   "references only": 43.412,
+   "references + sensors": 41.612,
+   "no station layer": 44.078,
+   "gain": 0.0415
+  },
+  "lead_24h": {
+   "stations": 4,
+   "lead_h": 24,
+   "references only": 43.506,
+   "references + sensors": 41.823,
+   "no station layer": 44.078,
+   "gain": 0.0387
+  }
+ },
+ "calibration": {
+  "low-cost": {
+   "raw": {
+    "mae": 24.12,
+    "bias": 2.84,
+    "r2": 0.811,
+    "mae_by_sensor": {
+     "2860223": 26.77,
+     "4712609": 19.39,
+     "6145551": 24.02
+    }
+   },
+   "epa": {
+    "mae": 44.92,
+    "bias": -44.25,
+    "r2": 0.482,
+    "mae_by_sensor": {
+     "2860223": 55.45,
+     "4712609": 29.34,
+     "6145551": 41.91
+    }
+   },
+   "linear_rh": {
+    "mae": 25.12,
+    "bias": -2.14,
+    "r2": 0.778,
+    "mae_by_sensor": {
+     "2860223": 28.76,
+     "4712609": 17.6,
+     "6145551": 25.78
+    }
+   },
+   "hygroscopic": {
+    "mae": 26.6,
+    "bias": -2.37,
+    "r2": 0.759,
+    "mae_by_sensor": {
+     "2860223": 30.18,
+     "4712609": 19.51,
+     "6145551": 26.99
+    }
+   },
+   "sensors": 3,
+   "hours": 25073,
+   "leave_one_sensor_out": true,
+   "ref_mae_floor_note": "reference is the nearest station, up to 2.5 km away"
+  },
+  "unverified government": {
+   "raw": {
+    "mae": 16.02,
+    "bias": 1.73,
+    "r2": 0.748,
+    "mae_by_sensor": {
+     "6254663": 16.02
+    }
+   },
+   "epa": {
+    "mae": 27.82,
+    "bias": -27.13,
+    "r2": 0.456,
+    "mae_by_sensor": {
+     "6254663": 27.82
+    }
+   },
+   "linear_rh": {
+    "mae": 12.8,
+    "bias": 0.0,
+    "r2": 0.84,
+    "mae_by_sensor": {
+     "6254663": 12.8
+    }
+   },
+   "hygroscopic": {
+    "mae": 13.05,
+    "bias": -0.0,
+    "r2": 0.833,
+    "mae_by_sensor": {
+     "6254663": 13.05
+    }
+   },
+   "sensors": 1,
+   "hours": 5178,
+   "leave_one_sensor_out": false,
+   "ref_mae_floor_note": "reference is the nearest station, up to 2.5 km away"
+  }
+ }
+}

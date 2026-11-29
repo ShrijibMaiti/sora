@@ -64,3 +64,39 @@ def test_sampler_keeps_lopsided_bands_and_local_memory():
     z = np.log(C[:, :, 1, 1] / 10.0)
     r3 = np.corrcoef(z[:, 0], z[:, 3])[0, 1]
     assert 0.0 < r3 < 0.35                                                           # 0.5³: a place's error forgets
+
+
+def _field(T=6, n=5, err=None):
+    med = np.full((T, n, n), 50.0)
+    return {"city": "t", "pollutant": "pm25", "meta": {"built_at": "x", "error": err or {}},
+            "median": med, "p05": med * 0.5, "p95": med * 2.0,
+            "lats": np.linspace(28.4, 28.8, n), "lons": np.linspace(77.0, 77.4, n)}
+
+
+def test_sobol_finds_the_only_source():
+    from sora.uncertainty import sobol
+    f = lambda ens: 10 * ens["param"]["ac_sealed"]                                 # only the building factor matters
+    ix = sobol.indices(_field(), f, n=2000)
+    assert ix["buildings"]["share"] > 0.97 and ix["buildings"]["total"] == pytest.approx(1, abs=0.1)
+    air = lambda ens: ens["C"][:, :, 2, 2].sum(1)                                  # air at one place
+    sh = sobol.indices(_field(err={"share_city": 0.8}), air, n=2000)
+    assert sh["air forecast, city-wide"]["share"] > sh["air forecast, local"]["share"] > 0.1
+    assert sh["travel time"]["share"] < 0.03
+
+
+def test_gp_local_errors_fade_with_distance():
+    from sora.uncertainty import ensemble, gp_sampler
+    rng = np.random.default_rng(0)
+    lat, lon = 28.4 + 0.5 * rng.uniform(size=25), 77.0 + 0.5 * rng.uniform(size=25)
+    D = gp_sampler.km(lat, lon)
+    A = rng.standard_normal((4000, 25)) @ np.linalg.cholesky(0.7 * np.exp(-D / 6) + 0.3 * np.eye(25) + 1e-9 * np.eye(25)).T
+    fit = gp_sampler.fit(*gp_sampler.correlogram(A, D)[:2])
+    assert fit["length_km"] == pytest.approx(6, rel=0.35) and fit["nugget"] == pytest.approx(0.3, abs=0.1)
+    C = ensemble.get(_field(T=2, n=5, err={"share_city": 0.0, "length_km": 5.0, "nugget": 0.1}), n=3000)["C"][:, 0]
+    z = np.log(C / 50.0).reshape(3000, -1)
+    near, far = np.corrcoef(z[:, 0], z[:, 1])[0, 1], np.corrcoef(z[:, 0], z[:, 24])[0, 1]  # ~11 km vs ~62 km apart
+    assert near > 0.08 and far < 0.05 and near > far
+    ensemble._cache.clear()                                                         # same build stamp as above
+    iid = ensemble.get(_field(T=2, n=5, err={"share_city": 0.0}), n=3000)["C"][:, 0]
+    zi = np.log(iid / 50.0).reshape(3000, -1)
+    assert abs(np.corrcoef(zi[:, 0], zi[:, 1])[0, 1]) < 0.05                        # without a length: independent

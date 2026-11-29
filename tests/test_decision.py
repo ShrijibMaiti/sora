@@ -49,6 +49,9 @@ def test_plan_matches_contract():
         assert 0 <= o["p_better"] <= 1
     assert p["window"]["start"] == body["earliest"] and p["window"]["end"] > body["latest_departure"]
     assert p["explanation"] and any("stations" in c for c in p["caveats"]) and p["degradation"] == "L3"
+    src = p["uncertainty_sources"]                                         # Sobol shares of the recommended dose
+    assert abs(sum(x["share"] for x in src) - 1) < 0.01 and src[0]["share"] >= src[-1]["share"]
+    assert any("uncertainty in the recommended dose" in c for c in p["caveats"])
     # A has the lowest risk-aware dose (mean + CVaR, spec §31.2), so its median is at most a hair above the lowest
     # median (the fake forecast follows the clock, so which option that is varies); C is the quickest
     a, _, c = p["options"]

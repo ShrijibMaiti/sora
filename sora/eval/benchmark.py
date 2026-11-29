@@ -98,6 +98,13 @@ def sora_variants(df, panel: Panel, meta: dict, sp: dict, device="cpu") -> list:
     ]
 
 
+def lead_matrix(model, panel: Panel, L: int = 1) -> np.ndarray:
+    """(T, S) the model's forecast for every hour, issued L hours before it (NaN for the first L hours)."""
+    out = np.full((panel.T, panel.S), np.nan, np.float32)
+    out[L:] = model.predict_lead(panel, np.arange(panel.T - L), L)
+    return out
+
+
 def score(models, panel: Panel, test_times) -> dict:
     """{lead: {model: metrics}} on test issues (all hours whose targets exist), plus the issue count."""
     issues = issue_positions(panel, test_times)

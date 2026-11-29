@@ -11,11 +11,14 @@ and shared with the server.
 | `04_mode_inference` | walk / cycle / bus / car / rail from phone GPS (GeoLife) | `mode_model.json` → `web/public/models/`, `mode_vectors.json` → `web/scripts/` (parity test) | CPU |
 | `05_operator` | Fourier Neural Operator on a regional grid (Open-Meteo CAMS + ERA5, no keys) + toy simulator | `delhi/operator.meta.json` (scores, decision: off); weights `operator.pt` kept out of git | GPU (T4) |
 | `06_evaluation` | — (evaluation) baselines B0–B4 (persistence, climatology, seasonal AR, XGBoost, LSTM, station graph network) vs Sora with layers off, calibration of map/dose ranges and "chance it's lower", sampler error structure, travel-mode model vs speed rule | `reports/evaluation_delhi.json`; error structure into `delhi/*_correction.meta.json` | GPU (T4), ~70 min |
+| `07_station_errors` | learned station error model (6 pollutants × 2 bases, gated), GP length of local errors (calibration-gated), low-cost / unverified sensor calibration, screening and station-layer test | `delhi/*_station_error.{json,ubj}` (bases that passed), `delhi/lowcost_calibration.json`, error structure in the metas, `reports/wave2_errors_delhi.json` | GPU (T4), ~25 min |
+| `08_street_layer` | R-LINE station table and test against station errors, street-network GNN emulating R-LINE, land-use regression retry with WorldCover, Open Buildings (streamed) and R-LINE | `reports/wave2_street_delhi.json`, `delhi/street_gnn.pt` | GPU (T4), ~30 min |
+| `09_physics` | EDGAR emission inversion (sector × season, against stations), physics-informed operator vs data-only (ablation A2) | `delhi/emissions_posterior.json`, `reports/wave2_physics_delhi.json` | GPU (T4), ~10 min |
 
 ## Running
 
 1. VS Code extensions: **Jupyter** (Microsoft) and **Colab** (Google).
-2. Open a notebook → **Select Kernel → Colab → New Colab Server** (pick a GPU for `05` and `06`).
+2. Open a notebook → **Select Kernel → Colab → New Colab Server** (pick a GPU for `05`–`09`).
 3. Run the first cell every session: it clones this repo onto the Colab machine and mounts Google Drive.
 4. Code changes under `sora/` reach Colab through GitHub: commit and push, then rerun the first cell (it pulls).
 

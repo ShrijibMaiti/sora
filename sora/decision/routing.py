@@ -22,7 +22,7 @@ from ..field import correction, forecast, point_layers
 from ..geo import haversine_m
 from ..mobility.travel_time import LATE_RISK
 from ..representation import road_graph, transit
-from ..uncertainty import ensemble
+from ..uncertainty import ensemble, sobol
 from . import confidence, risk, voi
 
 log = logging.getLogger("sora.routing")
@@ -57,14 +57,15 @@ class Ctx:
     def __init__(self, key: str, pollutant: str = "pm25"):
         self.key, self.city = key, config.CITIES[key]
         try:
-            fields = forecast.get(key)["fields"]
+            fc = forecast.get(key)
+            fields = fc["fields"]
             self.g = road_graph.get(key)
         except (httpx.HTTPError, ValueError, KeyError, OSError):
             raise PlanError(503, "upstream", "Forecast or map data is temporarily unavailable. Try again in a few minutes.")
         if pollutant not in fields:
             raise PlanError(404, "unavailable", f"There is no {pollutant.upper()} forecast for {self.city.name} right now.")
         self.field, self.pollutant = fields[pollutant], pollutant
-        scale = 1000.0 if self.field["unit"] == "mg/m³" else 1.0  # CO: dose in µg like every other pollutant
+        self.scale = scale = 1000.0 if self.field["unit"] == "mg/m³" else 1.0  # CO: dose in µg like every other pollutant
         self.ens = ensemble.get(self.field)
         if scale != 1.0:
             self.ens = {**self.ens, "C": self.ens["C"] * scale}
@@ -77,7 +78,8 @@ class Ctx:
         self.indoor = POLLUTANT[pollutant]["indoor"]          # multiplier on buildings' F_inf
         self.point = None
         try:  # street and station layers at exact points; never blocks planning
-            self.point = point_layers.for_ctx(key, pollutant, correction.load(key), correction.trained(key), self.t0)
+            self.point = point_layers.for_ctx(key, pollutant, correction.load(key), correction.trained(key), self.t0,
+                                              self.field, fc.get("met"))
         except Exception:
             log.exception("point layers unavailable for %s %s", key, pollutant)
         if self.point is not None:
@@ -309,12 +311,29 @@ def candidates(ctx: Ctx, mode: str, o: int, d: int, dep: float) -> list[np.ndarr
     return out
 
 
-def window_dose(ctx: Ctx, t: Leg, start: float, end: float, o_ll, d_ll, ob: str, db: str):
-    """(S,) dose over [start, end]: indoors at the origin until departure, the trip, indoors at the destination."""
+def window_pieces(ctx: Ctx, t: Leg, start: float, end: float, o_ll, d_ll, ob: str, db: str) -> dosing.Pieces:
+    """Indoors at the origin until departure, the trip, indoors at the destination until `end`."""
     v = VENT["rest"]  # activity before and after a trip is unknown; sitting is the common case
-    p = (dosing.dwell(ctx.h(start), ctx.h(t.dep), o_ll[0], o_ll[1], ob, v, ctx.indoor) + t.pieces
-         + dosing.dwell(ctx.h(t.arr), ctx.h(end), d_ll[0], d_ll[1], db, v, ctx.indoor))
-    return dosing.dose(ctx.ens, ctx.lats, ctx.lons, p)
+    return (dosing.dwell(ctx.h(start), ctx.h(t.dep), o_ll[0], o_ll[1], ob, v, ctx.indoor) + t.pieces
+            + dosing.dwell(ctx.h(t.arr), ctx.h(end), d_ll[0], d_ll[1], db, v, ctx.indoor))
+
+
+def window_dose(ctx: Ctx, t: Leg, start: float, end: float, o_ll, d_ll, ob: str, db: str):
+    """(S,) dose over [start, end]."""
+    return dosing.dose(ctx.ens, ctx.lats, ctx.lons, window_pieces(ctx, t, start, end, o_ll, d_ll, ob, db))
+
+
+def dose_sources(ctx: Ctx, p: dosing.Pieces, n: int = 256) -> list[dict]:
+    """Shares of a dose's uncertainty by source (spec §19.5, uncertainty/sobol.py), on fresh samples of just the
+    hours the dose spans (the full 72 h set would cost ~0.3 GB per request)."""
+    h = p.arrays()[0]
+    hs, he = max(0, int(np.floor(h.min()))), min(ctx.T - 1, int(np.ceil(h.max())) + 1)
+    crop = {**ctx.field, **{k: np.asarray(ctx.field[k], float)[hs:he + 1] for k in ("median", "p05", "p95") if k in ctx.field}}
+    q = dosing.Pieces()
+    q.parts = [(ph - hs, *rest) for ph, *rest in p.parts]
+    point = (lambda hh, la, lo: ctx.point(hh + hs, la, lo)) if ctx.point is not None else None
+    f = lambda ens: dosing.dose({**ens, "C": ens["C"] * ctx.scale, "point": point}, ctx.lats, ctx.lons, q)
+    return sobol.shares(crop, f, n=n)
 
 
 def main_share(ctx: Ctx, t: Leg) -> float:
@@ -415,11 +434,13 @@ def plan(req) -> dict:
         cabin=cabin_f(req.mode, ctx.pollutant))
     if tb.desc:  # metro: the journey itself first (stations, lines, changes)
         lines.insert(0, tb.desc)
+    sources = dose_sources(ctx, window_pieces(ctx, tb, early, end, o_ll, d_ll, ob, db))
     return {
         "pollutant": ctx.pollutant, "baseline": baseline, "options": opts, "recommended": "B", "reliable": is_reliable,
         "explanation": lines,
         "caveats": explain.caveats(stations_reporting=ctx.field["meta"]["n_reporting"], mode=req.mode, snap_m=snap_m,
-                                   snap_warn_m=SNAP_WARN_M),
+                                   snap_warn_m=SNAP_WARN_M, sources=sources),
+        "uncertainty_sources": sources,
         "degradation": ctx.field["meta"]["degradation"], "window": {"start": iso(early), "end": iso(end)},
         "front": pareto_front(trips, doses, rk, ok, base), "robustness": robust,
     }

@@ -1,0 +1,5535 @@
+{
+ "station_error": {
+  "pm25": {
+   "pollutant": "pm25",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 121,
+     "test_mae": {
+      "none": {
+       "lead_1h": 32.149,
+       "lead_3h": 32.446,
+       "lead_6h": 32.771,
+       "lead_12h": 33.166,
+       "lead_24h": 34.198,
+       "lead_48h": 35.654,
+       "lead_72h": 36.234
+      },
+      "station_layer": {
+       "lead_1h": 27.932,
+       "lead_3h": 28.383,
+       "lead_6h": 28.878,
+       "lead_12h": 29.454,
+       "lead_24h": 31.015,
+       "lead_48h": 33.045,
+       "lead_72h": 33.991
+      },
+      "learned": {
+       "lead_1h": 27.502,
+       "lead_3h": 28.076,
+       "lead_6h": 28.646,
+       "lead_12h": 29.216,
+       "lead_24h": 29.965,
+       "lead_48h": 32.197,
+       "lead_72h": 33.477
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 32.149,
+       "lead_3h": 32.446,
+       "lead_6h": 32.771,
+       "lead_12h": 33.166,
+       "lead_24h": 34.198,
+       "lead_48h": 35.654,
+       "lead_72h": 36.234
+      },
+      "learned": {
+       "lead_1h": 31.917,
+       "lead_3h": 32.237,
+       "lead_6h": 32.583,
+       "lead_12h": 32.989,
+       "lead_24h": 33.926,
+       "lead_48h": 35.404,
+       "lead_72h": 36.039
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 826,
+     "test_mae": {
+      "none": {
+       "lead_1h": 36.376,
+       "lead_3h": 37.136,
+       "lead_6h": 37.818,
+       "lead_12h": 38.064,
+       "lead_24h": 38.751,
+       "lead_48h": 40.919,
+       "lead_72h": 42.239
+      },
+      "station_layer": {
+       "lead_1h": 29.762,
+       "lead_3h": 30.838,
+       "lead_6h": 31.818,
+       "lead_12h": 32.24,
+       "lead_24h": 34.012,
+       "lead_48h": 37.245,
+       "lead_72h": 39.155
+      },
+      "learned": {
+       "lead_1h": 28.255,
+       "lead_3h": 29.253,
+       "lead_6h": 29.968,
+       "lead_12h": 30.494,
+       "lead_24h": 31.583,
+       "lead_48h": 34.124,
+       "lead_72h": 35.705
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 36.376,
+       "lead_3h": 37.136,
+       "lead_6h": 37.818,
+       "lead_12h": 38.064,
+       "lead_24h": 38.751,
+       "lead_48h": 40.919,
+       "lead_72h": 42.239
+      },
+      "learned": {
+       "lead_1h": 35.011,
+       "lead_3h": 35.789,
+       "lead_6h": 36.471,
+       "lead_12h": 36.76,
+       "lead_24h": 37.579,
+       "lead_48h": 39.839,
+       "lead_72h": 41.226
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    }
+   }
+  },
+  "pm10": {
+   "pollutant": "pm10",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 0.5,
+     "shrink": 1.0,
+     "trees": 306,
+     "test_mae": {
+      "none": {
+       "lead_1h": 59.481,
+       "lead_3h": 59.986,
+       "lead_6h": 60.596,
+       "lead_12h": 61.466,
+       "lead_24h": 63.298,
+       "lead_48h": 64.865,
+       "lead_72h": 65.2
+      },
+      "station_layer": {
+       "lead_1h": 51.308,
+       "lead_3h": 52.124,
+       "lead_6h": 53.001,
+       "lead_12h": 54.133,
+       "lead_24h": 57.305,
+       "lead_48h": 60.171,
+       "lead_72h": 61.307
+      },
+      "learned": {
+       "lead_1h": 53.541,
+       "lead_3h": 54.277,
+       "lead_6h": 55.113,
+       "lead_12h": 56.095,
+       "lead_24h": 58.335,
+       "lead_48h": 61.238,
+       "lead_72h": 62.435
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 59.481,
+       "lead_3h": 59.986,
+       "lead_6h": 60.596,
+       "lead_12h": 61.466,
+       "lead_24h": 63.298,
+       "lead_48h": 64.865,
+       "lead_72h": 65.2
+      },
+      "learned": {
+       "lead_1h": 60.039,
+       "lead_3h": 60.551,
+       "lead_6h": 61.147,
+       "lead_12h": 61.863,
+       "lead_24h": 63.448,
+       "lead_48h": 65.119,
+       "lead_72h": 65.517
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": false,
+     "use": false
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 0.0,
+     "trees": 495,
+     "test_mae": {
+      "none": {
+       "lead_1h": 86.724,
+       "lead_3h": 89.429,
+       "lead_6h": 91.632,
+       "lead_12h": 92.612,
+       "lead_24h": 99.039,
+       "lead_48h": 107.634,
+       "lead_72h": 111.209
+      },
+      "station_layer": {
+       "lead_1h": 78.081,
+       "lead_3h": 81.217,
+       "lead_6h": 83.694,
+       "lead_12h": 84.678,
+       "lead_24h": 92.325,
+       "lead_48h": 102.313,
+       "lead_72h": 106.4
+      },
+      "learned": {
+       "lead_1h": 63.498,
+       "lead_3h": 64.416,
+       "lead_6h": 65.174,
+       "lead_12h": 66.433,
+       "lead_24h": 68.541,
+       "lead_48h": 70.832,
+       "lead_72h": 74.667
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 86.724,
+       "lead_3h": 89.429,
+       "lead_6h": 91.632,
+       "lead_12h": 92.612,
+       "lead_24h": 99.039,
+       "lead_48h": 107.634,
+       "lead_72h": 111.209
+      },
+      "learned": {
+       "lead_1h": 101.829,
+       "lead_3h": 102.244,
+       "lead_6h": 102.566,
+       "lead_12h": 102.951,
+       "lead_24h": 104.062,
+       "lead_48h": 105.477,
+       "lead_72h": 107.877
+      }
+     },
+     "passes_gate": false,
+     "beats_station_layer": true,
+     "use": false
+    }
+   }
+  },
+  "no2": {
+   "pollutant": "no2",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 1440,
+     "test_mae": {
+      "none": {
+       "lead_1h": 16.684,
+       "lead_3h": 16.688,
+       "lead_6h": 16.698,
+       "lead_12h": 16.695,
+       "lead_24h": 16.685,
+       "lead_48h": 16.678,
+       "lead_72h": 16.668
+      },
+      "station_layer": {
+       "lead_1h": 12.099,
+       "lead_3h": 12.172,
+       "lead_6h": 12.23,
+       "lead_12h": 12.278,
+       "lead_24h": 12.711,
+       "lead_48h": 13.083,
+       "lead_72h": 13.32
+      },
+      "learned": {
+       "lead_1h": 12.58,
+       "lead_3h": 12.721,
+       "lead_6h": 12.697,
+       "lead_12h": 12.86,
+       "lead_24h": 13.383,
+       "lead_48h": 13.791,
+       "lead_72h": 13.974
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 16.684,
+       "lead_3h": 16.688,
+       "lead_6h": 16.698,
+       "lead_12h": 16.695,
+       "lead_24h": 16.685,
+       "lead_48h": 16.678,
+       "lead_72h": 16.668
+      },
+      "learned": {
+       "lead_1h": 17.404,
+       "lead_3h": 17.371,
+       "lead_6h": 17.379,
+       "lead_12h": 17.358,
+       "lead_24h": 17.332,
+       "lead_48h": 17.282,
+       "lead_72h": 17.264
+      }
+     },
+     "passes_gate": false,
+     "beats_station_layer": false,
+     "use": false
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 1338,
+     "test_mae": {
+      "none": {
+       "lead_1h": 24.809,
+       "lead_3h": 24.821,
+       "lead_6h": 24.842,
+       "lead_12h": 24.848,
+       "lead_24h": 24.756,
+       "lead_48h": 24.707,
+       "lead_72h": 24.684
+      },
+      "station_layer": {
+       "lead_1h": 21.57,
+       "lead_3h": 21.609,
+       "lead_6h": 21.667,
+       "lead_12h": 21.711,
+       "lead_24h": 21.87,
+       "lead_48h": 21.976,
+       "lead_72h": 22.065
+      },
+      "learned": {
+       "lead_1h": 13.887,
+       "lead_3h": 14.106,
+       "lead_6h": 14.117,
+       "lead_12h": 14.144,
+       "lead_24h": 14.573,
+       "lead_48h": 15.072,
+       "lead_72h": 15.278
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 24.809,
+       "lead_3h": 24.821,
+       "lead_6h": 24.842,
+       "lead_12h": 24.848,
+       "lead_24h": 24.756,
+       "lead_48h": 24.707,
+       "lead_72h": 24.684
+      },
+      "learned": {
+       "lead_1h": 24.549,
+       "lead_3h": 24.564,
+       "lead_6h": 24.596,
+       "lead_12h": 24.555,
+       "lead_24h": 24.457,
+       "lead_48h": 24.397,
+       "lead_72h": 24.365
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    }
+   }
+  },
+  "o3": {
+   "pollutant": "o3",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 4.0,
+     "shrink": 1.0,
+     "trees": 1497,
+     "test_mae": {
+      "none": {
+       "lead_1h": 13.827,
+       "lead_3h": 13.833,
+       "lead_6h": 13.829,
+       "lead_12h": 13.807,
+       "lead_24h": 13.839,
+       "lead_48h": 13.842,
+       "lead_72h": 13.812
+      },
+      "station_layer": {},
+      "learned": {
+       "lead_1h": 13.28,
+       "lead_3h": 13.315,
+       "lead_6h": 13.243,
+       "lead_12h": 13.187,
+       "lead_24h": 13.414,
+       "lead_48h": 13.485,
+       "lead_72h": 13.505
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 13.827,
+       "lead_3h": 13.833,
+       "lead_6h": 13.829,
+       "lead_12h": 13.807,
+       "lead_24h": 13.839,
+       "lead_48h": 13.842,
+       "lead_72h": 13.812
+      },
+      "learned": {
+       "lead_1h": 14.303,
+       "lead_3h": 14.305,
+       "lead_6h": 14.265,
+       "lead_12h": 14.204,
+       "lead_24h": 14.281,
+       "lead_48h": 14.275,
+       "lead_72h": 14.271
+      }
+     },
+     "passes_gate": false,
+     "beats_station_layer": true,
+     "use": false
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 0.0,
+     "trees": 1499,
+     "test_mae": {
+      "none": {
+       "lead_1h": 18.094,
+       "lead_3h": 18.637,
+       "lead_6h": 19.4,
+       "lead_12h": 20.881,
+       "lead_24h": 25.754,
+       "lead_48h": 35.113,
+       "lead_72h": 42.905
+      },
+      "station_layer": {},
+      "learned": {
+       "lead_1h": 12.129,
+       "lead_3h": 12.236,
+       "lead_6h": 12.033,
+       "lead_12h": 11.937,
+       "lead_24h": 12.176,
+       "lead_48h": 12.376,
+       "lead_72h": 12.405
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 18.094,
+       "lead_3h": 18.637,
+       "lead_6h": 19.4,
+       "lead_12h": 20.881,
+       "lead_24h": 25.754,
+       "lead_48h": 35.113,
+       "lead_72h": 42.905
+      },
+      "learned": {
+       "lead_1h": 18.567,
+       "lead_3h": 18.509,
+       "lead_6h": 18.326,
+       "lead_12h": 18.293,
+       "lead_24h": 17.696,
+       "lead_48h": 17.287,
+       "lead_72h": 17.025
+      }
+     },
+     "passes_gate": false,
+     "beats_station_layer": true,
+     "use": false
+    }
+   }
+  },
+  "co": {
+   "pollutant": "co",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 0.5,
+     "shrink": 1.0,
+     "trees": 1480,
+     "test_mae": {
+      "none": {
+       "lead_1h": 0.532,
+       "lead_3h": 0.532,
+       "lead_6h": 0.532,
+       "lead_12h": 0.532,
+       "lead_24h": 0.531,
+       "lead_48h": 0.531,
+       "lead_72h": 0.532
+      },
+      "station_layer": {
+       "lead_1h": 0.442,
+       "lead_3h": 0.451,
+       "lead_6h": 0.454,
+       "lead_12h": 0.447,
+       "lead_24h": 0.474,
+       "lead_48h": 0.489,
+       "lead_72h": 0.506
+      },
+      "learned": {
+       "lead_1h": 0.485,
+       "lead_3h": 0.489,
+       "lead_6h": 0.491,
+       "lead_12h": 0.493,
+       "lead_24h": 0.499,
+       "lead_48h": 0.506,
+       "lead_72h": 0.512
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 0.532,
+       "lead_3h": 0.532,
+       "lead_6h": 0.532,
+       "lead_12h": 0.532,
+       "lead_24h": 0.531,
+       "lead_48h": 0.531,
+       "lead_72h": 0.532
+      },
+      "learned": {
+       "lead_1h": 0.539,
+       "lead_3h": 0.539,
+       "lead_6h": 0.54,
+       "lead_12h": 0.54,
+       "lead_24h": 0.538,
+       "lead_48h": 0.539,
+       "lead_72h": 0.54
+      }
+     },
+     "passes_gate": false,
+     "beats_station_layer": false,
+     "use": false
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 1.0,
+     "trees": 1496,
+     "test_mae": {
+      "none": {
+       "lead_1h": 0.699,
+       "lead_3h": 0.699,
+       "lead_6h": 0.699,
+       "lead_12h": 0.699,
+       "lead_24h": 0.699,
+       "lead_48h": 0.699,
+       "lead_72h": 0.701
+      },
+      "station_layer": {
+       "lead_1h": 0.618,
+       "lead_3h": 0.624,
+       "lead_6h": 0.626,
+       "lead_12h": 0.615,
+       "lead_24h": 0.637,
+       "lead_48h": 0.648,
+       "lead_72h": 0.66
+      },
+      "learned": {
+       "lead_1h": 0.624,
+       "lead_3h": 0.627,
+       "lead_6h": 0.626,
+       "lead_12h": 0.627,
+       "lead_24h": 0.631,
+       "lead_48h": 0.635,
+       "lead_72h": 0.64
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 0.699,
+       "lead_3h": 0.699,
+       "lead_6h": 0.699,
+       "lead_12h": 0.699,
+       "lead_24h": 0.699,
+       "lead_48h": 0.699,
+       "lead_72h": 0.701
+      },
+      "learned": {
+       "lead_1h": 0.699,
+       "lead_3h": 0.699,
+       "lead_6h": 0.7,
+       "lead_12h": 0.699,
+       "lead_24h": 0.698,
+       "lead_48h": 0.699,
+       "lead_72h": 0.701
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    }
+   }
+  },
+  "so2": {
+   "pollutant": "so2",
+   "features": [
+    "a_lag0",
+    "a_lag1",
+    "a_lag2",
+    "a_lag3",
+    "a_lag6",
+    "a_lag12",
+    "a_lag23",
+    "a_ewm3",
+    "a_ewm12",
+    "a_ewm48",
+    "net",
+    "net_ewm12",
+    "k",
+    "hour_sin",
+    "hour_cos",
+    "lat",
+    "lon",
+    "log_served",
+    "wind_speed",
+    "log_blh",
+    "rain"
+   ],
+   "leads_fit": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    18,
+    24,
+    36,
+    48,
+    60,
+    72
+   ],
+   "lag_h": 4,
+   "trained_on": {
+    "fit": "every month (backtest: fit train + cal, early stop and kernel on es, report test)",
+    "test_period": [
+     "2026-08-24 00:00:00+00:00",
+     "2026-11-22 22:00:00+00:00"
+    ]
+   },
+   "bases": {
+    "model": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 337,
+     "test_mae": {
+      "none": {
+       "lead_1h": 6.874,
+       "lead_3h": 6.872,
+       "lead_6h": 6.87,
+       "lead_12h": 6.859,
+       "lead_24h": 6.833,
+       "lead_48h": 6.807,
+       "lead_72h": 6.792
+      },
+      "station_layer": {
+       "lead_1h": 4.829,
+       "lead_3h": 4.905,
+       "lead_6h": 5.023,
+       "lead_12h": 5.113,
+       "lead_24h": 5.399,
+       "lead_48h": 5.67,
+       "lead_72h": 5.853
+      },
+      "learned": {
+       "lead_1h": 4.66,
+       "lead_3h": 4.714,
+       "lead_6h": 4.794,
+       "lead_12h": 4.904,
+       "lead_24h": 5.118,
+       "lead_48h": 5.361,
+       "lead_72h": 5.509
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 6.874,
+       "lead_3h": 6.872,
+       "lead_6h": 6.87,
+       "lead_12h": 6.859,
+       "lead_24h": 6.833,
+       "lead_48h": 6.807,
+       "lead_72h": 6.792
+      },
+      "learned": {
+       "lead_1h": 6.854,
+       "lead_3h": 6.852,
+       "lead_6h": 6.85,
+       "lead_12h": 6.839,
+       "lead_24h": 6.812,
+       "lead_48h": 6.788,
+       "lead_72h": 6.771
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    },
+    "cams": {
+     "length_km": 0.5,
+     "shrink": 0.25,
+     "trees": 1139,
+     "test_mae": {
+      "none": {
+       "lead_1h": 9.343,
+       "lead_3h": 9.479,
+       "lead_6h": 9.654,
+       "lead_12h": 10.039,
+       "lead_24h": 10.92,
+       "lead_48h": 12.581,
+       "lead_72h": 13.887
+      },
+      "station_layer": {
+       "lead_1h": 6.266,
+       "lead_3h": 6.618,
+       "lead_6h": 7.059,
+       "lead_12h": 7.743,
+       "lead_24h": 9.478,
+       "lead_48h": 11.958,
+       "lead_72h": 13.524
+      },
+      "learned": {
+       "lead_1h": 5.364,
+       "lead_3h": 5.393,
+       "lead_6h": 5.416,
+       "lead_12h": 5.475,
+       "lead_24h": 5.608,
+       "lead_48h": 5.775,
+       "lead_72h": 5.904
+      }
+     },
+     "between_stations_mae": {
+      "none": {
+       "lead_1h": 9.343,
+       "lead_3h": 9.479,
+       "lead_6h": 9.654,
+       "lead_12h": 10.039,
+       "lead_24h": 10.92,
+       "lead_48h": 12.581,
+       "lead_72h": 13.887
+      },
+      "learned": {
+       "lead_1h": 9.032,
+       "lead_3h": 9.13,
+       "lead_6h": 9.254,
+       "lead_12h": 9.543,
+       "lead_24h": 10.234,
+       "lead_48h": 11.61,
+       "lead_72h": 12.706
+      }
+     },
+     "passes_gate": true,
+     "beats_station_layer": true,
+     "use": true
+    }
+   }
+  }
+ },
+ "gp": {
+  "pm25": {
+   "fit": {
+    "length_km": 7.62,
+    "nugget": 0.675,
+    "floor": -0.155
+   },
+   "correlogram": [
+    {
+     "km": "0\u20132",
+     "pairs": 1,
+     "corr": 0.202
+    },
+    {
+     "km": "2\u20134",
+     "pairs": 2,
+     "corr": 0.174
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 2,
+     "corr": 0.117
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 6,
+     "corr": 0.025
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 12,
+     "corr": -0.022
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 9,
+     "corr": -0.111
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 18,
+     "corr": -0.124
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 19,
+     "corr": -0.125
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 9,
+     "corr": -0.177
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 4061,
+      "coverage": 0.896,
+      "rel_width": 1.425,
+      "crps": 22.25
+     },
+     "start 1h, 3h": {
+      "n": 3874,
+      "coverage": 0.883,
+      "rel_width": 1.296,
+      "crps": 64.74
+     },
+     "start 1h, 8h": {
+      "n": 3538,
+      "coverage": 0.863,
+      "rel_width": 1.116,
+      "crps": 158.39
+     },
+     "start 6h, 1h": {
+      "n": 4087,
+      "coverage": 0.89,
+      "rel_width": 1.423,
+      "crps": 23.05
+     },
+     "start 6h, 3h": {
+      "n": 3903,
+      "coverage": 0.885,
+      "rel_width": 1.298,
+      "crps": 65.51
+     },
+     "start 6h, 8h": {
+      "n": 3611,
+      "coverage": 0.866,
+      "rel_width": 1.114,
+      "crps": 160.15
+     },
+     "start 24h, 1h": {
+      "n": 4091,
+      "coverage": 0.894,
+      "rel_width": 1.422,
+      "crps": 23.89
+     },
+     "start 24h, 3h": {
+      "n": 3911,
+      "coverage": 0.883,
+      "rel_width": 1.298,
+      "crps": 68.25
+     },
+     "start 24h, 8h": {
+      "n": 3620,
+      "coverage": 0.859,
+      "rel_width": 1.128,
+      "crps": 170.8
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3774,
+      "brier": 0.2447,
+      "ece": 0.0612,
+      "confident_share": 0.287,
+      "confident_right": 0.653,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.051,
+        "observed": 0.164,
+        "n": 55
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.158,
+        "observed": 0.347,
+        "n": 121
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.256,
+        "observed": 0.408,
+        "n": 333
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.418,
+        "n": 632
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.473,
+        "n": 715
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.528,
+        "n": 742
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.615,
+        "n": 600
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.744,
+        "observed": 0.628,
+        "n": 390
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.748,
+        "n": 151
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.927,
+        "observed": 0.8,
+        "n": 35
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1894,
+      "brier": 0.2287,
+      "ece": 0.0365,
+      "confident_share": 0.356,
+      "confident_right": 0.73,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.067,
+        "observed": 0.135,
+        "n": 37
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.153,
+        "observed": 0.234,
+        "n": 107
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.254,
+        "observed": 0.294,
+        "n": 201
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.376,
+        "n": 282
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.452,
+        "n": 312
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.547,
+        "n": 316
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.597,
+        "n": 310
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.692,
+        "n": 185
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.713,
+        "n": 108
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.934,
+        "observed": 0.861,
+        "n": 36
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 139,
+      "brier": 0.1989,
+      "ece": 0.1051,
+      "confident_share": 0.18,
+      "confident_right": 0.88,
+      "reliability": [
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.263,
+        "observed": 0.067,
+        "n": 15
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.359,
+        "observed": 0.125,
+        "n": 24
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.446,
+        "observed": 0.353,
+        "n": 34
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.55,
+        "observed": 0.556,
+        "n": 27
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.724,
+        "n": 29
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.739,
+        "observed": 0.75,
+        "n": 8
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.812,
+        "observed": 1.0,
+        "n": 2
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 1755,
+      "brier": 0.231,
+      "ece": 0.0474,
+      "confident_share": 0.37,
+      "confident_right": 0.724,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.067,
+        "observed": 0.135,
+        "n": 37
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.153,
+        "observed": 0.234,
+        "n": 107
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.254,
+        "observed": 0.312,
+        "n": 186
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.399,
+        "n": 258
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.464,
+        "n": 278
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.547,
+        "n": 289
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.584,
+        "n": 281
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.689,
+        "n": 177
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.848,
+        "observed": 0.708,
+        "n": 106
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.934,
+        "observed": 0.861,
+        "n": 36
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 4061,
+      "coverage": 0.898,
+      "rel_width": 1.427,
+      "crps": 22.25
+     },
+     "start 1h, 3h": {
+      "n": 3874,
+      "coverage": 0.879,
+      "rel_width": 1.296,
+      "crps": 64.75
+     },
+     "start 1h, 8h": {
+      "n": 3538,
+      "coverage": 0.865,
+      "rel_width": 1.116,
+      "crps": 158.3
+     },
+     "start 6h, 1h": {
+      "n": 4087,
+      "coverage": 0.891,
+      "rel_width": 1.423,
+      "crps": 23.03
+     },
+     "start 6h, 3h": {
+      "n": 3903,
+      "coverage": 0.885,
+      "rel_width": 1.298,
+      "crps": 65.41
+     },
+     "start 6h, 8h": {
+      "n": 3611,
+      "coverage": 0.862,
+      "rel_width": 1.115,
+      "crps": 160.01
+     },
+     "start 24h, 1h": {
+      "n": 4091,
+      "coverage": 0.894,
+      "rel_width": 1.42,
+      "crps": 23.88
+     },
+     "start 24h, 3h": {
+      "n": 3911,
+      "coverage": 0.883,
+      "rel_width": 1.3,
+      "crps": 68.25
+     },
+     "start 24h, 8h": {
+      "n": 3620,
+      "coverage": 0.859,
+      "rel_width": 1.129,
+      "crps": 170.79
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3774,
+      "brier": 0.2448,
+      "ece": 0.0647,
+      "confident_share": 0.294,
+      "confident_right": 0.658,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.056,
+        "observed": 0.15,
+        "n": 60
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.16,
+        "observed": 0.369,
+        "n": 122
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.399,
+        "n": 341
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.357,
+        "observed": 0.418,
+        "n": 610
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.485,
+        "n": 728
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.522,
+        "n": 741
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.605,
+        "n": 587
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.744,
+        "observed": 0.642,
+        "n": 399
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.844,
+        "observed": 0.753,
+        "n": 150
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.931,
+        "observed": 0.75,
+        "n": 36
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1894,
+      "brier": 0.2284,
+      "ece": 0.0425,
+      "confident_share": 0.37,
+      "confident_right": 0.731,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.068,
+        "observed": 0.125,
+        "n": 40
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.257,
+        "n": 109
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.282,
+        "n": 209
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.396,
+        "n": 275
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.448,
+        "n": 297
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.547,
+        "n": 329
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.651,
+        "observed": 0.58,
+        "n": 293
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.69,
+        "n": 187
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.844,
+        "observed": 0.75,
+        "n": 116
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.932,
+        "observed": 0.769,
+        "n": 39
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 139,
+      "brier": 0.1958,
+      "ece": 0.1195,
+      "confident_share": 0.245,
+      "confident_right": 0.824,
+      "reliability": [
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.18,
+        "observed": 0.0,
+        "n": 1
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.062,
+        "n": 16
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.167,
+        "n": 24
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.437,
+        "observed": 0.31,
+        "n": 29
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.55,
+        "observed": 0.613,
+        "n": 31
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.714,
+        "n": 21
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.739,
+        "observed": 0.643,
+        "n": 14
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.82,
+        "observed": 1.0,
+        "n": 3
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 1755,
+      "brier": 0.231,
+      "ece": 0.0531,
+      "confident_share": 0.379,
+      "confident_right": 0.727,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.068,
+        "observed": 0.125,
+        "n": 40
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.259,
+        "n": 108
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.301,
+        "n": 193
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.418,
+        "n": 251
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.463,
+        "n": 268
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.544,
+        "observed": 0.54,
+        "n": 298
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.651,
+        "observed": 0.57,
+        "n": 272
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.694,
+        "n": 173
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.743,
+        "n": 113
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.932,
+        "observed": 0.769,
+        "n": 39
+       }
+      ]
+     }
+    }
+   },
+   "use": false
+  },
+  "pm10": {
+   "fit": {
+    "length_km": 7.01,
+    "nugget": 0.7,
+    "floor": -0.135
+   },
+   "correlogram": [
+    {
+     "km": "0\u20132",
+     "pairs": 1,
+     "corr": 0.131
+    },
+    {
+     "km": "2\u20134",
+     "pairs": 8,
+     "corr": 0.18
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 5,
+     "corr": 0.063
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 18,
+     "corr": -0.004
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 34,
+     "corr": -0.028
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 25,
+     "corr": -0.088
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 35,
+     "corr": -0.112
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 20,
+     "corr": -0.134
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 6,
+     "corr": -0.152
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5569,
+      "coverage": 0.921,
+      "rel_width": 1.337,
+      "crps": 43.63
+     },
+     "start 1h, 3h": {
+      "n": 5295,
+      "coverage": 0.91,
+      "rel_width": 1.244,
+      "crps": 125.06
+     },
+     "start 1h, 8h": {
+      "n": 4826,
+      "coverage": 0.904,
+      "rel_width": 1.105,
+      "crps": 298.87
+     },
+     "start 6h, 1h": {
+      "n": 5596,
+      "coverage": 0.918,
+      "rel_width": 1.335,
+      "crps": 43.76
+     },
+     "start 6h, 3h": {
+      "n": 5337,
+      "coverage": 0.911,
+      "rel_width": 1.247,
+      "crps": 124.68
+     },
+     "start 6h, 8h": {
+      "n": 4918,
+      "coverage": 0.901,
+      "rel_width": 1.103,
+      "crps": 301.15
+     },
+     "start 24h, 1h": {
+      "n": 5602,
+      "coverage": 0.914,
+      "rel_width": 1.336,
+      "crps": 45.21
+     },
+     "start 24h, 3h": {
+      "n": 5348,
+      "coverage": 0.905,
+      "rel_width": 1.249,
+      "crps": 129.17
+     },
+     "start 24h, 8h": {
+      "n": 4931,
+      "coverage": 0.896,
+      "rel_width": 1.122,
+      "crps": 318.04
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 5160,
+      "brier": 0.2409,
+      "ece": 0.043,
+      "confident_share": 0.272,
+      "confident_right": 0.664,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.057,
+        "observed": 0.215,
+        "n": 65
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.159,
+        "observed": 0.294,
+        "n": 197
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.256,
+        "observed": 0.332,
+        "n": 449
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.375,
+        "n": 861
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.449,
+        "n": 979
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.542,
+        "n": 1119
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.621,
+        "n": 795
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.607,
+        "n": 425
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.667,
+        "n": 189
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.942,
+        "observed": 0.741,
+        "n": 81
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2627,
+      "brier": 0.2425,
+      "ece": 0.0654,
+      "confident_share": 0.338,
+      "confident_right": 0.698,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.064,
+        "observed": 0.333,
+        "n": 48
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.152,
+        "observed": 0.296,
+        "n": 135
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.293,
+        "n": 256
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.429,
+        "n": 415
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.482,
+        "n": 423
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.537,
+        "n": 520
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.562,
+        "n": 381
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.718,
+        "n": 245
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.849,
+        "observed": 0.673,
+        "n": 147
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.937,
+        "observed": 0.649,
+        "n": 57
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 294,
+      "brier": 0.2198,
+      "ece": 0.0474,
+      "confident_share": 0.269,
+      "confident_right": 0.759,
+      "reliability": [
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.163,
+        "observed": 0.273,
+        "n": 11
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.251,
+        "observed": 0.188,
+        "n": 32
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.362,
+        "n": 58
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.511,
+        "n": 45
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.551,
+        "n": 69
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.767,
+        "n": 43
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.739,
+        "observed": 0.714,
+        "n": 28
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.714,
+        "n": 7
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.906,
+        "observed": 1.0,
+        "n": 1
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 2333,
+      "brier": 0.2454,
+      "ece": 0.0746,
+      "confident_share": 0.347,
+      "confident_right": 0.692,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.064,
+        "observed": 0.333,
+        "n": 48
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.151,
+        "observed": 0.298,
+        "n": 124
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.308,
+        "n": 224
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.44,
+        "n": 357
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.479,
+        "n": 378
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.534,
+        "n": 451
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.536,
+        "n": 338
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.719,
+        "n": 217
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.849,
+        "observed": 0.671,
+        "n": 140
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.938,
+        "observed": 0.643,
+        "n": 56
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5569,
+      "coverage": 0.92,
+      "rel_width": 1.337,
+      "crps": 43.6
+     },
+     "start 1h, 3h": {
+      "n": 5295,
+      "coverage": 0.911,
+      "rel_width": 1.245,
+      "crps": 125.09
+     },
+     "start 1h, 8h": {
+      "n": 4826,
+      "coverage": 0.905,
+      "rel_width": 1.105,
+      "crps": 298.81
+     },
+     "start 6h, 1h": {
+      "n": 5596,
+      "coverage": 0.919,
+      "rel_width": 1.335,
+      "crps": 43.75
+     },
+     "start 6h, 3h": {
+      "n": 5337,
+      "coverage": 0.91,
+      "rel_width": 1.247,
+      "crps": 124.59
+     },
+     "start 6h, 8h": {
+      "n": 4918,
+      "coverage": 0.901,
+      "rel_width": 1.103,
+      "crps": 301.15
+     },
+     "start 24h, 1h": {
+      "n": 5602,
+      "coverage": 0.913,
+      "rel_width": 1.336,
+      "crps": 45.16
+     },
+     "start 24h, 3h": {
+      "n": 5348,
+      "coverage": 0.904,
+      "rel_width": 1.249,
+      "crps": 129.16
+     },
+     "start 24h, 8h": {
+      "n": 4931,
+      "coverage": 0.897,
+      "rel_width": 1.122,
+      "crps": 318.0
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 5160,
+      "brier": 0.2401,
+      "ece": 0.0436,
+      "confident_share": 0.275,
+      "confident_right": 0.665,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.06,
+        "observed": 0.215,
+        "n": 65
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.157,
+        "observed": 0.293,
+        "n": 191
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.32,
+        "n": 466
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.382,
+        "n": 829
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.444,
+        "n": 997
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.54,
+        "n": 1119
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.634,
+        "n": 794
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.581,
+        "n": 427
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.7,
+        "n": 190
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.942,
+        "observed": 0.744,
+        "n": 82
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2627,
+      "brier": 0.2429,
+      "ece": 0.0671,
+      "confident_share": 0.351,
+      "confident_right": 0.692,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.066,
+        "observed": 0.32,
+        "n": 50
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.154,
+        "observed": 0.289,
+        "n": 149
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.296,
+        "n": 260
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.449,
+        "n": 403
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.467,
+        "n": 422
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.533,
+        "n": 505
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.586,
+        "n": 374
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.706,
+        "n": 252
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.623,
+        "n": 146
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.937,
+        "observed": 0.712,
+        "n": 66
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 294,
+      "brier": 0.2186,
+      "ece": 0.0507,
+      "confident_share": 0.289,
+      "confident_right": 0.753,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.078,
+        "observed": 0.0,
+        "n": 1
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.164,
+        "observed": 0.312,
+        "n": 16
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.194,
+        "n": 31
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.35,
+        "observed": 0.368,
+        "n": 57
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.463,
+        "n": 41
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.556,
+        "n": 63
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.65,
+        "observed": 0.771,
+        "n": 48
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.741,
+        "n": 27
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.834,
+        "observed": 0.571,
+        "n": 7
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.922,
+        "observed": 1.0,
+        "n": 3
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 2333,
+      "brier": 0.2459,
+      "ece": 0.077,
+      "confident_share": 0.359,
+      "confident_right": 0.686,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.066,
+        "observed": 0.327,
+        "n": 49
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.152,
+        "observed": 0.286,
+        "n": 133
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.31,
+        "n": 229
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.462,
+        "n": 346
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.467,
+        "n": 381
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.548,
+        "observed": 0.529,
+        "n": 442
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.558,
+        "n": 326
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.702,
+        "n": 225
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.626,
+        "n": 139
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.937,
+        "observed": 0.698,
+        "n": 63
+       }
+      ]
+     }
+    }
+   },
+   "use": false
+  },
+  "no2": {
+   "fit": {
+    "length_km": 7.62,
+    "nugget": 0.95,
+    "floor": -0.06
+   },
+   "correlogram": [
+    {
+     "km": "0\u20132",
+     "pairs": 1,
+     "corr": -0.149
+    },
+    {
+     "km": "2\u20134",
+     "pairs": 9,
+     "corr": -0.023
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 12,
+     "corr": -0.008
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 35,
+     "corr": -0.01
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 44,
+     "corr": -0.037
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 51,
+     "corr": -0.048
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 63,
+     "corr": -0.034
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 45,
+     "corr": -0.06
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 15,
+     "corr": -0.045
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7665,
+      "coverage": 0.909,
+      "rel_width": 1.587,
+      "crps": 12.64
+     },
+     "start 1h, 3h": {
+      "n": 7365,
+      "coverage": 0.909,
+      "rel_width": 1.544,
+      "crps": 36.07
+     },
+     "start 1h, 8h": {
+      "n": 6878,
+      "coverage": 0.916,
+      "rel_width": 1.468,
+      "crps": 89.88
+     },
+     "start 6h, 1h": {
+      "n": 7709,
+      "coverage": 0.905,
+      "rel_width": 1.586,
+      "crps": 12.72
+     },
+     "start 6h, 3h": {
+      "n": 7431,
+      "coverage": 0.908,
+      "rel_width": 1.545,
+      "crps": 36.52
+     },
+     "start 6h, 8h": {
+      "n": 6998,
+      "coverage": 0.913,
+      "rel_width": 1.467,
+      "crps": 90.08
+     },
+     "start 24h, 1h": {
+      "n": 7714,
+      "coverage": 0.904,
+      "rel_width": 1.586,
+      "crps": 12.72
+     },
+     "start 24h, 3h": {
+      "n": 7437,
+      "coverage": 0.912,
+      "rel_width": 1.548,
+      "crps": 36.5
+     },
+     "start 24h, 8h": {
+      "n": 7006,
+      "coverage": 0.916,
+      "rel_width": 1.482,
+      "crps": 89.98
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 7245,
+      "brier": 0.2235,
+      "ece": 0.0696,
+      "confident_share": 0.254,
+      "confident_right": 0.762,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.064,
+        "observed": 0.071,
+        "n": 56
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.161,
+        "observed": 0.255,
+        "n": 200
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.259,
+        "observed": 0.247,
+        "n": 660
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.295,
+        "n": 1480
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.358,
+        "n": 1657
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.442,
+        "n": 1379
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.576,
+        "n": 890
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.72,
+        "n": 515
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.823,
+        "n": 317
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.936,
+        "observed": 0.791,
+        "n": 91
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3653,
+      "brier": 0.2193,
+      "ece": 0.0413,
+      "confident_share": 0.408,
+      "confident_right": 0.757,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.063,
+        "observed": 0.074,
+        "n": 94
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.154,
+        "observed": 0.187,
+        "n": 246
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.338,
+        "n": 393
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.423,
+        "n": 532
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.477,
+        "n": 537
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.512,
+        "n": 570
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.623,
+        "n": 525
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.72,
+        "n": 435
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.798,
+        "n": 233
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.934,
+        "observed": 0.92,
+        "n": 88
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 325,
+      "brier": 0.2149,
+      "ece": 0.0705,
+      "confident_share": 0.277,
+      "confident_right": 0.8,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.055,
+        "observed": 0.0,
+        "n": 11
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.16,
+        "observed": 0.235,
+        "n": 17
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.258,
+        "observed": 0.438,
+        "n": 16
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.357,
+        "observed": 0.275,
+        "n": 40
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.461,
+        "observed": 0.48,
+        "n": 75
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.411,
+        "n": 73
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.66,
+        "n": 47
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.778,
+        "n": 27
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.848,
+        "observed": 1.0,
+        "n": 11
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.943,
+        "observed": 0.875,
+        "n": 8
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 3328,
+      "brier": 0.2198,
+      "ece": 0.0426,
+      "confident_share": 0.42,
+      "confident_right": 0.754,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.064,
+        "observed": 0.084,
+        "n": 83
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.153,
+        "observed": 0.183,
+        "n": 229
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.334,
+        "n": 377
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.435,
+        "n": 492
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.476,
+        "n": 462
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.527,
+        "n": 497
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.619,
+        "n": 478
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.716,
+        "n": 408
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.788,
+        "n": 222
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.933,
+        "observed": 0.925,
+        "n": 80
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7665,
+      "coverage": 0.91,
+      "rel_width": 1.587,
+      "crps": 12.63
+     },
+     "start 1h, 3h": {
+      "n": 7365,
+      "coverage": 0.909,
+      "rel_width": 1.544,
+      "crps": 36.07
+     },
+     "start 1h, 8h": {
+      "n": 6878,
+      "coverage": 0.915,
+      "rel_width": 1.467,
+      "crps": 89.87
+     },
+     "start 6h, 1h": {
+      "n": 7709,
+      "coverage": 0.906,
+      "rel_width": 1.586,
+      "crps": 12.72
+     },
+     "start 6h, 3h": {
+      "n": 7431,
+      "coverage": 0.909,
+      "rel_width": 1.545,
+      "crps": 36.51
+     },
+     "start 6h, 8h": {
+      "n": 6998,
+      "coverage": 0.912,
+      "rel_width": 1.467,
+      "crps": 90.06
+     },
+     "start 24h, 1h": {
+      "n": 7714,
+      "coverage": 0.905,
+      "rel_width": 1.585,
+      "crps": 12.72
+     },
+     "start 24h, 3h": {
+      "n": 7437,
+      "coverage": 0.912,
+      "rel_width": 1.548,
+      "crps": 36.5
+     },
+     "start 24h, 8h": {
+      "n": 7006,
+      "coverage": 0.917,
+      "rel_width": 1.482,
+      "crps": 89.98
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 7245,
+      "brier": 0.2235,
+      "ece": 0.0699,
+      "confident_share": 0.253,
+      "confident_right": 0.758,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.063,
+        "observed": 0.089,
+        "n": 56
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.16,
+        "observed": 0.259,
+        "n": 193
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.255,
+        "n": 651
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.29,
+        "n": 1501
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.354,
+        "n": 1639
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.448,
+        "n": 1387
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.643,
+        "observed": 0.57,
+        "n": 887
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.722,
+        "n": 525
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.822,
+        "n": 314
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.936,
+        "observed": 0.783,
+        "n": 92
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3653,
+      "brier": 0.2194,
+      "ece": 0.0442,
+      "confident_share": 0.41,
+      "confident_right": 0.757,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.062,
+        "observed": 0.074,
+        "n": 95
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.154,
+        "observed": 0.194,
+        "n": 252
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.34,
+        "n": 385
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.427,
+        "n": 531
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.478,
+        "n": 534
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.504,
+        "n": 569
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.618,
+        "n": 523
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.718,
+        "n": 436
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.804,
+        "n": 240
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.935,
+        "observed": 0.92,
+        "n": 88
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 325,
+      "brier": 0.2146,
+      "ece": 0.062,
+      "confident_share": 0.28,
+      "confident_right": 0.802,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.053,
+        "observed": 0.0,
+        "n": 11
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.159,
+        "observed": 0.222,
+        "n": 18
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.259,
+        "observed": 0.429,
+        "n": 14
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.358,
+        "observed": 0.31,
+        "n": 42
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.46,
+        "observed": 0.465,
+        "n": 71
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.544,
+        "observed": 0.413,
+        "n": 75
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.674,
+        "n": 46
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.745,
+        "observed": 0.75,
+        "n": 28
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 1.0,
+        "n": 12
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.946,
+        "observed": 0.875,
+        "n": 8
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 3328,
+      "brier": 0.2199,
+      "ece": 0.0464,
+      "confident_share": 0.422,
+      "confident_right": 0.754,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.064,
+        "observed": 0.083,
+        "n": 84
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.153,
+        "observed": 0.192,
+        "n": 234
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.337,
+        "n": 371
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.438,
+        "n": 489
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.479,
+        "n": 463
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.518,
+        "n": 494
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.612,
+        "n": 477
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.716,
+        "n": 408
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.794,
+        "n": 228
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.934,
+        "observed": 0.925,
+        "n": 80
+       }
+      ]
+     }
+    }
+   },
+   "use": true
+  },
+  "o3": {
+   "fit": {
+    "length_km": 8.27,
+    "nugget": 0.95,
+    "floor": -0.113
+   },
+   "correlogram": [
+    {
+     "km": "2\u20134",
+     "pairs": 3,
+     "corr": -0.138
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 3,
+     "corr": -0.128
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 8,
+     "corr": -0.031
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 11,
+     "corr": -0.001
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 7,
+     "corr": -0.143
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 9,
+     "corr": -0.073
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 17,
+     "corr": -0.145
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 7,
+     "corr": -0.034
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 3554,
+      "coverage": 0.922,
+      "rel_width": 1.81,
+      "crps": 9.95
+     },
+     "start 1h, 3h": {
+      "n": 3379,
+      "coverage": 0.921,
+      "rel_width": 1.786,
+      "crps": 29.38
+     },
+     "start 1h, 8h": {
+      "n": 3019,
+      "coverage": 0.92,
+      "rel_width": 1.739,
+      "crps": 75.88
+     },
+     "start 6h, 1h": {
+      "n": 3604,
+      "coverage": 0.913,
+      "rel_width": 1.807,
+      "crps": 10.59
+     },
+     "start 6h, 3h": {
+      "n": 3414,
+      "coverage": 0.924,
+      "rel_width": 1.786,
+      "crps": 28.94
+     },
+     "start 6h, 8h": {
+      "n": 3082,
+      "coverage": 0.915,
+      "rel_width": 1.737,
+      "crps": 76.85
+     },
+     "start 24h, 1h": {
+      "n": 3606,
+      "coverage": 0.913,
+      "rel_width": 1.805,
+      "crps": 10.54
+     },
+     "start 24h, 3h": {
+      "n": 3418,
+      "coverage": 0.926,
+      "rel_width": 1.787,
+      "crps": 28.82
+     },
+     "start 24h, 8h": {
+      "n": 3086,
+      "coverage": 0.919,
+      "rel_width": 1.746,
+      "crps": 76.86
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3261,
+      "brier": 0.1835,
+      "ece": 0.0707,
+      "confident_share": 0.405,
+      "confident_right": 0.877,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.059,
+        "observed": 0.16,
+        "n": 50
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.157,
+        "observed": 0.154,
+        "n": 149
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.172,
+        "n": 273
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.276,
+        "n": 511
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.36,
+        "n": 659
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.54,
+        "observed": 0.433,
+        "n": 561
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.641,
+        "observed": 0.51,
+        "n": 210
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.711,
+        "n": 152
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.857,
+        "observed": 0.877,
+        "n": 228
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.964,
+        "observed": 0.972,
+        "n": 468
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1654,
+      "brier": 0.2632,
+      "ece": 0.0878,
+      "confident_share": 0.203,
+      "confident_right": 0.519,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.078,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.169,
+        "observed": 0.675,
+        "n": 40
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.258,
+        "observed": 0.443,
+        "n": 115
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.409,
+        "n": 286
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.446,
+        "n": 372
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.472,
+        "n": 396
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.581,
+        "n": 265
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.74,
+        "observed": 0.553,
+        "n": 141
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.835,
+        "observed": 0.531,
+        "n": 32
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.924,
+        "observed": 0.5,
+        "n": 4
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 199,
+      "brier": 0.2604,
+      "ece": 0.0991,
+      "confident_share": 0.025,
+      "confident_right": 1.0,
+      "reliability": [
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.297,
+        "observed": 0.0,
+        "n": 3
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.37,
+        "observed": 0.579,
+        "n": 19
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.454,
+        "observed": 0.471,
+        "n": 68
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.542,
+        "observed": 0.43,
+        "n": 86
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.642,
+        "observed": 0.476,
+        "n": 21
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.711,
+        "observed": 1.0,
+        "n": 2
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 1455,
+      "brier": 0.2636,
+      "ece": 0.0899,
+      "confident_share": 0.227,
+      "confident_right": 0.512,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.078,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.169,
+        "observed": 0.675,
+        "n": 40
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.455,
+        "n": 112
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.397,
+        "n": 267
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.441,
+        "n": 304
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.484,
+        "n": 310
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.644,
+        "observed": 0.59,
+        "n": 244
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.741,
+        "observed": 0.547,
+        "n": 139
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.835,
+        "observed": 0.531,
+        "n": 32
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.924,
+        "observed": 0.5,
+        "n": 4
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 3554,
+      "coverage": 0.924,
+      "rel_width": 1.81,
+      "crps": 9.96
+     },
+     "start 1h, 3h": {
+      "n": 3379,
+      "coverage": 0.921,
+      "rel_width": 1.786,
+      "crps": 29.38
+     },
+     "start 1h, 8h": {
+      "n": 3019,
+      "coverage": 0.919,
+      "rel_width": 1.738,
+      "crps": 75.87
+     },
+     "start 6h, 1h": {
+      "n": 3604,
+      "coverage": 0.913,
+      "rel_width": 1.807,
+      "crps": 10.59
+     },
+     "start 6h, 3h": {
+      "n": 3414,
+      "coverage": 0.925,
+      "rel_width": 1.786,
+      "crps": 28.94
+     },
+     "start 6h, 8h": {
+      "n": 3082,
+      "coverage": 0.915,
+      "rel_width": 1.737,
+      "crps": 76.84
+     },
+     "start 24h, 1h": {
+      "n": 3606,
+      "coverage": 0.913,
+      "rel_width": 1.805,
+      "crps": 10.54
+     },
+     "start 24h, 3h": {
+      "n": 3418,
+      "coverage": 0.925,
+      "rel_width": 1.787,
+      "crps": 28.82
+     },
+     "start 24h, 8h": {
+      "n": 3086,
+      "coverage": 0.917,
+      "rel_width": 1.746,
+      "crps": 76.87
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 3261,
+      "brier": 0.1834,
+      "ece": 0.0715,
+      "confident_share": 0.401,
+      "confident_right": 0.878,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.059,
+        "observed": 0.16,
+        "n": 50
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.156,
+        "observed": 0.168,
+        "n": 149
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.255,
+        "observed": 0.165,
+        "n": 266
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.271,
+        "n": 521
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.363,
+        "n": 663
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.539,
+        "observed": 0.425,
+        "n": 546
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.64,
+        "observed": 0.527,
+        "n": 224
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.753,
+        "observed": 0.724,
+        "n": 152
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.857,
+        "observed": 0.882,
+        "n": 220
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.964,
+        "observed": 0.97,
+        "n": 470
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 1654,
+      "brier": 0.2636,
+      "ece": 0.0891,
+      "confident_share": 0.206,
+      "confident_right": 0.516,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.078,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.169,
+        "observed": 0.615,
+        "n": 39
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.258,
+        "observed": 0.48,
+        "n": 123
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.39,
+        "n": 287
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.462,
+        "n": 372
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.463,
+        "n": 389
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.585,
+        "n": 265
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.743,
+        "observed": 0.56,
+        "n": 141
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.838,
+        "observed": 0.516,
+        "n": 31
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.924,
+        "observed": 0.5,
+        "n": 4
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 199,
+      "brier": 0.2596,
+      "ece": 0.1057,
+      "confident_share": 0.025,
+      "confident_right": 0.8,
+      "reliability": [
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.297,
+        "observed": 0.333,
+        "n": 3
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.371,
+        "observed": 0.524,
+        "n": 21
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.454,
+        "observed": 0.493,
+        "n": 67
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.542,
+        "observed": 0.412,
+        "n": 85
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.642,
+        "observed": 0.476,
+        "n": 21
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.715,
+        "observed": 1.0,
+        "n": 2
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 1455,
+      "brier": 0.2641,
+      "ece": 0.0878,
+      "confident_share": 0.231,
+      "confident_right": 0.512,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.078,
+        "observed": 1.0,
+        "n": 3
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.169,
+        "observed": 0.615,
+        "n": 39
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.483,
+        "n": 120
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.38,
+        "n": 266
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.456,
+        "n": 305
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.548,
+        "observed": 0.477,
+        "n": 304
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.594,
+        "n": 244
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.743,
+        "observed": 0.554,
+        "n": 139
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.838,
+        "observed": 0.516,
+        "n": 31
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.924,
+        "observed": 0.5,
+        "n": 4
+       }
+      ]
+     }
+    }
+   },
+   "use": false
+  },
+  "co": {
+   "fit": {
+    "length_km": 3.61,
+    "nugget": 0.825,
+    "floor": -0.046
+   },
+   "correlogram": [
+    {
+     "km": "0\u20132",
+     "pairs": 1,
+     "corr": 0.227
+    },
+    {
+     "km": "2\u20134",
+     "pairs": 9,
+     "corr": 0.026
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 12,
+     "corr": 0.021
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 35,
+     "corr": 0.006
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 44,
+     "corr": -0.028
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 51,
+     "corr": -0.073
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 63,
+     "corr": -0.069
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 45,
+     "corr": -0.062
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 15,
+     "corr": 0.019
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7439,
+      "coverage": 0.862,
+      "rel_width": 1.383,
+      "crps": 0.39
+     },
+     "start 1h, 3h": {
+      "n": 7108,
+      "coverage": 0.858,
+      "rel_width": 1.333,
+      "crps": 1.12
+     },
+     "start 1h, 8h": {
+      "n": 6559,
+      "coverage": 0.86,
+      "rel_width": 1.237,
+      "crps": 2.71
+     },
+     "start 6h, 1h": {
+      "n": 7497,
+      "coverage": 0.858,
+      "rel_width": 1.39,
+      "crps": 0.39
+     },
+     "start 6h, 3h": {
+      "n": 7171,
+      "coverage": 0.859,
+      "rel_width": 1.332,
+      "crps": 1.12
+     },
+     "start 6h, 8h": {
+      "n": 6684,
+      "coverage": 0.865,
+      "rel_width": 1.243,
+      "crps": 2.7
+     },
+     "start 24h, 1h": {
+      "n": 7496,
+      "coverage": 0.857,
+      "rel_width": 1.39,
+      "crps": 0.4
+     },
+     "start 24h, 3h": {
+      "n": 7171,
+      "coverage": 0.863,
+      "rel_width": 1.345,
+      "crps": 1.13
+     },
+     "start 24h, 8h": {
+      "n": 6683,
+      "coverage": 0.876,
+      "rel_width": 1.284,
+      "crps": 2.71
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 6954,
+      "brier": 0.1982,
+      "ece": 0.0416,
+      "confident_share": 0.422,
+      "confident_right": 0.817,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.055,
+        "observed": 0.103,
+        "n": 331
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.15,
+        "observed": 0.152,
+        "n": 552
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.251,
+        "observed": 0.188,
+        "n": 749
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.291,
+        "n": 1008
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.394,
+        "n": 1180
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.543,
+        "observed": 0.528,
+        "n": 1157
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.615,
+        "n": 675
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.717,
+        "n": 544
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.828,
+        "n": 447
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.946,
+        "observed": 0.852,
+        "n": 311
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3539,
+      "brier": 0.2049,
+      "ece": 0.0233,
+      "confident_share": 0.378,
+      "confident_right": 0.799,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.054,
+        "observed": 0.109,
+        "n": 92
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.132,
+        "n": 220
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.266,
+        "n": 380
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.296,
+        "n": 517
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.434,
+        "n": 587
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.539,
+        "n": 618
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.656,
+        "n": 479
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.773,
+        "n": 379
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.846,
+        "n": 188
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.94,
+        "observed": 0.823,
+        "n": 79
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 300,
+      "brier": 0.2194,
+      "ece": 0.0495,
+      "confident_share": 0.233,
+      "confident_right": 0.786,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.065,
+        "observed": 0.143,
+        "n": 7
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.16,
+        "observed": 0.167,
+        "n": 6
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.257,
+        "observed": 0.174,
+        "n": 23
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.358,
+        "observed": 0.339,
+        "n": 62
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.451,
+        "observed": 0.5,
+        "n": 70
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.65,
+        "n": 60
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.647,
+        "observed": 0.658,
+        "n": 38
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.735,
+        "observed": 0.731,
+        "n": 26
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.85,
+        "observed": 0.833,
+        "n": 6
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.918,
+        "observed": 0.5,
+        "n": 2
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 3239,
+      "brier": 0.2036,
+      "ece": 0.0281,
+      "confident_share": 0.391,
+      "confident_right": 0.8,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.053,
+        "observed": 0.106,
+        "n": 85
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.131,
+        "n": 214
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.272,
+        "n": 357
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.29,
+        "n": 455
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.426,
+        "n": 517
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.545,
+        "observed": 0.527,
+        "n": 558
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.646,
+        "observed": 0.655,
+        "n": 441
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.776,
+        "n": 353
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.846,
+        "observed": 0.846,
+        "n": 182
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.94,
+        "observed": 0.831,
+        "n": 77
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 7439,
+      "coverage": 0.862,
+      "rel_width": 1.385,
+      "crps": 0.39
+     },
+     "start 1h, 3h": {
+      "n": 7108,
+      "coverage": 0.858,
+      "rel_width": 1.334,
+      "crps": 1.12
+     },
+     "start 1h, 8h": {
+      "n": 6559,
+      "coverage": 0.86,
+      "rel_width": 1.237,
+      "crps": 2.71
+     },
+     "start 6h, 1h": {
+      "n": 7497,
+      "coverage": 0.859,
+      "rel_width": 1.391,
+      "crps": 0.39
+     },
+     "start 6h, 3h": {
+      "n": 7171,
+      "coverage": 0.859,
+      "rel_width": 1.332,
+      "crps": 1.12
+     },
+     "start 6h, 8h": {
+      "n": 6684,
+      "coverage": 0.865,
+      "rel_width": 1.243,
+      "crps": 2.7
+     },
+     "start 24h, 1h": {
+      "n": 7496,
+      "coverage": 0.857,
+      "rel_width": 1.39,
+      "crps": 0.4
+     },
+     "start 24h, 3h": {
+      "n": 7171,
+      "coverage": 0.864,
+      "rel_width": 1.344,
+      "crps": 1.13
+     },
+     "start 24h, 8h": {
+      "n": 6683,
+      "coverage": 0.876,
+      "rel_width": 1.284,
+      "crps": 2.71
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 6954,
+      "brier": 0.1983,
+      "ece": 0.0413,
+      "confident_share": 0.421,
+      "confident_right": 0.814,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.055,
+        "observed": 0.1,
+        "n": 330
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.15,
+        "observed": 0.153,
+        "n": 548
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.25,
+        "observed": 0.194,
+        "n": 744
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.354,
+        "observed": 0.28,
+        "n": 1007
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.401,
+        "n": 1211
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.544,
+        "observed": 0.525,
+        "n": 1140
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.645,
+        "observed": 0.624,
+        "n": 671
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.748,
+        "observed": 0.714,
+        "n": 548
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.848,
+        "observed": 0.822,
+        "n": 450
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.947,
+        "observed": 0.852,
+        "n": 305
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 3539,
+      "brier": 0.2049,
+      "ece": 0.0195,
+      "confident_share": 0.38,
+      "confident_right": 0.801,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.054,
+        "observed": 0.102,
+        "n": 98
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.143,
+        "n": 210
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.257,
+        "n": 393
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.356,
+        "observed": 0.304,
+        "n": 514
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.44,
+        "n": 586
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.546,
+        "observed": 0.531,
+        "n": 618
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.656,
+        "n": 477
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.766,
+        "n": 368
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.849,
+        "n": 192
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.94,
+        "observed": 0.855,
+        "n": 83
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 300,
+      "brier": 0.2192,
+      "ece": 0.0538,
+      "confident_share": 0.26,
+      "confident_right": 0.795,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.061,
+        "observed": 0.125,
+        "n": 8
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.164,
+        "observed": 0.167,
+        "n": 6
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.26,
+        "observed": 0.192,
+        "n": 26
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.36,
+        "observed": 0.349,
+        "n": 63
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.448,
+        "observed": 0.5,
+        "n": 62
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.542,
+        "observed": 0.661,
+        "n": 59
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.639,
+        "observed": 0.605,
+        "n": 38
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.735,
+        "observed": 0.759,
+        "n": 29
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.847,
+        "observed": 0.857,
+        "n": 7
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.918,
+        "observed": 0.5,
+        "n": 2
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 3239,
+      "brier": 0.2036,
+      "ece": 0.0248,
+      "confident_share": 0.391,
+      "confident_right": 0.801,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.054,
+        "observed": 0.1,
+        "n": 90
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.155,
+        "observed": 0.142,
+        "n": 204
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.253,
+        "observed": 0.262,
+        "n": 367
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.355,
+        "observed": 0.297,
+        "n": 451
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.449,
+        "observed": 0.433,
+        "n": 524
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.517,
+        "n": 559
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.661,
+        "n": 439
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.767,
+        "n": 339
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.849,
+        "n": 185
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.941,
+        "observed": 0.864,
+        "n": 81
+       }
+      ]
+     }
+    }
+   },
+   "use": false
+  },
+  "so2": {
+   "fit": {
+    "length_km": 0.3,
+    "nugget": 0.95,
+    "floor": -0.046
+   },
+   "correlogram": [
+    {
+     "km": "2\u20134",
+     "pairs": 4,
+     "corr": -0.1
+    },
+    {
+     "km": "4\u20136",
+     "pairs": 4,
+     "corr": -0.151
+    },
+    {
+     "km": "6\u20139",
+     "pairs": 13,
+     "corr": -0.039
+    },
+    {
+     "km": "9\u201312",
+     "pairs": 16,
+     "corr": -0.055
+    },
+    {
+     "km": "12\u201316",
+     "pairs": 22,
+     "corr": -0.082
+    },
+    {
+     "km": "16\u201322",
+     "pairs": 29,
+     "corr": -0.038
+    },
+    {
+     "km": "22\u201330",
+     "pairs": 25,
+     "corr": -0.037
+    },
+    {
+     "km": "30\u201345",
+     "pairs": 7,
+     "corr": -0.1
+    }
+   ],
+   "independent": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5043,
+      "coverage": 0.873,
+      "rel_width": 1.531,
+      "crps": 5.09
+     },
+     "start 1h, 3h": {
+      "n": 4811,
+      "coverage": 0.877,
+      "rel_width": 1.483,
+      "crps": 14.81
+     },
+     "start 1h, 8h": {
+      "n": 4340,
+      "coverage": 0.87,
+      "rel_width": 1.396,
+      "crps": 37.62
+     },
+     "start 6h, 1h": {
+      "n": 5109,
+      "coverage": 0.875,
+      "rel_width": 1.53,
+      "crps": 5.03
+     },
+     "start 6h, 3h": {
+      "n": 4850,
+      "coverage": 0.871,
+      "rel_width": 1.485,
+      "crps": 14.83
+     },
+     "start 6h, 8h": {
+      "n": 4430,
+      "coverage": 0.866,
+      "rel_width": 1.399,
+      "crps": 37.43
+     },
+     "start 24h, 1h": {
+      "n": 5113,
+      "coverage": 0.875,
+      "rel_width": 1.531,
+      "crps": 5.0
+     },
+     "start 24h, 3h": {
+      "n": 4858,
+      "coverage": 0.875,
+      "rel_width": 1.488,
+      "crps": 14.73
+     },
+     "start 24h, 8h": {
+      "n": 4439,
+      "coverage": 0.878,
+      "rel_width": 1.415,
+      "crps": 37.09
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 4644,
+      "brier": 0.2507,
+      "ece": 0.0568,
+      "confident_share": 0.069,
+      "confident_right": 0.677,
+      "reliability": [
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.165,
+        "observed": 0.455,
+        "n": 11
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.265,
+        "observed": 0.365,
+        "n": 126
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.364,
+        "observed": 0.435,
+        "n": 637
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.494,
+        "n": 1613
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.54,
+        "observed": 0.496,
+        "n": 1497
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.639,
+        "observed": 0.542,
+        "n": 578
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.741,
+        "observed": 0.652,
+        "n": 135
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.844,
+        "n": 32
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.928,
+        "observed": 1.0,
+        "n": 15
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2375,
+      "brier": 0.2128,
+      "ece": 0.0623,
+      "confident_share": 0.517,
+      "confident_right": 0.756,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.057,
+        "observed": 0.075,
+        "n": 159
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.229,
+        "n": 210
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.25,
+        "observed": 0.388,
+        "n": 260
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.445,
+        "n": 272
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.415,
+        "n": 287
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.55,
+        "n": 318
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.58,
+        "n": 269
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.658,
+        "n": 243
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.82,
+        "n": 211
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.94,
+        "observed": 0.877,
+        "n": 146
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 152,
+      "brier": 0.171,
+      "ece": 0.1328,
+      "confident_share": 0.5,
+      "confident_right": 0.921,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.076,
+        "observed": 0.0,
+        "n": 4
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.147,
+        "observed": 0.077,
+        "n": 13
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.053,
+        "n": 19
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.361,
+        "observed": 0.55,
+        "n": 20
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.375,
+        "n": 16
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.54,
+        "observed": 0.786,
+        "n": 14
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.5,
+        "n": 26
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.746,
+        "observed": 0.867,
+        "n": 15
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.857,
+        "observed": 0.882,
+        "n": 17
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.925,
+        "observed": 1.0,
+        "n": 8
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 2223,
+      "brier": 0.2157,
+      "ece": 0.0672,
+      "confident_share": 0.519,
+      "confident_right": 0.745,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.056,
+        "observed": 0.077,
+        "n": 155
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.239,
+        "n": 197
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.25,
+        "observed": 0.415,
+        "n": 241
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.437,
+        "n": 252
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.417,
+        "n": 271
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.548,
+        "observed": 0.539,
+        "n": 304
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.588,
+        "n": 243
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.645,
+        "n": 228
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.814,
+        "n": 194
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.941,
+        "observed": 0.87,
+        "n": 138
+       }
+      ]
+     }
+    }
+   },
+   "correlated": {
+    "dose": {
+     "start 1h, 1h": {
+      "n": 5043,
+      "coverage": 0.873,
+      "rel_width": 1.531,
+      "crps": 5.09
+     },
+     "start 1h, 3h": {
+      "n": 4811,
+      "coverage": 0.878,
+      "rel_width": 1.483,
+      "crps": 14.81
+     },
+     "start 1h, 8h": {
+      "n": 4340,
+      "coverage": 0.869,
+      "rel_width": 1.396,
+      "crps": 37.62
+     },
+     "start 6h, 1h": {
+      "n": 5109,
+      "coverage": 0.875,
+      "rel_width": 1.53,
+      "crps": 5.03
+     },
+     "start 6h, 3h": {
+      "n": 4850,
+      "coverage": 0.871,
+      "rel_width": 1.485,
+      "crps": 14.83
+     },
+     "start 6h, 8h": {
+      "n": 4430,
+      "coverage": 0.866,
+      "rel_width": 1.399,
+      "crps": 37.43
+     },
+     "start 24h, 1h": {
+      "n": 5113,
+      "coverage": 0.875,
+      "rel_width": 1.53,
+      "crps": 5.0
+     },
+     "start 24h, 3h": {
+      "n": 4858,
+      "coverage": 0.875,
+      "rel_width": 1.488,
+      "crps": 14.73
+     },
+     "start 24h, 8h": {
+      "n": 4439,
+      "coverage": 0.879,
+      "rel_width": 1.415,
+      "crps": 37.09
+     }
+    },
+    "chance_lower": {
+     "time (now vs 3 h later)": {
+      "n": 4644,
+      "brier": 0.2507,
+      "ece": 0.0556,
+      "confident_share": 0.069,
+      "confident_right": 0.674,
+      "reliability": [
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.165,
+        "observed": 0.455,
+        "n": 11
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.265,
+        "observed": 0.368,
+        "n": 125
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.364,
+        "observed": 0.438,
+        "n": 640
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.452,
+        "observed": 0.491,
+        "n": 1610
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.54,
+        "observed": 0.5,
+        "n": 1501
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.639,
+        "observed": 0.538,
+        "n": 574
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.74,
+        "observed": 0.647,
+        "n": 136
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.845,
+        "observed": 0.844,
+        "n": 32
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.928,
+        "observed": 1.0,
+        "n": 15
+       }
+      ]
+     },
+     "place (one station vs another)": {
+      "n": 2375,
+      "brier": 0.2128,
+      "ece": 0.0627,
+      "confident_share": 0.517,
+      "confident_right": 0.756,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.056,
+        "observed": 0.076,
+        "n": 157
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.148,
+        "observed": 0.23,
+        "n": 213
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.249,
+        "observed": 0.387,
+        "n": 256
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.353,
+        "observed": 0.449,
+        "n": 274
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.413,
+        "n": 286
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.547,
+        "n": 320
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.581,
+        "n": 267
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.657,
+        "n": 245
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.82,
+        "n": 211
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.94,
+        "observed": 0.877,
+        "n": 146
+       }
+      ]
+     },
+     "place, under 6 km apart": {
+      "n": 152,
+      "brier": 0.1709,
+      "ece": 0.1327,
+      "confident_share": 0.5,
+      "confident_right": 0.921,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.076,
+        "observed": 0.0,
+        "n": 4
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.147,
+        "observed": 0.077,
+        "n": 13
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.252,
+        "observed": 0.053,
+        "n": 19
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.361,
+        "observed": 0.55,
+        "n": 20
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.453,
+        "observed": 0.375,
+        "n": 16
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.54,
+        "observed": 0.786,
+        "n": 14
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.649,
+        "observed": 0.5,
+        "n": 26
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.747,
+        "observed": 0.867,
+        "n": 15
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.856,
+        "observed": 0.882,
+        "n": 17
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.926,
+        "observed": 1.0,
+        "n": 8
+       }
+      ]
+     },
+     "place, 6 km or more apart": {
+      "n": 2223,
+      "brier": 0.2157,
+      "ece": 0.0682,
+      "confident_share": 0.518,
+      "confident_right": 0.745,
+      "reliability": [
+       {
+        "bin": "0.0-0.1",
+        "stated": 0.056,
+        "observed": 0.078,
+        "n": 153
+       },
+       {
+        "bin": "0.1-0.2",
+        "stated": 0.149,
+        "observed": 0.24,
+        "n": 200
+       },
+       {
+        "bin": "0.2-0.3",
+        "stated": 0.249,
+        "observed": 0.414,
+        "n": 237
+       },
+       {
+        "bin": "0.3-0.4",
+        "stated": 0.352,
+        "observed": 0.441,
+        "n": 254
+       },
+       {
+        "bin": "0.4-0.5",
+        "stated": 0.45,
+        "observed": 0.415,
+        "n": 270
+       },
+       {
+        "bin": "0.5-0.6",
+        "stated": 0.547,
+        "observed": 0.536,
+        "n": 306
+       },
+       {
+        "bin": "0.6-0.7",
+        "stated": 0.648,
+        "observed": 0.589,
+        "n": 241
+       },
+       {
+        "bin": "0.7-0.8",
+        "stated": 0.749,
+        "observed": 0.643,
+        "n": 230
+       },
+       {
+        "bin": "0.8-0.9",
+        "stated": 0.851,
+        "observed": 0.814,
+        "n": 194
+       },
+       {
+        "bin": "0.9-1.0",
+        "stated": 0.941,
+        "observed": 0.87,
+        "n": 138
+       }
+      ]
+     }
+    }
+   },
+   "use": false
+  }
+ },
+ "lowcost_calibration": {
+  "low-cost": {
+   "raw": {
+    "mae": 24.12,
+    "bias": 2.84,
+    "r2": 0.811,
+    "mae_by_sensor": {
+     "2860223": 26.77,
+     "4712609": 19.39,
+     "6145551": 24.02
+    }
+   },
+   "epa": {
+    "mae": 44.92,
+    "bias": -44.25,
+    "r2": 0.482,
+    "mae_by_sensor": {
+     "2860223": 55.45,
+     "4712609": 29.34,
+     "6145551": 41.91
+    }
+   },
+   "linear_rh": {
+    "mae": 25.12,
+    "bias": -2.14,
+    "r2": 0.778,
+    "mae_by_sensor": {
+     "2860223": 28.76,
+     "4712609": 17.6,
+     "6145551": 25.78
+    }
+   },
+   "hygroscopic": {
+    "mae": 26.6,
+    "bias": -2.37,
+    "r2": 0.759,
+    "mae_by_sensor": {
+     "2860223": 30.18,
+     "4712609": 19.51,
+     "6145551": 26.99
+    }
+   },
+   "sensors": 3,
+   "hours": 25073,
+   "leave_one_sensor_out": true,
+   "ref_mae_floor_note": "reference is the nearest station, up to 2.5 km away"
+  },
+  "unverified government": {
+   "raw": {
+    "mae": 16.02,
+    "bias": 1.73,
+    "r2": 0.748,
+    "mae_by_sensor": {
+     "6254663": 16.02
+    }
+   },
+   "epa": {
+    "mae": 27.82,
+    "bias": -27.13,
+    "r2": 0.456,
+    "mae_by_sensor": {
+     "6254663": 27.82
+    }
+   },
+   "linear_rh": {
+    "mae": 12.8,
+    "bias": 0.0,
+    "r2": 0.84,
+    "mae_by_sensor": {
+     "6254663": 12.8
+    }
+   },
+   "hygroscopic": {
+    "mae": 13.05,
+    "bias": -0.0,
+    "r2": 0.833,
+    "mae_by_sensor": {
+     "6254663": 13.05
+    }
+   },
+   "sensors": 1,
+   "hours": 5178,
+   "leave_one_sensor_out": false,
+   "ref_mae_floor_note": "reference is the nearest station, up to 2.5 km away"
+  }
+ },
+ "lowcost_layer": {
+  "sensors": [
+   {
+    "id": 2860223,
+    "name": "GK1 (Oberoi Terrace)",
+    "kind": "low-cost",
+    "lat": 28.5500047,
+    "lon": 77.2431058,
+    "nearest_station": "site_119",
+    "km": 2.65,
+    "hours": 6143,
+    "bias": -5.4,
+    "mae": 30.2,
+    "use": true
+   },
+   {
+    "id": 3409496,
+    "name": "New Moti Bagh, Delhi - MHUA",
+    "kind": "unverified government",
+    "lat": 28.57834,
+    "lon": 77.184,
+    "nearest_station": "site_5395",
+    "km": 3.84,
+    "hours": 0,
+    "bias": NaN,
+    "mae": null,
+    "use": false
+   },
+   {
+    "id": 4712609,
+    "name": "Air Check",
+    "kind": "low-cost",
+    "lat": 28.623056,
+    "lon": 77.234167,
+    "nearest_station": "site_117",
+    "km": 0.91,
+    "hours": 6115,
+    "bias": 6.9,
+    "mae": 19.4,
+    "use": true
+   },
+   {
+    "id": 6145551,
+    "name": "Anand Lok",
+    "kind": "low-cost",
+    "lat": 28.5587,
+    "lon": 77.21886,
+    "nearest_station": "site_119",
+    "km": 0.96,
+    "hours": 6923,
+    "bias": 0.9,
+    "mae": 21.4,
+    "use": true
+   },
+   {
+    "id": 6148686,
+    "name": "IIT Delhi, Delhi - IITM",
+    "kind": "unverified government",
+    "lat": 28.54246,
+    "lon": 77.191651,
+    "nearest_station": "site_6060",
+    "km": 0.0,
+    "hours": 6727,
+    "bias": 0.0,
+    "mae": 0.0,
+    "use": false
+   },
+   {
+    "id": 6254594,
+    "name": "Talkatora Garden, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.62181,
+    "lon": 77.1944633,
+    "nearest_station": "site_5395",
+    "km": 4.57,
+    "hours": 664,
+    "bias": 75.0,
+    "mae": 77.3,
+    "use": false
+   },
+   {
+    "id": 6254663,
+    "name": "JNU, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.540721,
+    "lon": 77.168544,
+    "nearest_station": "site_6060",
+    "km": 2.27,
+    "hours": 5556,
+    "bias": 1.8,
+    "mae": 15.5,
+    "use": true
+   },
+   {
+    "id": 6254664,
+    "name": "NSUT Jaffarpur, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.594004,
+    "lon": 76.909423,
+    "nearest_station": "site_1427",
+    "km": 3.56,
+    "hours": 5444,
+    "bias": 18.1,
+    "mae": 22.3,
+    "use": true
+   },
+   {
+    "id": 6254665,
+    "name": "Commonwealth Sports Complex, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.615828,
+    "lon": 77.271992,
+    "nearest_station": "site_117",
+    "km": 3.34,
+    "hours": 5384,
+    "bias": 1.2,
+    "mae": 16.4,
+    "use": true
+   },
+   {
+    "id": 6254666,
+    "name": "IGNOU_Maidan Garhi, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.493624,
+    "lon": 77.201159,
+    "nearest_station": "site_1562",
+    "km": 4.33,
+    "hours": 5524,
+    "bias": -10.8,
+    "mae": 26.6,
+    "use": true
+   },
+   {
+    "id": 6257818,
+    "name": "Cantonment Area, Delhi - DPCC",
+    "kind": "unverified government",
+    "lat": 28.594169,
+    "lon": 77.1251,
+    "nearest_station": "site_106",
+    "km": 3.56,
+    "hours": 5371,
+    "bias": -24.0,
+    "mae": 29.9,
+    "use": false
+   },
+   {
+    "id": 6299494,
+    "name": "Prashant Garden, Khora - UPPCB",
+    "kind": "unverified government",
+    "lat": 28.61119,
+    "lon": 77.34206,
+    "nearest_station": "site_301",
+    "km": 4.71,
+    "hours": 2915,
+    "bias": 5.0,
+    "mae": 31.8,
+    "use": true
+   },
+   {
+    "id": 6299678,
+    "name": "Ved Vihar-Loni, Ghaziabad - UPPCB",
+    "kind": "unverified government",
+    "lat": 28.739153,
+    "lon": 77.273668,
+    "nearest_station": "site_301",
+    "km": 11.07,
+    "hours": 2592,
+    "bias": -11.8,
+    "mae": 36.4,
+    "use": true
+   },
+   {
+    "id": 6551511,
+    "name": "Sector-26, Noida",
+    "kind": "low-cost",
+    "lat": 28.57957,
+    "lon": 77.33481,
+    "nearest_station": "site_301",
+    "km": 7.7,
+    "hours": 853,
+    "bias": 79.5,
+    "mae": 85.0,
+    "use": false
+   }
+  ],
+  "layer_test": {
+   "lead_1h": {
+    "stations": 4,
+    "lead_h": 1,
+    "references only": 43.298,
+    "references + sensors": 41.354,
+    "no station layer": 44.078,
+    "gain": 0.0449
+   },
+   "lead_5h": {
+    "stations": 4,
+    "lead_h": 5,
+    "references only": 43.412,
+    "references + sensors": 41.612,
+    "no station layer": 44.078,
+    "gain": 0.0415
+   },
+   "lead_24h": {
+    "stations": 4,
+    "lead_h": 24,
+    "references only": 43.506,
+    "references + sensors": 41.823,
+    "no station layer": 44.078,
+    "gain": 0.0387
+   }
+  },
+  "use": true
+ }
+}

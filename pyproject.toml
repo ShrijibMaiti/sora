@@ -19,7 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 operator = ["torch>=2.2"]
 dev = ["pytest>=8"]
-training = ["pyarrow>=15"]  # notebooks/ (Colab already has it)
+training = ["pyarrow>=15", "h5py>=3.10", "rasterio>=1.3"]  # notebooks/ (pyarrow: tables; h5py: EDGAR; rasterio: WorldCover)
 e2e = ["playwright>=1.40"]
 
 [build-system]

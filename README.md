@@ -16,7 +16,7 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 | Area | What works |
 |---|---|
 | Forecast | Hourly 0–72 h fields for PM2.5, PM10, NO₂, O₃, SO₂ and CO from the CAMS global forecast (Open-Meteo) on a 12×12 grid, rebuilt just after every hour. Where a station-trained correction is beating CAMS, it is applied (see CAMS correction); otherwise raw CAMS with a fixed log-normal band. Labelled degradation **L3** (spec §39: the fallback forecast): no live station assimilation or street-scale downscaling yet. |
-| CAMS correction (ML, T0) | XGBoost per pollutant learns how far CPCB stations are from CAMS from all six CAMS pollutants, the weather, the time and the place (`field/correction.py`, trained in `notebooks/02` on Colab with `field/train_correction.py`). Delhi, trained on CPCB 2022–2025 + OpenAQ 2026, rows weighted by recency, tested on the newest 3 months (Aug 24 – Nov 22, 2026): MAE vs raw CAMS −19% PM2.5, −44% PM10, −33% NO₂, −78% O₃, −24% CO, −60% SO₂, and better than a linear fix and climatology for all six; 90% ranges calibrated on held-out station-hours. A model is applied only if it passed that offline gate **and** beat CAMS at the stations over the last 72 h in the daily live check (`field/live_check.py`, needs `OPENAQ_API_KEY`): on 29 Nov 2026 five did, PM2.5 did not (CAMS was accurate that week), so PM2.5 serves raw CAMS until it wins again. Corrected fields carry their measured error structure for the sampler. Every hour the forecast is also scaled by the network's recent city-wide error (`field/recent_bias.py`: latest OpenAQ readings vs what the served base said, an EWMA fading with lead time); backtested on Aug–Nov 2026 it cut PM2.5 error 5–11% on top of the model (13–20% on raw CAMS) and PM10 9%, did nothing for NO₂/CO (local errors), so it is used only where its backtest passed. Trip and day doses also get a **station layer** at exact points (`field/point_layers.py`): each station's own recent error beyond the network's, spread over 0.25–1 km and fading with lead; backtested at stations 1 h ahead it cut error 28% NO₂, 31% SO₂, 15% CO, 14% PM2.5, 15% PM10 on top of the model, with no harm between stations (O₃ failed and stays off). A **street layer** (land-use regression on main-road features, `notebooks/03`, `field/lur.py`) was fitted and found no signal at Delhi's 40 stations (CV R² ≈ 0), so it is off. Station readings reach OpenAQ ~4 h late, so live gains are nearer the backtests' 3–6 h figures. |
+| CAMS correction (ML, T0) | XGBoost per pollutant learns how far CPCB stations are from CAMS from all six CAMS pollutants, the weather, the time and the place (`field/correction.py`, trained in `notebooks/02` on Colab with `field/train_correction.py`). Delhi, trained on CPCB 2022–2025 + OpenAQ 2026, rows weighted by recency, tested on the newest 3 months (Aug 24 – Nov 22, 2026): MAE vs raw CAMS −19% PM2.5, −44% PM10, −33% NO₂, −78% O₃, −24% CO, −60% SO₂, and better than a linear fix and climatology for all six; 90% ranges calibrated on held-out station-hours. A model is applied only if it passed that offline gate **and** beat CAMS at the stations over the last 72 h in the daily live check (`field/live_check.py`, needs `OPENAQ_API_KEY`): on 29 Nov 2026 five did, PM2.5 did not (CAMS was accurate that week), so PM2.5 serves raw CAMS until it wins again. Corrected fields carry their measured error structure for the sampler. Every hour the forecast is also scaled by the network's recent city-wide error (`field/recent_bias.py`: latest OpenAQ readings vs what the served base said, an EWMA fading with lead time); backtested on Aug–Nov 2026 it cut PM2.5 error 5–11% on top of the model (13–20% on raw CAMS) and PM10 9%, did nothing for NO₂/CO (local errors), so it is used only where its backtest passed. Trip and day doses also get a **station layer** at exact points (`field/point_layers.py`): each station's own recent error beyond the network's, spread over 0.25–1 km and fading with lead; backtested at stations 1 h ahead it cut error 28% NO₂, 31% SO₂, 15% CO, 14% PM2.5, 15% PM10 on top of the model, with no harm between stations (O₃ failed and stays off); where the learned station error model did better it replaces the fading average, and screened sensors join the PM2.5 layer (Wave 2, below). A **street layer** (land-use regression on main-road features, `notebooks/03`, `field/lur.py`) was fitted and found no signal at Delhi's 40 stations (CV R² ≈ 0), so it is off. Station readings reach OpenAQ ~4 h late, so live gains are nearer the backtests' 3–6 h figures. |
 | Alerts | Stagnant air (low mixing height + calm wind), rain washout, smoke from upwind fires (forecast + FIRMS), and festival smoke from a calendar (Diwali, Bhogi; `events/calendar.py`, extend yearly). |
 | Stations, fires | OpenAQ station status and NASA FIRMS fires on the map when their keys are set. Shown, not assimilated. |
 | Trip planning | Routes on the OSM road network × departure times in your window, dose over a common window (indoors before and after included), 128 shared field samples for every range and "chance it's lower" (spec §23, §24, §31). Options compete on a risk-aware dose (mean + CVaR, §31.2); arrival deadlines must hold on 9 days in 10 given each mode's travel-time spread (§31.3); the full Pareto front, a robustness margin (§31.5–31.6) and a breakdown of where the dose comes from (§22.4) come with every plan. Plans follow the pollutant on the map: NO₂, O₃, SO₂, CO and PM10 use their own near-road, indoor and in-vehicle factors (§22.5). |
@@ -44,9 +44,19 @@ Sora as served beats raw CAMS at every lead for all six pollutants (24–78%) an
 
 Calibration (test months, at the stations): served 90% map ranges cover 90–93% up to 24 h (CO 86%, SO₂ 89%); re-fitting them per lead did not help, so they are unchanged. The production sampler was re-checked end to end and fixed: it now draws lopsided bands from p05 and p95 and lets each place's error fade hour to hour (measured, `rho_local`). 90% dose ranges now cover 86–92% (CO was 61%), and "chance it's lower" between now and 3 h later is honest (ECE 0.04–0.07, was 0.09–0.21; between two places 0.02–0.09). Corrected ranges are applied in the log1p space they were measured in. Travel mode on GeoLife, unseen people: exposure factor off by 18% with the model vs 32% with the old speed rule. Planner ablations on 24 real Delhi trips (`models/reports/ablations_delhi.json`): the station layer changes the recommended option in 38% of PM2.5 plans and 50% of NO₂ plans, the NO₂ correction in 54%; the dynamic indoor model moves doses 3–10% but rarely changes the advice.
 
+**Wave 2 (Delhi, notebooks 07–09; every layer gated on held-out data, off where it didn't pass).**
+
+- **Learned station error model** (`fusion/errors.py`): a gradient-boosted forecast of the served forecast's error at each station from its recent errors, the target hour's served value and the city weather, trained on errors that are out of sample at every hour (cross-fitted correction, all seasons). It replaces the station layer's fading average where it beat it on the test months without harming places between stations. In use: PM2.5 and SO₂ on both bases, NO₂ and CO when they serve raw CAMS. PM2.5 on today's live base: 1 h MAE 28.3 against 29.8 for the fading average, 24 h 31.6 against 34.0. Off: PM10, O₃, and NO₂/CO on the corrected base, where the fading average stays better. Live state, features and serving are tested for parity with training.
+- **Sensors** (`fusion/lowcost_calibration.py`): OpenAQ lists 3 outdoor AirGradient sensors and 9 government sensors not flagged as reference monitors. AirGradient readings are already corrected upstream (no local humidity model beat raw on unseen sensors; the EPA formula made them worse). Screening drops misplaced or broken ones (bias > 20 µg/m³ to the nearest station, a duplicate of a station, too few hours), leaving 9. Added to the PM2.5 station layer, they cut error 3.9–4.5% at the 4 reference stations within 3 km of them (1–24 h ahead, stations left out), so they feed it live, never the city-wide bias.
+- **Uncertainty**: local errors can be spatially correlated (`uncertainty/gp_sampler.py`, exponential correlation fitted on station errors, ~7.6 km). That improved "chance it's lower" between nearby places only for NO₂, so it is used for NO₂ alone. Every plan now says where its dose uncertainty comes from (Sobol shares, `uncertainty/sobol.py`, `uncertainty_sources` in `/api/plan`): on 24 real Delhi trips, PM2.5 is 73–82% the city-wide forecast error, NO₂ 58–67% local error (`models/reports/uncertainty_sources_delhi.json`).
+- **Street layer, physics**: R-LINE line-source dispersion (`sim/rline.py`) over a 240-scenario ensemble gives each station an hourly road contribution; it does not explain station errors (gain ≤ 0.1%, correlation ≈ 0.01), so the street layer stays off. The street-network GNN (`gnn/street_gnn.py`, flux form) reproduces R-LINE on tiles it never saw (Spearman 0.84) 74× faster; not used, since R-LINE itself didn't pass. Land-use regression retried with ESA WorldCover land cover, Google Open Buildings footprints and the R-LINE contribution: still no signal (CV R² ≤ 0.01).
+- **Emission inversion** (`physics/inversion.py`): EDGAR v8.1 PM2.5 sectors carried to the stations by the mixed-layer equation with ERA5 winds and mixing height, scaled per sector and season (Bayesian, non-negative). The posterior predicts the daily station mean on the newest 91 days better than the inventory (MAE 35.8 vs 41.5 µg/m³). Crop burning is scaled up 1.8× after the monsoon and 2.7× in winter. Residential and industry share cells and can't be told apart (posterior correlation −0.96); maps in `models/delhi/emissions_posterior.json`.
+- **Physics-informed operator** (`physics/pde.py`, `closure.py`): the regional FNO trained with the §14.1 PDE residual (learned emissions near the inversion posterior, lifetime, washout, diffusion, a learned closure). Better than data-only at every lead from 6 h: 4% at 48–72 h with all training months, 9–12% at 24–72 h with a quarter of them, with a lower PDE residual. The operator stays off: notebook 05's decision test (moving the correction downwind lost by 12–24%) isn't flipped by a 4% better emulator.
+- **Hard constraint**: PM2.5 ≤ PM10 in every served cell and hour (`physics/constraints.py`); today's forecast needed it in 0.3% of cell-hours.
+
 Research layer (T1), built and evaluated, not used: a Fourier Neural Operator (`sora/operator/`, notebook 05, no API keys: CAMS + ERA5 on a 9 × 10 grid around Delhi from Open-Meteo, plus a toy physics simulator `sora/sim/toy_mixed_layer.py`). It emulates CAMS's evolution better than persistence at every lead (3 h: 7.7 vs 10.7 µg/m³, 72 h: 20.2 vs 27.6), but moving today's station correction downwind lost to Sora's decaying correction (24 h: 42.4 vs 37.2): CAMS's error over Delhi is a persistent bias, not a passing plume. Scores in `models/delhi/operator.meta.json`.
 
-Placeholders (empty files in the tree below): physics constraints, street GNN, GP and generative samplers, Sobol sensitivities, the other simulators (WRF-Chem, R-LINE, PALM), personal twin.
+Placeholders (empty files in the tree below): generative sampler, Geo-FNO, the other simulators (WRF-Chem, PALM, SIRANE), satellite, traffic and campaign data, personal twin, event attribution, NAQI, natural-language interface.
 
 Shortcuts the answers state in their caveats: fixed microenvironment, near-road, indoor and speed priors instead of
 fitted values and live traffic; one travel-time spread per mode; metro at typical speeds and waits, not the timetable; field uncertainty
@@ -153,10 +163,14 @@ sora/
 │   │   ├── osm.py                    ● road network, place names, metro lines (Overpass)        T0
 │   │   ├── fires.py                  ● FIRMS active fires                                       §11.3
 │   │   ├── training.py               ● CPCB years, OpenAQ recent months, CAMS/ERA5 history (notebook 01)
-│   │   ├── satellite.py · buildings.py · traffic.py                                            T1
-│   │   └── inventories.py · campaign.py                                                        T1
+│   │   ├── inventories.py            ● EDGAR v8.1 PM2.5 by sector, regridded (inversion prior)  §11.4
+│   │   ├── buildings.py              ● WorldCover land cover, Open Buildings footprints (LUR retry) §11.6
+│   │   └── satellite.py · traffic.py · campaign.py                                             T1
 │   │
-│   ├── fusion/                       L2 obs_operators.py · errors.py · lowcost_calibration.py  §12.3  T1
+│   ├── fusion/                       L2                                                        §12.3
+│   │   ├── errors.py                 ● learned station error model (replaces the fading average where better)
+│   │   ├── lowcost_calibration.py    ● low-cost / unverified sensors: calibration, screening, station-layer test
+│   │   └── obs_operators.py
 │   ├── representation/               L3                                                        §13
 │   │   ├── road_graph.py             ● OSM graph as arrays, snapping, scipy shortest paths
 │   │   ├── places.py                 ● place search index (featured + OSM names + roads)
@@ -170,13 +184,15 @@ sora/
 │   │   ├── point_layers.py · lur.py   ● station layer and street layer for the planner's doses   §15.2
 │   │   └── aqi.py                    NAQI
 │   │
-│   ├── physics/ · operator/          L4 physics layer, neural operator (notebook 05, off)      §14–17  T1/T2
-│   ├── sim/                          Layer-A simulators                                        §11.8   T1/T2
+│   ├── physics/                      ● PDE residual, learned closure, PM2.5 ≤ PM10 constraint, emission inversion  §14, §16
+│   ├── operator/                     ● regional FNO (notebook 05) + physics-informed training (notebook 09), off  §17
+│   ├── sim/                          ● R-LINE line sources + scenario ensemble, toy mixed layer; wrfchem · palm · sirane placeholders  §11.8
 │   │
 │   ├── uncertainty/                  L6                                                        §19
 │   │   ├── ensemble.py               ● joint field samples: lopsided bands, city + local error with measured memory
 │   │   ├── conformal.py · coverage.py · calibration.py  ● ranges, coverage, CRPS, reliability, ECE
-│   │   └── gp_sampler.py · generative.py · sobol.py
+│   │   ├── gp_sampler.py · sobol.py  ● spatially correlated local errors; Sobol shares of a dose's uncertainty
+│   │   └── generative.py
 │   │
 │   ├── events/                       abnormal episodes                                         §30
 │   │   ├── detect.py                 ● stagnation, rain, upwind-smoke alerts from forecasts
@@ -206,7 +222,7 @@ sora/
 │   │   └── nl_interface.py
 │   ├── personal/                     L11 personal twin                                         §27
 │   ├── baselines/                    ● persistence, climatology, seasonal AR, XGBoost, LSTM     §35
-│   ├── gnn/                          ● station graph network (B4) + shared sequence trainer; street_gnn.py placeholder
+│   ├── gnn/                          ● station graph network (B4), street-network GNN emulating R-LINE (flux form)
 │   ├── eval/                         ● splits, metrics, benchmark panel, calibration study, ablations  §34–37
 │   │
 │   └── api/                          FastAPI                                                   §41.2
@@ -223,7 +239,8 @@ sora/
 ├── tests/                            ● synthetic data (sora/fake.py), no network
 │   ├── conftest.py · test_api.py · test_decision.py · test_pipeline.py · test_places.py · test_dose.py · test_ops.py
 │   ├── test_eval.py · test_uncertainty.py · test_ablations.py   benchmark, calibration, ablations
-│   └── test_{qc,aqi,physics,operator}.py   placeholders
+│   ├── test_station_error.py · test_sensors.py · test_street.py · test_physics.py   Wave 2
+│   └── test_operator.py; test_{qc,aqi}.py placeholders
 │
 └── web/                              ── Frontend (Vite + React 18 + TypeScript + Leaflet) ──
     ├── package.json · tsconfig.json · vite.config.ts · index.html · scripts/spa-routes.mjs · scripts/make_icons.py

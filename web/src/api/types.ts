@@ -33,6 +33,7 @@ export type PlanResponse = {
   baseline: WireOption; options: WireOption[]; recommended: Exclude<RouteId, 'plan'>; reliable: boolean;
   explanation: string[]; caveats: string[]; degradation: string; window: { start: ISO; end: ISO };
   front?: FrontPoint[]; robustness?: { margin_pct: number; where: string; unmonitored: boolean } | null;
+  uncertainty_sources?: { source: string; share: number }[];
 };
 
 export type Place = { label: string; lat: number; lon: number };

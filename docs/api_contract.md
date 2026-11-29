@@ -125,6 +125,7 @@ Response:
                                  // Pareto front: feasible departure × route pairs nothing beats on both travel time
                                  // and risk-aware dose, fastest first (spec §31.1)
   robustness?: { margin_pct: number; where: string; unmonitored: boolean } | null;
+  uncertainty_sources?: { source: string; share: number }[];  // recommended option's dose: Sobol shares, largest first
                                  // for the recommendation when reliable: how much worse than forecast the air along
                                  // `where` would have to be for it to stop beating the plan (spec §31.5–31.6)
 }

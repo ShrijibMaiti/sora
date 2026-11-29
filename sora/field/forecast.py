@@ -14,6 +14,7 @@ import numpy as np
 
 from .. import config
 from ..data import fires, openaq, openmeteo
+from ..physics import constraints
 from . import correction, recent_bias
 
 HORIZON_H = config.FORECAST_DAYS * 24
@@ -127,8 +128,15 @@ def build(key: str, now: datetime) -> dict:
         if f is not None:  # the network's error over the last hours, fading with lead (field/recent_bias.py)
             median, lo, hi = (a * f[:, None, None] for a in (median, lo, hi))
             meta = {**meta, "background": meta["background"] + "; adjusted to the last hours' station readings"}
-        fields[p] = {**shared, "meta": meta, "pollutant": p, "unit": unit, "median": r(median, d),
-                     "p05": r(lo, d), "p95": r(hi, d)}
+        fields[p] = {**shared, "meta": meta, "pollutant": p, "unit": unit, "median": median, "p05": lo, "p95": hi, "_d": d}
+    if "pm25" in fields and "pm10" in fields:  # PM2.5 is part of PM10 (physics/constraints.py)
+        fixed25, share = constraints.consistent_pm(fields["pm25"], fields["pm10"])
+        if share > 0:
+            fixed25["meta"] = {**fixed25["meta"], "capped_at_pm10_pct": round(100 * share, 2)}
+        fields["pm25"] = fixed25
+    for p, f in fields.items():
+        d = f.pop("_d")
+        fields[p] = {**f, "median": r(f["median"], d), "p05": r(f["p05"], d), "p95": r(f["p95"], d)}
     met = {k: np.nanmean(data[k][sl], 1) for k in ("boundary_layer_height", "wind_speed_10m", "precipitation")}
     met["wind_from_deg"] = (to_deg + 180) % 360
     met["times"] = tt

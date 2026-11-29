@@ -68,7 +68,8 @@ def plans(city: str, pairs, pollutant: str = "pm25", mode: str = "car_ac", now: 
             continue
         b = next(x for x in r["options"] if x["id"] == r["recommended"])
         out.append({"pair": (tuple(o), tuple(d)), "dose": r["baseline"]["dose"]["median"], "rec_departure": b["departure"],
-                    "rec_path": tuple(map(tuple, b["path"])), "reliable": r["reliable"]})
+                    "rec_path": tuple(map(tuple, b["path"])), "reliable": r["reliable"],
+                    "sources": {x["source"]: x["share"] for x in r.get("uncertainty_sources") or []}})
     return out
 
 
@@ -97,4 +98,17 @@ def run(city: str, pairs, pollutants=("pm25", "no2"), mode: str = "car_ac") -> d
         for layer in LAYERS:
             with off(layer):
                 out[p][layer] = effects(full, plans(city, pairs, p, mode))
+    return out
+
+
+def uncertainty_sources(city: str, pairs, pollutants=("pm25", "no2"), mode: str = "car_ac") -> dict:
+    """Spec §19.5's research figure: for each pollutant, the median (and spread) over real trips of each source's
+    share of the recommended dose's uncertainty (Sobol, uncertainty/sobol.py)."""
+    out = {}
+    for p in pollutants:
+        rows = [x["sources"] for x in plans(city, pairs, p, mode) if x["sources"]]
+        keys = sorted({k for r in rows for k in r})
+        out[p] = {"trips": len(rows), **{k: {"median": round(float(np.median([r.get(k, 0) for r in rows])), 3),
+                                             "p10": round(float(np.quantile([r.get(k, 0) for r in rows], 0.1)), 3),
+                                             "p90": round(float(np.quantile([r.get(k, 0) for r in rows], 0.9)), 3)} for k in keys}}
     return out

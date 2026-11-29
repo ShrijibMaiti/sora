@@ -68,18 +68,31 @@ class Norm:
         return {"x_mean": self.xm.ravel().tolist(), "x_std": self.xs.ravel().tolist(), "y_std": self.ys}
 
 
-def fit(X, Y, masks, device="cpu", epochs=120, lr=2e-3, batch=64, patience=15, seed=0, init_state=None, **model_kw):
+def fit(X, Y, masks, device="cpu", epochs=120, lr=2e-3, batch=64, patience=15, seed=0, init_state=None,
+        physics=None, lam_phys=0.1, lam_src=0.01, ramp=0.3, **model_kw):
     """Train on masks['train'], early-stop on masks['val'] (MSE on the normalised change); `init_state` starts
-    from earlier weights (e.g. the synthetic model's)."""
+    from earlier weights (e.g. the synthetic model's).
+
+    physics: a physics/pde.Residual: its squared PDE residual (scaled by the data's typical rate of change) and its
+    emission-prior penalty join the loss, weight ramped up over the first `ramp` of the epochs (data first, then
+    physics: the usual PINO curriculum); its coefficients are learned with the operator. Early stopping still
+    watches the data loss only, so the two variants are chosen the same way."""
     torch.manual_seed(seed)
     norm = Norm(X[masks["train"]], Y[masks["train"]])
     Xt = torch.tensor(norm.x(X), dtype=torch.float32)
     Yt = torch.tensor(Y / norm.ys, dtype=torch.float32)
+    Xr = torch.tensor(X, dtype=torch.float32)
     tr, va = np.flatnonzero(masks["train"]), np.flatnonzero(masks["val"])
     model = FNO2d(**model_kw).to(device)
     if init_state is not None:
         model.load_state_dict(init_state)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    params = list(model.parameters())
+    if physics is not None:
+        physics = physics.to(device)
+        params += list(physics.parameters())
+        rate = np.expm1(X[masks["train"], 0] + Y[masks["train"], 0]) - np.expm1(X[masks["train"], 0])
+        phys_scale = float(np.std(rate) / STEP_H) + 1e-6
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
     best, best_state, wait, hist, t0 = math.inf, None, 0, [], time.time()
     for ep in range(epochs):
@@ -87,7 +100,12 @@ def fit(X, Y, masks, device="cpu", epochs=120, lr=2e-3, batch=64, patience=15, s
         for b in np.array_split(np.random.default_rng(seed + ep).permutation(tr), max(1, len(tr) // batch)):
             xb, yb = Xt[b].to(device), Yt[b].to(device)
             opt.zero_grad()
-            loss = ((model(xb) - yb) ** 2).mean()
+            out = model(xb)
+            loss = ((out - yb) ** 2).mean()
+            if physics is not None:
+                w = min(1.0, 0.25 + ep / max(1.0, ramp * epochs))  # never zero: a run that stops early still saw physics
+                res, pen = physics(Xr[b].to(device), out * norm.ys)
+                loss = loss + w * (lam_phys * torch.mean((res / phys_scale) ** 2) + lam_src * pen)
             loss.backward()
             opt.step()
         sched.step()
@@ -103,7 +121,22 @@ def fit(X, Y, masks, device="cpu", epochs=120, lr=2e-3, batch=64, patience=15, s
             if wait >= patience:
                 break
     model.load_state_dict(best_state)
-    return model.eval(), norm, {"epochs": len(hist), "best_val_mse": round(best, 5), "seconds": round(time.time() - t0)}
+    info = {"epochs": len(hist), "best_val_mse": round(best, 5), "seconds": round(time.time() - t0)}
+    if physics is not None:
+        info["physics"] = {k: round(v, 4) for k, v in physics.coefficients().items()}
+    return model.eval(), norm, info
+
+
+@torch.no_grad()
+def physics_residual(model, norm, X, mask, physics, device="cpu") -> float:
+    """RMS PDE residual (µg m⁻³ h⁻¹) of the model's steps on the masked samples, with the given coefficients."""
+    idx = np.flatnonzero(mask)
+    out = []
+    for b in np.array_split(idx, max(1, len(idx) // 256)):
+        dy = model(torch.tensor(norm.x(X[b]), dtype=torch.float32, device=device)) * norm.ys
+        res, _ = physics(torch.tensor(X[b], dtype=torch.float32, device=device), dy)
+        out.append(float(torch.mean(res ** 2)))
+    return float(np.sqrt(np.mean(out)))
 
 
 @torch.no_grad()
@@ -136,3 +169,33 @@ def evaluate(model, norm, d: dict, issues, device="cpu") -> dict:
             res[L]["operator"].append(np.abs(roll[L // STEP_H - 1] - truth).mean())
             res[L]["persistence"].append(np.abs(d["pm25"][i0] - truth).mean())
     return {f"{L}h": {k: round(float(np.mean(v)), 3) for k, v in r.items()} for L, r in res.items() if r["operator"]}
+
+
+def pino_ablation(d: dict, s_prior: np.ndarray, device="cpu", fracs=(1.0, 0.25), log=print, **fit_kw) -> dict:
+    """Ablation A2 (spec §16.7): the operator trained with and without the PDE residual (physics/pde.py), on all
+    training months and on only the newest quarter of them (short records are where physics should help most).
+    Scores on the test months: rollout MAE by lead (and persistence), and the RMS PDE residual of each model's
+    steps under the physics-informed run's learned coefficients."""
+    from ..physics.pde import Residual
+    X, Y, idx = samples(d)
+    masks = split(d, idx)
+    issues = idx[masks["test"]][::8]
+    out = {}
+    for frac in fracs:
+        tr = masks["train"].copy()
+        if frac < 1:
+            ti = np.flatnonzero(tr)
+            tr = np.zeros_like(tr)
+            tr[ti[int(len(ti) * (1 - frac)):]] = True
+        m = {**masks, "train": tr}
+        phys = Residual(s_prior)
+        mp, n_p, ip = fit(X, Y, m, device, physics=phys, **fit_kw)
+        md, n_d, i_d = fit(X, Y, m, device, **fit_kw)
+        row = {"train_samples": int(tr.sum())}
+        for name, (mod, nrm, info) in (("data only", (md, n_d, i_d)), ("physics-informed", (mp, n_p, ip))):
+            row[name] = {"rollout_mae": evaluate(mod, nrm, d, issues, device),
+                         "pde_residual_rms": round(physics_residual(mod, nrm, X, masks["test"], phys, device), 3), "trained": info}
+        key = f"{round(100 * frac)}% of training months"
+        out[key] = row
+        log(key, {k: (row[k]["rollout_mae"].get("24h"), row[k]["pde_residual_rms"]) for k in ("data only", "physics-informed")})
+    return out

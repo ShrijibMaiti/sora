@@ -45,8 +45,17 @@ def plan_lines(*, reliable: bool, mode: str, dep: str, base_dep: str, air: float
     return lines
 
 
-def caveats(*, stations_reporting: int, mode: str, snap_m: float, snap_warn_m: float) -> list[str]:
+SOURCE_TEXT = {"air forecast, city-wide": "how polluted the whole city turns out", "air forecast, local":
+               "the air at the exact places you'll be", "travel-mode factors": "how much outside air gets into the vehicle",
+               "buildings": "how much outside air gets into the buildings", "travel time": "how long the trip takes"}
+
+
+def caveats(*, stations_reporting: int, mode: str, snap_m: float, snap_warn_m: float, sources=None) -> list[str]:
     out = []
+    if sources:  # largest share of the dose's uncertainty (spec §19.5)
+        top = sources[0]
+        out.append(f"Most of the uncertainty in the recommended dose ({round(100 * top['share'])}%) is "
+                   f"{SOURCE_TEXT.get(top['source'], top['source'])}.")
     if not stations_reporting:
         out.append("No monitoring stations feed this forecast yet: it is the regional CAMS forecast, so street-level "
                    "differences come from fixed road-type factors, not measurements.")

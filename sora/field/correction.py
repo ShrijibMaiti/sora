@@ -105,6 +105,8 @@ def reload():
     """Forget loaded models and verdicts (after new model files or a live check)."""
     trained.cache_clear()
     load.cache_clear()
+    from ..fusion import errors
+    errors._loaded.clear()
 
 
 def predict(booster, meta: dict, X: pd.DataFrame) -> np.ndarray:

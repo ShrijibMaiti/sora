@@ -20,6 +20,7 @@ import pandas as pd
 
 from .. import config
 from ..data import openaq, training
+from ..fusion import errors, lowcost_calibration
 from . import correction
 
 log = logging.getLogger("sora.recent_bias")
@@ -27,6 +28,7 @@ FRESH_H = 6           # an estimate older than this is dropped (no adjustment)
 CAP = math.log(3)     # never scale by more than 3× either way
 MIN_STATIONS = 5      # an hour needs this many stations to count
 BASES = ("model", "cams")
+SENSOR = "sensor:"    # station ids of screened low-cost / unverified sensors: station layer only, never the network mean
 
 
 def _path(city):
@@ -54,8 +56,9 @@ def step(b: float | None, r: float, half_life_h: float, hours: float = 1.0) -> f
     return (1 - a) * b + a * r
 
 
-def update_from(table: pd.DataFrame, models: dict, old: dict) -> dict:
-    """New state from station × hour rows (obs_*, cams_*, weather, lat, lon, time) and the trained models."""
+def update_from(table: pd.DataFrame, models: dict, old: dict, learned: dict | None = None) -> dict:
+    """New state from station × hour rows (obs_*, cams_*, weather, lat, lon, time) and the trained models;
+    `learned`: {pollutant: {base: ...}} station error models (fusion/errors.py) whose inputs are kept too."""
     X = correction.features(table) if len(table) else None
     out = {}
     for p, (booster, meta) in models.items():
@@ -68,7 +71,8 @@ def update_from(table: pd.DataFrame, models: dict, old: dict) -> dict:
             prm, prev = params(meta, base), (old.get(p) or {}).get(base) or {}
             if not prm:
                 continue
-            r = pd.DataFrame({"time": table.time, "r": np.log1p(table[f"obs_{p}"]) - np.log1p(base_vals[base])}).dropna()
+            ref = ~table.station_id.astype(str).str.startswith(SENSOR).to_numpy() if "station_id" in table else np.ones(len(table), bool)
+            r = pd.DataFrame({"time": table.time, "r": np.log1p(table[f"obs_{p}"]) - np.log1p(base_vals[base])})[ref].dropna()
             hourly = r.groupby("time").r.agg(["mean", "size"])
             hourly = hourly[hourly["size"] >= MIN_STATIONS]
             last = pd.Timestamp(prev["hour"]) if prev.get("hour") else None
@@ -101,6 +105,20 @@ def update_from(table: pd.DataFrame, models: dict, old: dict) -> dict:
                     stations[sid] = {"lat": float(g.lat.iloc[0]), "lon": float(g.lon.iloc[0]), "e": round(float(e), 4),
                                      "hour": last.isoformat()}
             out[p].setdefault(base, {})["stations"] = stations
+        for base in (learned or {}).get(p, {}):  # the learned station error model's inputs (fusion/errors.py)
+            prev = ((old.get(p) or {}).get(base) or {}).get("learned") or {}
+            r = pd.DataFrame({"station": table.station_id, "time": table.time, "lat": table.lat, "lon": table.lon,
+                              "r": np.log1p(table[f"obs_{p}"]) - np.log1p(base_vals[base])}).dropna()
+            r = r[~r.station.astype(str).str.startswith(SENSOR)]  # trained on reference stations only
+            hourly = r.groupby("time").r.agg(["mean", "size"])
+            net = hourly["mean"][hourly["size"] >= MIN_STATIONS]
+            r = r[r.time.isin(net.index)].assign(a=lambda d: d.r - d.time.map(net))
+            stations = dict(prev.get("stations") or {})
+            for sid, g in r.groupby("station"):
+                stations[sid] = {**errors.update_state(stations.get(sid), {t.isoformat(): float(a) for t, a in zip(g.time, g.a)}),
+                                 "lat": float(g.lat.iloc[0]), "lon": float(g.lon.iloc[0])}
+            out[p].setdefault(base, {})["learned"] = {
+                "stations": stations, "net": errors.update_net(prev.get("net"), {t.isoformat(): float(v) for t, v in net.items()})}
     return out
 
 
@@ -110,25 +128,33 @@ def local_params(meta: dict | None, base: str) -> dict | None:
     return r if r.get("use") else None
 
 
+def learned_state(city: str, p: str, base: str, now: float, served_at, met_at) -> dict | None:
+    """The learned station error model's forecast table (fusion/errors.py), or None."""
+    s = ((state(city).get("pollutants") or {}).get(p) or {}).get(base) or {}
+    return errors.live_table(city, p, base, s, now, FRESH_H, served_at, met_at)
+
+
 def local_state(city: str, p: str, base: str, meta: dict | None, now: float) -> dict | None:
     """Fresh stations' anomalies (own error minus the network mean) with the kernel settings, for point_layers."""
     lp = local_params(meta, base)
     st = ((((state(city).get("pollutants") or {}).get(p) or {}).get(base) or {}).get("stations")) or {}
     st = st if isinstance(st, dict) else {}
-    rows = [(v["lat"], v["lon"], v["e"], pd.Timestamp(v["hour"]).timestamp()) for v in st.values()
+    rows = [(v["lat"], v["lon"], v["e"], pd.Timestamp(v["hour"]).timestamp(), not str(k).startswith(SENSOR)) for k, v in st.items()
             if now - pd.Timestamp(v["hour"]).timestamp() <= FRESH_H * 3600]
-    if not lp or len(rows) < MIN_STATIONS:
+    if not lp or sum(r[4] for r in rows) < MIN_STATIONS:
         return None
-    a = np.array(rows)
-    return {"lat": a[:, 0], "lon": a[:, 1], "anomaly": a[:, 2] - a[:, 2].mean(), "hour": float(a[:, 3].max()),
+    a = np.array(rows, float)
+    ref = a[:, 4] > 0
+    return {"lat": a[:, 0], "lon": a[:, 1], "anomaly": a[:, 2] - a[ref, 2].mean(), "hour": float(a[ref, 3].max()),
             "length_km": lp["length_km"], "shrink": lp["shrink"], "rho": lp["rho"]}
 
 
 def update(city: str, now: datetime | None = None) -> dict | None:
     """Fetch the latest readings and advance the estimate (hourly, from the live-check thread)."""
     now = now or datetime.now(timezone.utc)
+    learned = errors.load(city)
     models = {p: m for p, m in correction.trained(city).items()
-              if any(params(m[1], b) or local_params(m[1], b) for b in BASES)}
+              if any(params(m[1], b) or local_params(m[1], b) for b in BASES) or p in learned}
     if not models or not os.environ.get("OPENAQ_API_KEY"):
         return None
     from .live_check import station_forecasts
@@ -136,11 +162,18 @@ def update(city: str, now: datetime | None = None) -> dict | None:
     obs = openaq.latest(st.openaq_id.tolist(), pd.Timestamp(now) - timedelta(hours=FRESH_H), list(models))
     if obs is None:
         return None
+    sensors = lowcost_calibration.live_sensors(city) if "pm25" in models else []
+    if sensors:  # screened sensors join the station layer for PM2.5 (fusion/lowcost_calibration.py)
+        lc = openaq.latest([x["id"] for x in sensors], pd.Timestamp(now) - timedelta(hours=FRESH_H), ["pm25"])
+        extra = pd.DataFrame({"station_id": [SENSOR + str(x["id"]) for x in sensors], "openaq_id": [x["id"] for x in sensors],
+                              "lat": [x["lat"] for x in sensors], "lon": [x["lon"] for x in sensors]})
+        st = pd.concat([st, extra], ignore_index=True)
+        obs = obs if lc is None else pd.concat([obs, lc], ignore_index=True)
     obs = obs.join(st.set_index("openaq_id")[["station_id"]], on="openaq_id")
     wide = obs.pivot_table(index=["station_id", "time"], columns="pollutant", values="value").add_prefix("obs_").reset_index()
     table = wide.merge(station_forecasts(st, 1), on=["station_id", "time"])
     old = state(city).get("pollutants", {})
-    new = {**old, **update_from(table, models, old)}
+    new = {**old, **update_from(table, models, old, learned)}
     _path(city).parent.mkdir(parents=True, exist_ok=True)
     _path(city).write_text(json.dumps({"updated_at": now.isoformat(), "pollutants": new}, indent=1), encoding="utf-8")
     return new

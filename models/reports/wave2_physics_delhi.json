@@ -1,0 +1,294 @@
+{
+ "inversion": {
+  "alpha": {
+   "road transport": {
+    "winter": {
+     "scale": 1.091,
+     "sd": 1.0
+    },
+    "pre-monsoon": {
+     "scale": 0.984,
+     "sd": 1.0
+    },
+    "monsoon": {
+     "scale": 0.972,
+     "sd": 1.0
+    },
+    "post-monsoon": {
+     "scale": 1.094,
+     "sd": 1.0
+    }
+   },
+   "residential": {
+    "winter": {
+     "scale": 1.478,
+     "sd": 0.709
+    },
+    "pre-monsoon": {
+     "scale": 0.069,
+     "sd": 0.715
+    },
+    "monsoon": {
+     "scale": 0.246,
+     "sd": 0.719
+    },
+    "post-monsoon": {
+     "scale": 1.718,
+     "sd": 0.787
+    }
+   },
+   "power and industry": {
+    "winter": {
+     "scale": 0.0,
+     "sd": 0.46
+    },
+    "pre-monsoon": {
+     "scale": 0.557,
+     "sd": 0.442
+    },
+    "monsoon": {
+     "scale": 0.0,
+     "sd": 0.44
+    },
+    "post-monsoon": {
+     "scale": 0.0,
+     "sd": 0.534
+    }
+   },
+   "crop burning": {
+    "winter": {
+     "scale": 2.656,
+     "sd": 0.984
+    },
+    "pre-monsoon": {
+     "scale": 0.966,
+     "sd": 0.995
+    },
+    "monsoon": {
+     "scale": 0.995,
+     "sd": 0.997
+    },
+    "post-monsoon": {
+     "scale": 1.758,
+     "sd": 0.994
+    }
+   },
+   "other": {
+    "winter": {
+     "scale": 0.81,
+     "sd": 0.997
+    },
+    "pre-monsoon": {
+     "scale": 0.947,
+     "sd": 0.997
+    },
+    "monsoon": {
+     "scale": 0.87,
+     "sd": 0.997
+    },
+    "post-monsoon": {
+     "scale": 0.809,
+     "sd": 0.997
+    }
+   }
+  },
+  "background_ug_m3": {
+   "winter": 57.11,
+   "pre-monsoon": 38.81,
+   "monsoon": 29.25,
+   "post-monsoon": 58.75
+  },
+  "noise_sd_daily": 33.88,
+  "days": {
+   "fit": 589,
+   "test": 89
+  },
+  "test_mae_daily_station_mean": {
+   "background only": 43.26,
+   "EDGAR prior": 41.54,
+   "posterior": 35.75
+  },
+  "hardest_to_separate": [
+   {
+    "a": "residential, winter",
+    "b": "power and industry, winter",
+    "posterior_corr": -0.96
+   },
+   {
+    "a": "residential, post-monsoon",
+    "b": "power and industry, post-monsoon",
+    "posterior_corr": -0.95
+   },
+   {
+    "a": "residential, pre-monsoon",
+    "b": "power and industry, pre-monsoon",
+    "posterior_corr": -0.94
+   }
+  ],
+  "footprint_mean_ug_m3": {
+   "road transport": 0.55,
+   "residential": 32.85,
+   "power and industry": 52.79,
+   "crop burning": 1.64,
+   "other": 4.53
+  }
+ },
+ "pino": {
+  "100% of training months": {
+   "train_samples": 12956,
+   "data only": {
+    "rollout_mae": {
+     "3h": {
+      "operator": 8.167,
+      "persistence": 13.0
+     },
+     "6h": {
+      "operator": 11.662,
+      "persistence": 19.566
+     },
+     "12h": {
+      "operator": 14.461,
+      "persistence": 25.79
+     },
+     "24h": {
+      "operator": 16.899,
+      "persistence": 19.823
+     },
+     "48h": {
+      "operator": 19.424,
+      "persistence": 24.666
+     },
+     "72h": {
+      "operator": 20.244,
+      "persistence": 27.898
+     }
+    },
+    "pde_residual_rms": 6.467,
+    "trained": {
+     "epochs": 17,
+     "best_val_mse": 0.7226,
+     "seconds": 41
+    }
+   },
+   "physics-informed": {
+    "rollout_mae": {
+     "3h": {
+      "operator": 8.17,
+      "persistence": 13.0
+     },
+     "6h": {
+      "operator": 11.618,
+      "persistence": 19.566
+     },
+     "12h": {
+      "operator": 14.437,
+      "persistence": 25.79
+     },
+     "24h": {
+      "operator": 16.718,
+      "persistence": 19.823
+     },
+     "48h": {
+      "operator": 18.841,
+      "persistence": 24.666
+     },
+     "72h": {
+      "operator": 19.415,
+      "persistence": 27.898
+     }
+    },
+    "pde_residual_rms": 5.721,
+    "trained": {
+     "epochs": 17,
+     "best_val_mse": 0.71951,
+     "seconds": 59,
+     "physics": {
+      "tau_h": 1217.7651,
+      "washout_per_mm": 0.0208,
+      "diffusion_cells2_h": 0.006,
+      "c_free_troposphere": 56.4097,
+      "emission_scale_vs_prior": 0.9485
+     }
+    }
+   }
+  },
+  "25% of training months": {
+   "train_samples": 3239,
+   "data only": {
+    "rollout_mae": {
+     "3h": {
+      "operator": 9.498,
+      "persistence": 13.0
+     },
+     "6h": {
+      "operator": 14.665,
+      "persistence": 19.566
+     },
+     "12h": {
+      "operator": 18.805,
+      "persistence": 25.79
+     },
+     "24h": {
+      "operator": 22.343,
+      "persistence": 19.823
+     },
+     "48h": {
+      "operator": 25.75,
+      "persistence": 24.666
+     },
+     "72h": {
+      "operator": 26.527,
+      "persistence": 27.898
+     }
+    },
+    "pde_residual_rms": 7.472,
+    "trained": {
+     "epochs": 16,
+     "best_val_mse": 0.89329,
+     "seconds": 10
+    }
+   },
+   "physics-informed": {
+    "rollout_mae": {
+     "3h": {
+      "operator": 9.266,
+      "persistence": 13.0
+     },
+     "6h": {
+      "operator": 14.224,
+      "persistence": 19.566
+     },
+     "12h": {
+      "operator": 17.481,
+      "persistence": 25.79
+     },
+     "24h": {
+      "operator": 20.314,
+      "persistence": 19.823
+     },
+     "48h": {
+      "operator": 22.893,
+      "persistence": 24.666
+     },
+     "72h": {
+      "operator": 23.477,
+      "persistence": 27.898
+     }
+    },
+    "pde_residual_rms": 6.7,
+    "trained": {
+     "epochs": 16,
+     "best_val_mse": 0.86761,
+     "seconds": 14,
+     "physics": {
+      "tau_h": 237.0096,
+      "washout_per_mm": 0.0702,
+      "diffusion_cells2_h": 0.0198,
+      "c_free_troposphere": 60.1895,
+      "emission_scale_vs_prior": 0.9875
+     }
+    }
+   }
+  }
+ }
+}

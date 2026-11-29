@@ -41,8 +41,8 @@ def loo(F, y, alpha) -> np.ndarray:
     return out
 
 
-def train(offsets: dict, F: np.ndarray, stations: list, alphas=(0.3, 1, 3, 10, 30)) -> dict:
-    """offsets: {station: typical log error at that station when unseen}; F: (n, 4) features for `stations`."""
+def train(offsets: dict, F: np.ndarray, stations: list, alphas=(0.3, 1, 3, 10, 30), names=street.FEATURES) -> dict:
+    """offsets: {station: typical log error at that station when unseen}; F: (n, k) features for `stations`."""
     y = np.array([offsets[s] for s in stations])
     y = y - y.mean()  # the overall level is the model's (and the recent-bias step's) job; LUR is the spatial part
     scores = {a: float(np.mean((loo(F, y, a) - y) ** 2)) for a in alphas}
@@ -51,14 +51,17 @@ def train(offsets: dict, F: np.ndarray, stations: list, alphas=(0.3, 1, 3, 10, 3
     mu, sd = F.mean(0), F.std(0) + 1e-9
     coef, _ = fit_ridge((F - mu) / sd, y, alpha)
     r2 = 1 - np.mean((pred - y) ** 2) / np.mean(y ** 2)
-    return {"features": list(street.FEATURES), "alpha": alpha, "mean": mu.round(6).tolist(), "scale": sd.round(6).tolist(),
+    return {"features": list(names), "alpha": alpha, "mean": mu.round(6).tolist(), "scale": sd.round(6).tolist(),
             "coef": coef.round(6).tolist(), "lo": F.min(0).round(6).tolist(), "hi": F.max(0).round(6).tolist(),
             "cv_r2": round(float(r2), 3), "stations": len(y), "loo_offsets": dict(zip(stations, pred.round(4).tolist()))}
 
 
-def run(df, city: str, p: str, meta: dict, streets, device: str = "cpu", folds: int = 5, seed: int = 0) -> dict:
+def run(df, city: str, p: str, meta: dict, streets, device: str = "cpu", folds: int = 5, seed: int = 0, extra=None) -> dict:
     """Notebook 03, one pollutant: out-of-fold (by station) model predictions → each station's typical log error →
-    ridge on its surroundings → scored on the test months at stations the fit never saw."""
+    ridge on its surroundings → scored on the test months at stations the fit never saw.
+
+    extra: optional DataFrame (index station) of more features (notebook 08's retry: land cover, buildings, R-LINE);
+    such entries are reports only: serving reads the road features alone (load() skips the others)."""
     import pandas as pd
     from . import train_correction as tc
     df = df[df[f"cams_{p}"] >= 0].reset_index(drop=True)
@@ -78,7 +81,11 @@ def run(df, city: str, p: str, meta: dict, streets, device: str = "cpu", folds: 
     resid = pd.Series(np.log1p(obs) - np.log1p(pred)).groupby(df.station.to_numpy()).median().dropna()
     coords = df.groupby("station")[["lat", "lon"]].first().loc[resid.index]
     F = streets.features(coords.lat.to_numpy(), coords.lon.to_numpy())
-    entry = train(resid.to_dict(), F, list(resid.index))
+    names = list(street.FEATURES)
+    if extra is not None:
+        F = np.c_[F, extra.reindex(coords.index).to_numpy(float)]
+        names += list(extra.columns)
+    entry = train(resid.to_dict(), F, list(resid.index), names=names)
     test = tc.part(df, "test", tc.splits_for(df)) & np.isfinite(obs) & np.isfinite(pred)
     off = df.station.map(entry["loo_offsets"]).fillna(0).to_numpy()
     none, with_lur = float(np.mean(np.abs(pred[test] - obs[test]))), float(np.mean(np.abs(pred[test] * np.exp(off[test]) - obs[test])))
@@ -99,7 +106,7 @@ def factor(entry: dict, F: np.ndarray) -> np.ndarray:
 def load(city: str) -> dict:
     """{pollutant: entry} for pollutants whose street layer passed its gate; {} if none."""
     data = street.load_lur(correction.MODELS / city / "lur.json") or {}
-    return {p: e for p, e in data.get("pollutants", {}).items() if e.get("use")}
+    return {p: e for p, e in data.get("pollutants", {}).items() if e.get("use") and e.get("features") == list(street.FEATURES)}
 
 
 def multipliers(city: str, pollutant: str, lat, lon) -> np.ndarray | None:
