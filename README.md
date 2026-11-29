@@ -31,8 +31,9 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 | Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals) and suggestions for your saved trip (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
 | Ops | One process serves API + app, gzip, security headers (CSP with hashed inline script, no framing), per-IP rate limits, `/api/health`, `/api/metrics` (Prometheus), Docker image. CI runs backend tests, the web build, the Docker build, and the browser smoke and accessibility tests on synthetic data (`SORA_FAKE_DATA=1`). |
 
-Placeholders (empty files in the tree below):
-physics, neural operator, GNNs, generative uncertainty, simulators, mobility inference, personal twin.
+Research layer (T1), built and evaluated, not used: a Fourier Neural Operator (`sora/operator/`, notebook 05, no API keys: CAMS + ERA5 on a 9 × 10 grid around Delhi from Open-Meteo, plus a toy physics simulator `sora/sim/toy_mixed_layer.py`). It emulates CAMS's evolution better than persistence at every lead (3 h: 7.7 vs 10.7 µg/m³, 72 h: 20.2 vs 27.6), but moving today's station correction downwind lost to Sora's decaying correction (24 h: 42.4 vs 37.2): CAMS's error over Delhi is a persistent bias, not a passing plume. Scores in `models/delhi/operator.meta.json`.
+
+Placeholders (empty files in the tree below): physics constraints, street GNN, generative uncertainty, the other simulators (WRF-Chem, R-LINE, PALM), personal twin.
 
 Shortcuts the answers state in their caveats: fixed microenvironment, near-road, indoor and speed priors instead of
 fitted values and live traffic; one travel-time spread per mode; metro at typical speeds and waits, not the timetable; field uncertainty

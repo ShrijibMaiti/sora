@@ -9,7 +9,7 @@ and shared with the server.
 | `02_field_correction` | XGBoost correction of CAMS, conformal ranges, baselines, unseen-station test | `{city}/{pollutant}_correction.ubj` + `.meta.json`, `reports/baselines_{city}.json` | GPU (T4) or CPU |
 | `03_lur` | street layer: land-use regression on main-road features | `{city}/lur.json` (Delhi: no signal, off) | GPU (T4) or CPU |
 | `04_mode_inference` | walk / cycle / bus / car / rail from phone GPS (GeoLife) | `mode_model.json` → `web/public/models/`, `mode_vectors.json` → `web/scripts/` (parity test) | CPU |
-| `05_operator` | Geo-FNO neural operator | `{city}/operator.onnx` + `.meta.json` | GPU (T4) |
+| `05_operator` | Fourier Neural Operator on a regional grid (Open-Meteo CAMS + ERA5, no keys) + toy simulator | `delhi/operator.meta.json` (scores, decision: off); weights `operator.pt` kept out of git | GPU (T4) |
 
 ## Running
 

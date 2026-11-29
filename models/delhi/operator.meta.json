@@ -1,0 +1,119 @@
+{
+ "use": false,
+ "decision": "operator-moved correction must beat the decaying correction by >=2% at every lead",
+ "grid": {
+  "lats": [
+   27.4,
+   27.8,
+   28.2,
+   28.6,
+   29.0,
+   29.4,
+   29.8,
+   30.2,
+   30.6
+  ],
+  "lons": [
+   75.4,
+   75.8,
+   76.2,
+   76.6,
+   77.0,
+   77.4,
+   77.8,
+   78.2,
+   78.6,
+   79.0
+  ]
+ },
+ "step_h": 3,
+ "trained": {
+  "epochs": 17,
+  "best_val_mse": 0.7226,
+  "seconds": 39,
+  "start": "scratch"
+ },
+ "synthetic": {
+  "3h": {
+   "operator": 3.429,
+   "persistence": 15.53
+  },
+  "6h": {
+   "operator": 5.174,
+   "persistence": 26.833
+  },
+  "12h": {
+   "operator": 7.577,
+   "persistence": 37.4
+  },
+  "24h": {
+   "operator": 9.952,
+   "persistence": 46.409
+  },
+  "48h": {
+   "operator": 12.473,
+   "persistence": 65.275
+  },
+  "72h": {
+   "operator": 13.672,
+   "persistence": 71.993
+  }
+ },
+ "emulation_test": {
+  "3h": {
+   "operator": 7.661,
+   "persistence": 10.658
+  },
+  "6h": {
+   "operator": 11.752,
+   "persistence": 19.401
+  },
+  "12h": {
+   "operator": 14.619,
+   "persistence": 25.541
+  },
+  "24h": {
+   "operator": 16.845,
+   "persistence": 19.787
+  },
+  "48h": {
+   "operator": 19.311,
+   "persistence": 24.556
+  },
+  "72h": {
+   "operator": 20.189,
+   "persistence": 27.608
+  }
+ },
+ "propagation_test": {
+  "rho": 0.99,
+  "by_lead": {
+   "3h": {
+    "cams": 45.49,
+    "decaying_correction": 38.72,
+    "operator_moved": 39.25
+   },
+   "6h": {
+    "cams": 42.6,
+    "decaying_correction": 38.63,
+    "operator_moved": 38.77
+   },
+   "12h": {
+    "cams": 42.97,
+    "decaying_correction": 40.24,
+    "operator_moved": 41.31
+   },
+   "24h": {
+    "cams": 42.92,
+    "decaying_correction": 37.19,
+    "operator_moved": 42.36
+   }
+  },
+  "station_hours_per_lead": 3841
+ },
+ "data": {
+  "from": "2025-01-01",
+  "to": "2026-11-23"
+ },
+ "verdict": "CAMS's error over Delhi is a persistent bias, not a passing plume: moving today's correction downwind loses it by 12-24 h (24 h: 42.4 vs 37.2 \u00b5g/m\u00b3 for the decaying correction), so the operator is not used; Sora keeps field/recent_bias.py."
+}
