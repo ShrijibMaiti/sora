@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives import serialization
 from py_vapid import Vapid01
 from pywebpush import WebPushException, webpush
 
-from . import config
+from . import config, kv
 
 log = logging.getLogger("sora.push")
 SUBJECT = os.environ.get("SORA_VAPID_SUBJECT", "mailto:push@sora.invalid")  # set to your site URL or contact in production
@@ -39,8 +39,17 @@ def _file(name):
 
 
 def _vapid_key() -> Vapid01:
-    """The server's VAPID key pair, created once and kept in the cache folder."""
+    """The server's VAPID key pair, created once and kept: in the database when there is one (a lost key would
+    orphan every subscription), else in the cache folder."""
     global _vapid
+    if _vapid is None and kv.url():
+        pem = kv.read("vapid_private.pem")
+        if pem is None:
+            v = Vapid01()
+            v.generate_keys()
+            kv.write("vapid_private.pem", v.private_pem().decode())
+            pem = kv.read("vapid_private.pem")
+        _vapid = Vapid01.from_pem(pem.encode())
     if _vapid is None:
         path = _file("vapid_private.pem")
         if not path.exists():  # several workers may start together: the first link wins, the rest read it
@@ -74,6 +83,33 @@ def sid_of(endpoint: str) -> str:
     return hashlib.sha256(endpoint.encode()).hexdigest()[:20]
 
 
+PG_SCHEMA = """
+CREATE SCHEMA IF NOT EXISTS sora;
+CREATE TABLE IF NOT EXISTS sora.subs (sid TEXT PRIMARY KEY, sub TEXT NOT NULL, city TEXT, alerts BOOLEAN NOT NULL);
+CREATE TABLE IF NOT EXISTS sora.wakes (sid TEXT NOT NULL REFERENCES sora.subs ON DELETE CASCADE, id TEXT NOT NULL,
+                                       at TEXT NOT NULL, PRIMARY KEY (sid, id));
+CREATE INDEX IF NOT EXISTS wakes_at ON sora.wakes (at);
+CREATE TABLE IF NOT EXISTS sora.sent (sid TEXT NOT NULL REFERENCES sora.subs ON DELETE CASCADE, key TEXT NOT NULL,
+                                      at TEXT NOT NULL, PRIMARY KEY (sid, key));
+"""
+_pg_ready = False
+
+
+class _PG:
+    """The SQLite statements below, spoken to Postgres: placeholders and the two SQLite-only inserts translated."""
+    SWAP = {"INSERT OR REPLACE INTO wakes VALUES (?, ?, ?)":
+            "INSERT INTO wakes VALUES (?, ?, ?) ON CONFLICT (sid, id) DO UPDATE SET at = excluded.at",
+            "INSERT OR IGNORE INTO sent VALUES (?, ?, ?)": "INSERT INTO sent VALUES (?, ?, ?) ON CONFLICT DO NOTHING"}
+
+    def __init__(self, conn):
+        self.conn = conn
+
+    def execute(self, sql, params=()):
+        for a, b in self.SWAP.items():
+            sql = sql.replace(a, b)
+        return self.conn.execute(sql.replace("?", "%s"), params)
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS subs (sid TEXT PRIMARY KEY, sub TEXT NOT NULL, city TEXT, alerts INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS wakes (sid TEXT NOT NULL REFERENCES subs ON DELETE CASCADE, id TEXT NOT NULL, at TEXT NOT NULL,
@@ -86,8 +122,20 @@ CREATE TABLE IF NOT EXISTS sent (sid TEXT NOT NULL REFERENCES subs ON DELETE CAS
 
 @contextmanager
 def _tx():
-    """One write transaction on push.db. BEGIN IMMEDIATE takes the write lock up front, so several server workers on
-    one host never claim the same wake or alert twice (shortcut: one host's disk; use Postgres to scale out)."""
+    """One write transaction. Postgres (SORA_DATABASE_URL, e.g. Supabase): an advisory lock taken first serialises
+    the workers the way BEGIN IMMEDIATE does on SQLite; else push.db in the cache folder (one host's disk)."""
+    global _pg_ready
+    if kv.url():
+        with kv.connect() as conn:
+            if not _pg_ready:
+                conn.execute(PG_SCHEMA)
+                _pg_ready = True
+            conn.autocommit = False
+            with conn.transaction():
+                conn.execute("SELECT pg_advisory_xact_lock(7262)")
+                conn.execute("SET LOCAL search_path TO sora")
+                yield _PG(conn)
+        return
     path = _file("push.db")
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=15, isolation_level=None)
@@ -113,7 +161,7 @@ def upsert(sub: dict, city: str | None, alerts: bool) -> str:
         if not known and db.execute("SELECT COUNT(*) FROM subs").fetchone()[0] >= MAX_SUBS:
             raise OverflowError("too many subscriptions")
         db.execute("INSERT INTO subs VALUES (?, ?, ?, ?) ON CONFLICT (sid) DO UPDATE SET sub = excluded.sub, "
-                   "city = excluded.city, alerts = excluded.alerts", (sid, json.dumps(sub), city, int(alerts)))
+                   "city = excluded.city, alerts = excluded.alerts", (sid, json.dumps(sub), city, bool(alerts)))
     return sid
 
 

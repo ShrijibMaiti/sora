@@ -113,11 +113,21 @@ built app on synthetic data and runs `scripts/smoke.py` (every screen + offline)
 
 ### Hosting
 
-Any container host works: run the image with a persistent volume on `/data` (road graphs, place index, push store,
-VAPID key) and HTTPS in front (service workers and push need it). Set `SORA_VAPID_SUBJECT`, `SORA_TRUST_PROXY=1`
-behind a proxy, optionally `OPENAQ_API_KEY`, `FIRMS_MAP_KEY` and `SORA_METRICS_TOKEN`. Several workers on one host are fine (the
-push store is SQLite, `push.db`, and claims each wake-up once); scaling across hosts needs a shared database first. Before a public launch, move map tiles from
-tile.openstreetmap.org (light use only) to a keyed tile provider and add it to the CSP in `sora/api/middleware.py`.
+**Live:** web app **https://sora-beta-lime.vercel.app** (Vercel), API https://sora-api-clvg.onrender.com (Render),
+state in Supabase Postgres. Pushing to `main` redeploys both.
+
+| Piece | Where | Config |
+|---|---|---|
+| Web app (`web/`) | Vercel, Hobby | `web/vercel.json` (written by `scripts/vercel_config.py`): `/api/*` forwarded to Render, the backend's security headers and CSP hash |
+| API (Docker image) | Render, free, Singapore | `render.yaml`; listens on `$PORT`; secrets set in Render: `OPENAQ_API_KEY`, `FIRMS_MAP_KEY`, `SORA_DATABASE_URL` |
+| State | Supabase Postgres, free | private schema `sora`: live-check verdict, stations' recent errors, push key, push subscriptions (`sora/kv.py`, `sora/push.py`); files when `SORA_DATABASE_URL` is unset |
+| Keep-alive | GitHub Actions | `.github/workflows/keepalive.yml` pings the API every 10 min 05:30–00:30 IST (free instance hours are shared across the Render workspace) |
+
+Free-plan limits: the API sleeps when not pinged (first request after that takes ~1 min) and its disk is wiped on
+each deploy (road graph, places and transit are fetched again from OpenStreetMap on start, ~1 min). `SORA_DATABASE_URL`
+must be the transaction pooler (port 6543) with the password URL-encoded. Any other container host works the same way.
+Before a public launch, move map tiles from tile.openstreetmap.org (light use only) to a keyed tile provider and add
+it to the CSP in `sora/api/middleware.py` (then rerun `scripts/vercel_config.py`).
 
 ## API
 

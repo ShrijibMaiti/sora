@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .. import config
+from .. import config, kv
 
 log = logging.getLogger("sora.correction")
 MODELS = Path(os.environ.get("SORA_MODELS", config.ROOT / "models"))
@@ -54,10 +54,9 @@ def features(df: pd.DataFrame) -> pd.DataFrame:
 
 def verdict(city: str) -> dict:
     """The latest live check (field/live_check.py): {pollutant: {"ok": bool, ...}}; {} when none has run."""
-    path = config.CACHE / f"live_check_{city}.json"
     try:
-        return json.loads(path.read_text(encoding="utf-8")).get("pollutants", {})
-    except (OSError, ValueError):
+        return json.loads(kv.read(f"live_check_{city}.json") or "{}").get("pollutants", {})
+    except ValueError:
         return {}
 
 

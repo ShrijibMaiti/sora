@@ -1,0 +1,27 @@
+# Render Blueprint for the Sora API (the backend; the web app is on Vercel, web/vercel.json forwards /api/* here).
+# Free plan: 512 MB (Sora uses ~170 MB), sleeps after 15 idle minutes (.github/workflows/keepalive.yml pings it in
+# Indian waking hours), and the disk is wiped on every deploy, so the state that must survive (live-check verdict,
+# stations' recent errors, push key and subscriptions) goes to Supabase Postgres through SORA_DATABASE_URL.
+services:
+  - type: web
+    name: sora-api
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to Delhi
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAQ_API_KEY      # station readings (live check, network bias, station layer, episodes)
+        sync: false
+      - key: FIRMS_MAP_KEY       # fires on the map, upwind-smoke alert
+        sync: false
+      - key: SORA_DATABASE_URL   # Supabase transaction pooler (port 6543), password URL-encoded
+        sync: false
+      - key: SORA_TRUST_PROXY    # behind Render's proxy and Vercel's rewrite: client IP from X-Forwarded-For
+        value: "1"
+      - key: SORA_VAPID_SUBJECT  # Web Push contact: the site, no email needed
+        value: https://sora-beta-lime.vercel.app
+      - key: SORA_LOG_LEVEL
+        value: INFO

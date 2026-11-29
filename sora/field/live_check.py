@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from .. import config
+from .. import config, kv
 from ..data import openaq, openmeteo, training
 from . import correction
 
@@ -32,9 +32,9 @@ def _path(city):
 
 def due(city: str, now: datetime) -> bool:
     try:
-        last = json.loads(_path(city).read_text(encoding="utf-8"))["checked_at"]
+        last = json.loads(kv.read(_path(city).name) or "")["checked_at"]
         return now - datetime.fromisoformat(last) >= EVERY
-    except (OSError, ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         return True
 
 
@@ -91,9 +91,8 @@ def run(city: str, now: datetime | None = None) -> dict | None:
     for p, r in result.items():  # too little data: keep the last verdict
         if "ok" not in r and "ok" in old.get(p, {}):
             r["ok"] = old[p]["ok"]
-    _path(city).parent.mkdir(parents=True, exist_ok=True)
-    _path(city).write_text(json.dumps({"checked_at": now.isoformat(), "window_h": WINDOW_H, "pollutants": result},
-                                      indent=1), encoding="utf-8")
+    kv.write(_path(city).name, json.dumps({"checked_at": now.isoformat(), "window_h": WINDOW_H, "pollutants": result},
+                                      indent=1))
     correction.reload()
     off = [p for p, r in result.items() if r.get("ok") is False]
     log.info("live check %s: %s", city, f"raw CAMS for {', '.join(off)}" if off else "corrections beat CAMS")

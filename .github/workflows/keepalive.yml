@@ -1,0 +1,31 @@
+# Keeps the free Render backend awake while India is awake, so the hourly forecast refresh and push reminders keep
+# running and nobody waits a minute for a cold start. Free instance hours (750 a month) are shared by every free
+# service in the Render workspace, so the window stops short of 24 h: 00:00–18:59 UTC = 05:30–00:29 IST (~590 h).
+# No checkout, no third-party actions, no secrets, no token permissions: it only fetches a public health URL.
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "*/10 0-18 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the API
+        env:
+          URL: https://sora-api-clvg.onrender.com/api/health
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 90 "$URL" > /dev/null; then echo "awake"; exit 0; fi
+            sleep 20
+          done
+          echo "::warning::Sora API did not answer"

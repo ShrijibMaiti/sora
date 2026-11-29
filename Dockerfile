@@ -22,5 +22,6 @@ VOLUME /data
 USER nobody
 EXPOSE 8000
 HEALTHCHECK --interval=60s --start-period=120s \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"
-CMD ["uvicorn", "sora.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+  CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8000\")}/api/health', timeout=5)"
+# Render (and most hosts) say which port to use in $PORT; 8000 otherwise
+CMD ["sh", "-c", "exec uvicorn sora.api.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]

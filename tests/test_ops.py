@@ -123,3 +123,17 @@ def test_push_wakes_are_claimed_once_across_workers():
         got = [x for r in ex.map(lambda _: push.due(now + timedelta(seconds=1), lambda c: []), range(8)) for x in r]
     assert len(got) == 50 and len({(sid, p["id"]) for sid, p in got}) == 50
     assert push.remove(sids[0]) and not push.remove(sids[0])
+
+
+def test_vercel_config_matches_the_backend_headers():
+    """web/vercel.json (scripts/vercel_config.py) forwards /api and carries the backend's CSP for the current page."""
+    import json
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    import vercel_config
+    cfg = json.loads((root / "web" / "vercel.json").read_text(encoding="utf-8"))
+    api = cfg["rewrites"][0]["destination"].split("/api/")[0]
+    assert cfg == vercel_config.config(api), "rerun: python scripts/vercel_config.py <api origin>"
+    assert cfg["rewrites"][0]["source"] == "/api/:path*" and api.startswith("https://")

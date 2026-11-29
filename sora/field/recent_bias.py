@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from .. import config
+from .. import config, kv
 from ..data import openaq, training
 from ..fusion import errors, lowcost_calibration
 from . import correction
@@ -37,7 +37,7 @@ def _path(city):
 
 def state(city: str) -> dict:
     try:
-        return json.loads(_path(city).read_text(encoding="utf-8"))
+        return json.loads(kv.read(_path(city).name) or "{}")
     except (OSError, ValueError):
         return {}
 
@@ -180,9 +180,7 @@ def update(city: str, now: datetime | None = None) -> dict | None:
     old = state(city).get("pollutants", {})
     new = {**old, **update_from(table, models, old, learned)}
     inn = innovations(table, models, correction.load(city), old)
-    _path(city).parent.mkdir(parents=True, exist_ok=True)
-    _path(city).write_text(json.dumps({"updated_at": now.isoformat(), "pollutants": new, "innovations": inn}, indent=1),
-                           encoding="utf-8")
+    kv.write(_path(city).name, json.dumps({"updated_at": now.isoformat(), "pollutants": new, "innovations": inn}, indent=1))
     return new
 
 
