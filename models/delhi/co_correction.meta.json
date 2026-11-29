@@ -159,5 +159,34 @@
   "temperature",
   "log_blh"
  ],
- "seconds": 40
+ "seconds": 40,
+ "recent_bias": {
+  "cams": {
+   "half_life_h": 48,
+   "rho": 0.98,
+   "test_mae": {
+    "none": 0.699,
+    "lead_1h": 0.681,
+    "lead_3h": 0.682,
+    "lead_6h": 0.683,
+    "lead_12h": 0.684,
+    "lead_24h": 0.686
+   },
+   "use": false
+  },
+  "model": {
+   "half_life_h": 3,
+   "rho": 0.8,
+   "test_mae": {
+    "none": 0.532,
+    "lead_1h": 0.526,
+    "lead_3h": 0.529,
+    "lead_6h": 0.531,
+    "lead_12h": 0.532,
+    "lead_24h": 0.532
+   },
+   "use": false
+  },
+  "lag_h": 2
+ }
 }

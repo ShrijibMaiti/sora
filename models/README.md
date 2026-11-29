@@ -3,6 +3,7 @@
 Produced by `notebooks/` on Colab, loaded by the server (`sora/field/correction.py`). A model is applied only when its
 `.meta.json` says `"use": true` (offline gate: beats raw CAMS by ≥10% on the newest 3 months and ≥5% at unseen
 stations) **and** the daily live check (`sora/field/live_check.py`) finds it beating CAMS at the stations.
+`recent_bias` in each meta holds the backtested network-bias settings (`sora/field/recent_bias.py`) and whether they help.
 
 ```
 models/

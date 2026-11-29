@@ -1,0 +1,118 @@
+"""Recent network bias (spec §12, a light first step of assimilation): the forecast's city-wide error at the stations
+over the last hours, carried into the next hours.
+
+Every hour the latest station readings (OpenAQ) are compared with what the served base (corrected model, or raw
+CAMS when the model is off) said at those stations; an exponentially weighted mean of the city-wide log error is
+kept per pollutant and base. The forecast is scaled by exp(b · ρ^lead), fading with lead time. The memory (half-life)
+and fade (ρ) were tuned in the backtest (train_correction.bias_backtest) and stored in each model's meta, which also
+says whether it helped: on Aug–Nov 2026 it cut Delhi PM2.5 error 5–11% on top of the model and 13–20% on raw CAMS,
+and did nothing for NO₂ / O₃ (their errors are local, not city-wide), so it is used only where it passed.
+shortcut: one city-wide number; a spatial (station-by-station) analysis is the next step.
+"""
+import json
+import logging
+import math
+import os
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+from .. import config
+from ..data import openaq, training
+from . import correction
+
+log = logging.getLogger("sora.recent_bias")
+FRESH_H = 6           # an estimate older than this is dropped (no adjustment)
+CAP = math.log(3)     # never scale by more than 3× either way
+MIN_STATIONS = 5      # an hour needs this many stations to count
+BASES = ("model", "cams")
+
+
+def _path(city):
+    return config.CACHE / f"recent_bias_{city}.json"
+
+
+def state(city: str) -> dict:
+    try:
+        return json.loads(_path(city).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def params(meta: dict, base: str) -> dict | None:
+    """The backtested settings for adjusting `base` ("model" or "cams"), or None if it didn't help."""
+    r = (meta.get("recent_bias") or {}).get(base) or {}
+    return r if r.get("use") else None
+
+
+def step(b: float | None, r: float, half_life_h: float, hours: float = 1.0) -> float:
+    """One EWMA update with city-wide log error r, `hours` after the previous one."""
+    if b is None:
+        return r
+    a = 1 - 0.5 ** (hours / half_life_h)
+    return (1 - a) * b + a * r
+
+
+def update_from(table: pd.DataFrame, models: dict, old: dict) -> dict:
+    """New state from station × hour rows (obs_*, cams_*, weather, lat, lon, time) and the trained models."""
+    X = correction.features(table) if len(table) else None
+    out = {}
+    for p, (booster, meta) in models.items():
+        if f"obs_{p}" not in table:
+            continue
+        cams = table[f"cams_{p}"].to_numpy(float)
+        base_vals = {"cams": cams, "model": np.expm1(np.log1p(np.clip(cams, 0, None)) + correction.predict(booster, meta, X))}
+        out[p] = {}
+        for base in BASES:
+            prm, prev = params(meta, base), (old.get(p) or {}).get(base) or {}
+            if not prm:
+                continue
+            r = pd.DataFrame({"time": table.time, "r": np.log1p(table[f"obs_{p}"]) - np.log1p(base_vals[base])}).dropna()
+            hourly = r.groupby("time").r.agg(["mean", "size"])
+            hourly = hourly[hourly["size"] >= MIN_STATIONS]
+            last = pd.Timestamp(prev["hour"]) if prev.get("hour") else None
+            b = prev.get("b")
+            for t, row in hourly.iterrows():
+                if last is not None and t <= last:
+                    continue
+                b = step(b, float(row["mean"]), prm["half_life_h"], 1 if last is None else (t - last) / pd.Timedelta(hours=1))
+                last = t
+            if b is not None:
+                out[p][base] = {"b": round(float(b), 4), "hour": last.isoformat(), "stations": int(hourly["size"].iloc[-1]) if len(hourly) else 0}
+    return out
+
+
+def update(city: str, now: datetime | None = None) -> dict | None:
+    """Fetch the latest readings and advance the estimate (hourly, from the live-check thread)."""
+    now = now or datetime.now(timezone.utc)
+    models = {p: m for p, m in correction.trained(city).items() if any(params(m[1], b) for b in BASES)}
+    if not models or not os.environ.get("OPENAQ_API_KEY"):
+        return None
+    from .live_check import station_forecasts
+    st = training.stations(city)
+    obs = openaq.latest(st.openaq_id.tolist(), pd.Timestamp(now) - timedelta(hours=3), list(models))
+    if obs is None:
+        return None
+    obs = obs.join(st.set_index("openaq_id")[["station_id"]], on="openaq_id")
+    wide = obs.pivot_table(index=["station_id", "time"], columns="pollutant", values="value").add_prefix("obs_").reset_index()
+    table = wide.merge(station_forecasts(st, 1), on=["station_id", "time"])
+    old = state(city).get("pollutants", {})
+    new = {**old, **update_from(table, models, old)}
+    _path(city).parent.mkdir(parents=True, exist_ok=True)
+    _path(city).write_text(json.dumps({"updated_at": now.isoformat(), "pollutants": new}, indent=1), encoding="utf-8")
+    return new
+
+
+def factors(city: str, p: str, base: str, meta: dict, times, now: datetime) -> np.ndarray | None:
+    """(T,) multipliers for forecast hours `times`, or None (no fresh estimate, or the adjustment didn't help)."""
+    prm = params(meta, base)
+    s = ((state(city).get("pollutants") or {}).get(p) or {}).get(base)
+    if not prm or not s:
+        return None
+    last = pd.Timestamp(s["hour"])
+    if pd.Timestamp(now) - last > pd.Timedelta(hours=FRESH_H):
+        return None
+    lead = (pd.DatetimeIndex(times) - last) / pd.Timedelta(hours=1)
+    b = float(np.clip(s["b"], -CAP, CAP))
+    return np.exp(b * prm["rho"] ** np.clip(lead.to_numpy(float), 0, None))

@@ -90,7 +90,11 @@ def trained(city: str) -> dict:
         if not meta.get("use"):
             continue
         booster = xgb.Booster()
-        booster.load_model(str(model_path))
+        try:
+            booster.load_model(str(model_path))
+        except xgb.core.XGBoostError as e:  # a broken file must not take the forecast down
+            log.error("model %s unreadable, serving raw CAMS for %s: %s", model_path.name, p, e)
+            continue
         out[p] = (booster, meta)
     if out:
         log.info("CAMS correction for %s: %s", city, ", ".join(out))

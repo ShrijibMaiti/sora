@@ -159,5 +159,34 @@
   "cams_co",
   "cams_no2"
  ],
- "seconds": 31
+ "seconds": 31,
+ "recent_bias": {
+  "cams": {
+   "half_life_h": 6,
+   "rho": 0.98,
+   "test_mae": {
+    "none": 44.173,
+    "lead_1h": 35.224,
+    "lead_3h": 36.334,
+    "lead_6h": 37.365,
+    "lead_12h": 38.026,
+    "lead_24h": 38.288
+   },
+   "use": true
+  },
+  "model": {
+   "half_life_h": 24,
+   "rho": 0.98,
+   "test_mae": {
+    "none": 35.418,
+    "lead_1h": 31.356,
+    "lead_3h": 31.777,
+    "lead_6h": 32.196,
+    "lead_12h": 32.629,
+    "lead_24h": 33.47
+   },
+   "use": true
+  },
+  "lag_h": 2
+ }
 }

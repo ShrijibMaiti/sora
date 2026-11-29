@@ -14,7 +14,7 @@ import numpy as np
 
 from .. import config
 from ..data import fires, openaq, openmeteo
-from . import correction
+from . import correction, recent_bias
 
 HORIZON_H = config.FORECAST_DAYS * 24
 STALE_OK = timedelta(hours=3)  # an older field still beats no field (spec §39)
@@ -121,6 +121,11 @@ def build(key: str, now: datetime) -> dict:
                                           f"CPCB stations (model {m['version']})", "error": m["error_structure"]}
         else:
             lo, hi = median * np.exp(-1.645 * sigma), median * np.exp(1.645 * sigma)
+        trained = fixed[p][3] if p in fixed else (correction.trained(key).get(p) or (None, None))[1]
+        f = recent_bias.factors(key, p, "model" if p in fixed else "cams", trained, times[sl], now) if trained else None
+        if f is not None:  # the network's error over the last hours, fading with lead (field/recent_bias.py)
+            median, lo, hi = (a * f[:, None, None] for a in (median, lo, hi))
+            meta = {**meta, "background": meta["background"] + "; adjusted to the last hours' station readings"}
         fields[p] = {**shared, "meta": meta, "pollutant": p, "unit": unit, "median": r(median, d),
                      "p05": r(lo, d), "p95": r(hi, d)}
     met = {k: np.nanmean(data[k][sl], 1) for k in ("boundary_layer_height", "wind_speed_10m", "precipitation")}

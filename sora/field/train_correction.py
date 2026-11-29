@@ -30,6 +30,7 @@ MAX_TREES, EARLY_STOP = 1500, 100
 HALF_LIFE_DAYS = 365  # a row's training weight halves per year of age: CAMS's errors drift (its Delhi summer bias
                       # jumped in March 2025), so recent behaviour counts most; ×3 recent weight cut 2026 error 36 → 35
 GATE = {"test_mae_gain": 0.10, "lso_mae_gain": 0.05}  # use the model only if it beats raw CAMS by this much
+BIAS_GATE = 0.03  # recent-bias adjustment: ≥3% better at 1 h ahead and no lead worse than without it
 LSO_FOLDS = 4
 
 
@@ -115,6 +116,56 @@ def error_structure(df: pd.DataFrame, resid: np.ndarray) -> dict:
     return {"share_city": round(min(max(share, 0.05), 0.95), 3), "rho_h": round(min(max(rho, 0.0), 0.99), 3)}
 
 
+LAG_H = 2                       # station readings reach OpenAQ ~1–2 h late
+LEADS = (1, 3, 6, 12, 24)       # hours after issue
+HALF_LIVES = (3, 6, 12, 24, 48)  # bias filter memory, hours
+RHOS = (0.8, 0.9, 0.95, 0.98)   # how fast the bias's effect fades per hour of lead
+
+
+def _city_bias(df, base, half_life):
+    """Per station, the EWMA of the city-wide log error of `base` at the OTHER stations, by hour (time × station):
+    what a map cell with no station learns from the network."""
+    r = pd.DataFrame({"time": df.time.to_numpy(), "station": df.station.to_numpy(),
+                      "r": np.log1p(df.obs.to_numpy()) - np.log1p(base)}).dropna()
+    piv = r.pivot_table(index="time", columns="station", values="r").asfreq("h")
+    S, N = piv.sum(axis=1, min_count=1), piv.notna().sum(axis=1)
+    with np.errstate(divide="ignore", invalid="ignore"):  # an hour with one station: no "others"
+        others = (S.to_numpy()[:, None] - piv.fillna(0).to_numpy()) / (N.to_numpy()[:, None] - piv.notna().to_numpy())
+    others = pd.DataFrame(np.where(np.isfinite(others), others, np.nan), index=piv.index, columns=piv.columns)
+    return others.ewm(alpha=1 - 0.5 ** (1 / half_life), ignore_na=True).mean()
+
+
+def bias_backtest(df, obs, cams, model, sp) -> dict:
+    """Does adding the recent city-wide error help? Simulated hourly issues on the cal months (tuning) and the test
+    months (report): forecast at lead τ = base × exp(b(issue − LAG_H) · ρ^(τ+LAG_H)), b from the other stations."""
+    d = df[["time", "station"]].assign(obs=obs)
+    win = {k: part(df, k, sp) & np.isfinite(obs) for k in ("cal", "test")}
+    keys = pd.MultiIndex.from_arrays([df.time, df.station])
+
+    shifted = {}  # (base, H, lead) → bias known at issue time h − lead, aligned to rows
+
+    def bias(name, base, H, lead):
+        if (name, H, lead) not in shifted:
+            if (name, H) not in shifted:
+                shifted[(name, H)] = _city_bias(d, base, H)
+            b = shifted[(name, H)].shift(lead + LAG_H).stack()
+            shifted[(name, H, lead)] = np.nan_to_num(b.reindex(keys).to_numpy())
+        return shifted[(name, H, lead)]
+
+    def adjusted(name, base, H, rho, lead):
+        return base * np.exp(bias(name, base, H, lead) * rho ** (lead + LAG_H))
+
+    mae = lambda m, w: float(np.nanmean(np.abs(m[w] - obs[w])))
+    out = {}
+    for name, base in (("cams", cams), ("model", model)):
+        H, rho = min(((h, r) for h in HALF_LIVES for r in RHOS),
+                     key=lambda hr: np.mean([mae(adjusted(name, base, *hr, L), win["cal"]) for L in LEADS]))
+        out[name] = {"half_life_h": H, "rho": rho, "test_mae": {"none": round(mae(base, win["test"]), 3)}}
+        for L in LEADS:
+            out[name]["test_mae"][f"lead_{L}h"] = round(mae(adjusted(name, base, H, rho, L), win["test"]), 3)
+    return out
+
+
 def leave_stations_out(df, X, y, p, n_trees, device, sp, seed=0) -> dict:
     """Train on the train months at 3/4 of the stations, score the test months at the other quarter."""
     stations = np.array(sorted(df.station.unique()))
@@ -158,6 +209,10 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
     test = {"xgboost": metrics(obs[te], pred[te]), **{k: metrics(obs[te], v[te]) for k, v in base.items()}}
     diwali = te & (X["diwali"].to_numpy() > 0)
     lso = leave_stations_out(df, X.to_numpy(), y, p, n_trees, device, sp)
+    recent = bias_backtest(df, obs, df[f"cams_{p}"].to_numpy(), pred, sp)
+    for r in recent.values():
+        t = r["test_mae"]
+        r["use"] = bool(t["lead_1h"] <= (1 - BIAS_GATE) * t["none"] and max(v for k, v in t.items() if k != "none") <= t["none"])
 
     q05, q95 = np.nanquantile(resid[cal], [0.05, 0.95])  # honest: calibrated on cal, checked on test
     cover = float(np.mean((resid[te] >= q05) & (resid[te] <= q95)))
@@ -182,6 +237,7 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
         "conformal": {"q05": round(float(q05s), 4), "q95": round(float(q95s), 4),
                       "test_coverage_90": round(cover, 3), "q05_cal": round(float(q05), 4), "q95_cal": round(float(q95), 4)},
         "error_structure": errors,
+        "recent_bias": {**recent, "lag_h": LAG_H},
         "top_features": sorted(imp, key=imp.get, reverse=True)[:10],
         "seconds": round(time.time() - t0),
     }

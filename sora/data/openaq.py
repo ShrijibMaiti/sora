@@ -152,6 +152,49 @@ def fetch_hours(location_ids, start, end, pollutants=tuple(PARAMS), api_key=None
     return df
 
 
+_sensors: dict[int, tuple[float, dict]] = {}  # location → (fetched at, {sensor id: (pollutant, units)})
+
+
+def latest(location_ids, since, pollutants=tuple(PARAMS), api_key=None):
+    """Newest reading per sensor at each location, if newer than `since`: DataFrame [openaq_id, time (UTC hour),
+    pollutant, value] in Sora units. One /latest call per location (sensor lists cached for a day). None without a key."""
+    key = api_key or os.environ.get("OPENAQ_API_KEY")
+    if not key:
+        return None
+    names = {PARAMS[p][0]: p for p in pollutants}
+
+    def one(c, loc_id):
+        loc_id = int(loc_id)
+        try:
+            if loc_id not in _sensors or time.time() - _sensors[loc_id][0] > 86400:
+                loc = _get(c, f"/locations/{loc_id}", {})["results"][0]
+                _sensors[loc_id] = (time.time(), {s["id"]: (s["parameter"]["name"], s["parameter"]["units"]) for s in loc["sensors"]})
+            res = _get(c, f"/locations/{loc_id}/latest", {})["results"]
+        except httpx.HTTPError as e:
+            log.warning("OpenAQ latest for location %s skipped: %s", loc_id, e)
+            return []
+        rows, sensors = [], _sensors[loc_id][1]
+        for r in res:
+            name, units = sensors.get(r["sensorsId"], (None, ""))
+            t = pd.Timestamp(r["datetime"]["utc"])
+            if name not in names or t < since:  # other parameters, or a sensor that stopped reporting long ago
+                continue
+            p = names[name]
+            f = unit_factors().get((loc_id, p, units)) or unit_factors().get((p, units))
+            v = r["value"] * f if f else _to_sora_units(p, units, [r["value"]])
+            v = v if f else (None if v is None else float(v.iloc[0]))
+            if v is not None:
+                rows.append((loc_id, t.floor("h"), p, v))
+        return rows
+
+    with httpx.Client(headers={"X-API-Key": key}, timeout=60) as c, ThreadPoolExecutor(WORKERS) as pool:
+        rows = [r for part in pool.map(lambda i: one(c, i), location_ids) for r in part]
+    if not rows:
+        return None
+    df = pd.DataFrame(rows, columns=["openaq_id", "time", "pollutant", "value"])
+    return df.groupby(["openaq_id", "time", "pollutant"], as_index=False).value.mean()  # two sensors → one value
+
+
 def fetch_pm25(bbox, start, end, api_key=None):
     """DataFrame [station, lat, lon, time (UTC hour), value µg/m³], or None without a key/data."""
     key = api_key or os.environ.get("OPENAQ_API_KEY")

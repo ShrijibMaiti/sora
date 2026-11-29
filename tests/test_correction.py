@@ -65,6 +65,8 @@ def test_training_beats_cams_and_is_calibrated(trained):
     assert m["test"]["xgboost"]["mae"] < min(m["test"][k]["mae"] for k in ("cams", "cams_linear", "climatology"))
     assert 0.8 <= m["conformal"]["test_coverage_90"] <= 0.97     # 90% ranges hold out of sample
     assert 0 < m["error_structure"]["share_city"] < 1
+    rb = m["recent_bias"]                                         # backtested on cal/test, gated per base
+    assert {"model", "cams"} <= set(rb) and all({"use", "half_life_h", "rho", "test_mae"} <= set(rb[k]) for k in ("model", "cams"))
     assert m["features"] == list(correction.features(synthetic(1, 24).head()).columns)
     assert {"cams_pm25", "hour_cos", "hour_sin"} & set(m["top_features"])
 

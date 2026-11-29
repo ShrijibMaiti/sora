@@ -159,5 +159,34 @@
   "cams_pm25",
   "log_blh"
  ],
- "seconds": 30
+ "seconds": 30,
+ "recent_bias": {
+  "cams": {
+   "half_life_h": 48,
+   "rho": 0.8,
+   "test_mae": {
+    "none": 24.805,
+    "lead_1h": 24.774,
+    "lead_3h": 24.834,
+    "lead_6h": 24.818,
+    "lead_12h": 24.788,
+    "lead_24h": 24.805
+   },
+   "use": false
+  },
+  "model": {
+   "half_life_h": 12,
+   "rho": 0.8,
+   "test_mae": {
+    "none": 16.633,
+    "lead_1h": 16.724,
+    "lead_3h": 16.678,
+    "lead_6h": 16.65,
+    "lead_12h": 16.637,
+    "lead_24h": 16.633
+   },
+   "use": false
+  },
+  "lag_h": 2
+ }
 }

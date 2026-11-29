@@ -64,13 +64,17 @@ def recent_table(city: str, now: datetime, pollutants) -> pd.DataFrame | None:
         return None
     obs = obs[obs.value > 0].join(st.set_index("openaq_id")[["station_id"]], on="openaq_id")
     wide = obs.pivot_table(index=["station_id", "time"], columns="pollutant", values="value").add_prefix("obs_").reset_index()
-    times, data = openmeteo.fetch_points(st.lat.to_numpy(), st.lon.to_numpy(), past_days=WINDOW_H // 24 + 1, forecast_days=1)
+    return wide.merge(station_forecasts(st, WINDOW_H // 24 + 1), on=["station_id", "time"])
+
+
+def station_forecasts(st: pd.DataFrame, past_days: int) -> pd.DataFrame:
+    """CAMS and weather as issued, at each station, hourly from `past_days` ago to tomorrow (one Open-Meteo call)."""
+    times, data = openmeteo.fetch_points(st.lat.to_numpy(), st.lon.to_numpy(), past_days=past_days, forecast_days=1)
     n, T = len(st), len(times)
-    grid = pd.DataFrame({"station_id": np.tile(st.station_id.to_numpy(), T), "time": np.repeat(times, n),
+    return pd.DataFrame({"station_id": np.tile(st.station_id.to_numpy(), T), "time": np.repeat(times, n),
                          "lat": np.tile(st.lat.to_numpy(), T), "lon": np.tile(st.lon.to_numpy(), T),
                          **{f"cams_{p}": data[v].reshape(-1) * (1e-3 if p == "co" else 1) for p, v in AQ.items() if v in data},
                          **{k: data[k].reshape(-1) for k in correction.MET if k in data}})
-    return wide.merge(grid, on=["station_id", "time"])
 
 
 def run(city: str, now: datetime | None = None) -> dict | None:
@@ -97,14 +101,19 @@ def run(city: str, now: datetime | None = None) -> dict | None:
 
 
 def loop(stop: threading.Event):
-    """Once a day per city with trained models; first check a minute after start."""
+    """Hourly: advance the recent-bias estimate (field/recent_bias.py); daily: the live check. First run a minute
+    after start."""
+    from . import recent_bias
     while not stop.wait(60):
         now = datetime.now(timezone.utc)
         for key, city in config.CITIES.items():
-            if city.built and correction.trained(key) and due(key, now):
-                try:
-                    run(key, now)
-                except Exception:  # the check must never take anything down; the offline gate still applies
-                    log.exception("live check failed for %s", key)
-        if stop.wait(3600):
+            if not (city.built and correction.trained(key)):
+                continue
+            for name, job, when in (("recent bias", recent_bias.update, True), ("live check", run, due(key, now))):
+                if when:
+                    try:
+                        job(key, now)
+                    except Exception:  # never takes anything down; the forecast simply doesn't adjust
+                        log.exception("%s failed for %s", name, key)
+        if stop.wait(3600 - 60):
             return

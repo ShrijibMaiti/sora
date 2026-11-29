@@ -159,5 +159,34 @@
   "diwali",
   "lon"
  ],
- "seconds": 31
+ "seconds": 31,
+ "recent_bias": {
+  "cams": {
+   "half_life_h": 6,
+   "rho": 0.98,
+   "test_mae": {
+    "none": 116.082,
+    "lead_1h": 82.83,
+    "lead_3h": 86.692,
+    "lead_6h": 90.367,
+    "lead_12h": 92.418,
+    "lead_24h": 97.038
+   },
+   "use": true
+  },
+  "model": {
+   "half_life_h": 12,
+   "rho": 0.95,
+   "test_mae": {
+    "none": 65.194,
+    "lead_1h": 59.492,
+    "lead_3h": 60.311,
+    "lead_6h": 61.058,
+    "lead_12h": 61.966,
+    "lead_24h": 63.598
+   },
+   "use": true
+  },
+  "lag_h": 2
+ }
 }
