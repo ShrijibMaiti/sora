@@ -51,7 +51,10 @@ def dose(ens, lats, lons, p: Pieces):
         return np.zeros(ens["C"].shape[0])
     cats, inv = np.unique(cat.astype(str), return_inverse=True)
     mult = np.stack([ens["param"][c] for c in cats], 1)[:, inv]
-    return (conc(ens["C"], lats, lons, h, lat, lon) * mult * w).sum(1)
+    c = conc(ens["C"], lats, lons, h, lat, lon)
+    if ens.get("point") is not None:  # street and station layers at the exact points (field/point_layers.py)
+        c = c * ens["point"](h, lat, lon)[None, :]
+    return (c * mult * w).sum(1)
 
 
 def dwell(h_a, h_b, lat, lon, building, vent_lpm, indoor_mult=1.0):

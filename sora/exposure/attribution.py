@@ -13,7 +13,7 @@ TOP_ROADS = 4
 
 
 def _median_ens(ctx):
-    return {"C": ctx.med, "param": defaultdict(lambda: np.ones(1))}
+    return {"C": ctx.med, "param": defaultdict(lambda: np.ones(1)), "point": ctx.ens.get("point")}
 
 
 def segments(ctx, t, start: float, end: float, o_ll, d_ll, ob: str, db: str, vent_lpm: float) -> list[dict]:

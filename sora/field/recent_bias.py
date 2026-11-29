@@ -79,19 +79,61 @@ def update_from(table: pd.DataFrame, models: dict, old: dict) -> dict:
                 b = step(b, float(row["mean"]), prm["half_life_h"], 1 if last is None else (t - last) / pd.Timedelta(hours=1))
                 last = t
             if b is not None:
-                out[p][base] = {"b": round(float(b), 4), "hour": last.isoformat(), "stations": int(hourly["size"].iloc[-1]) if len(hourly) else 0}
+                out[p][base] = {"b": round(float(b), 4), "hour": last.isoformat(), "n_stations": int(hourly["size"].iloc[-1]) if len(hourly) else 0}
+        for base in BASES:  # each station's own error (the station layer, field/point_layers.py)
+            lp = local_params(meta, base)
+            if not lp:
+                continue
+            prev = ((old.get(p) or {}).get(base) or {}).get("stations")
+            prev = prev if isinstance(prev, dict) else {}  # older state files kept a count here
+            r = pd.DataFrame({"station": table.station_id, "time": table.time, "lat": table.lat, "lon": table.lon,
+                              "r": np.log1p(table[f"obs_{p}"]) - np.log1p(base_vals[base])}).dropna().sort_values("time")
+            stations = dict(prev)
+            for sid, g in r.groupby("station"):
+                e, last = (stations.get(sid) or {}).get("e"), (stations.get(sid) or {}).get("hour")
+                last = pd.Timestamp(last) if last else None
+                for t, v in zip(g.time, g.r):
+                    if last is not None and t <= last:
+                        continue
+                    e = step(e, float(v), lp["half_life_h"], 1 if last is None else (t - last) / pd.Timedelta(hours=1))
+                    last = t
+                if e is not None:
+                    stations[sid] = {"lat": float(g.lat.iloc[0]), "lon": float(g.lon.iloc[0]), "e": round(float(e), 4),
+                                     "hour": last.isoformat()}
+            out[p].setdefault(base, {})["stations"] = stations
     return out
+
+
+def local_params(meta: dict | None, base: str) -> dict | None:
+    """Backtested station-layer settings for `base`, or None if it didn't help."""
+    r = ((meta or {}).get("local_bias") or {}).get(base) or {}
+    return r if r.get("use") else None
+
+
+def local_state(city: str, p: str, base: str, meta: dict | None, now: float) -> dict | None:
+    """Fresh stations' anomalies (own error minus the network mean) with the kernel settings, for point_layers."""
+    lp = local_params(meta, base)
+    st = ((((state(city).get("pollutants") or {}).get(p) or {}).get(base) or {}).get("stations")) or {}
+    st = st if isinstance(st, dict) else {}
+    rows = [(v["lat"], v["lon"], v["e"], pd.Timestamp(v["hour"]).timestamp()) for v in st.values()
+            if now - pd.Timestamp(v["hour"]).timestamp() <= FRESH_H * 3600]
+    if not lp or len(rows) < MIN_STATIONS:
+        return None
+    a = np.array(rows)
+    return {"lat": a[:, 0], "lon": a[:, 1], "anomaly": a[:, 2] - a[:, 2].mean(), "hour": float(a[:, 3].max()),
+            "length_km": lp["length_km"], "shrink": lp["shrink"], "rho": lp["rho"]}
 
 
 def update(city: str, now: datetime | None = None) -> dict | None:
     """Fetch the latest readings and advance the estimate (hourly, from the live-check thread)."""
     now = now or datetime.now(timezone.utc)
-    models = {p: m for p, m in correction.trained(city).items() if any(params(m[1], b) for b in BASES)}
+    models = {p: m for p, m in correction.trained(city).items()
+              if any(params(m[1], b) or local_params(m[1], b) for b in BASES)}
     if not models or not os.environ.get("OPENAQ_API_KEY"):
         return None
     from .live_check import station_forecasts
     st = training.stations(city)
-    obs = openaq.latest(st.openaq_id.tolist(), pd.Timestamp(now) - timedelta(hours=3), list(models))
+    obs = openaq.latest(st.openaq_id.tolist(), pd.Timestamp(now) - timedelta(hours=FRESH_H), list(models))
     if obs is None:
         return None
     obs = obs.join(st.set_index("openaq_id")[["station_id"]], on="openaq_id")

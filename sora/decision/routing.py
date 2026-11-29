@@ -9,6 +9,7 @@ exists (§23.3).
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+import logging
 import httpx
 import numpy as np
 
@@ -17,12 +18,14 @@ from ..assistant import explain
 from ..exposure import attribution
 from ..exposure import dose as dosing
 from ..exposure.microenv import ACCESS_VENT, MAIN_ROADS, MODES, POLLUTANT, VENT, cabin_f, congestion, road_inc
-from ..field import forecast
+from ..field import correction, forecast, point_layers
 from ..geo import haversine_m
 from ..mobility.travel_time import LATE_RISK
 from ..representation import road_graph, transit
 from ..uncertainty import ensemble
 from . import confidence, risk, voi
+
+log = logging.getLogger("sora.routing")
 
 HOUR = 3600
 STEP_S = 15 * 60  # departure grid
@@ -72,6 +75,13 @@ class Ctx:
         self.cov = np.asarray(self.field["coverage"], float)[None, None]  # (1, 1, ny, nx): time-invariant
         self.inc = road_inc(self.g.inc, pollutant)            # per-edge near-road increment for this pollutant
         self.indoor = POLLUTANT[pollutant]["indoor"]          # multiplier on buildings' F_inf
+        self.point = None
+        try:  # street and station layers at exact points; never blocks planning
+            self.point = point_layers.for_ctx(key, pollutant, correction.load(key), correction.trained(key), self.t0)
+        except Exception:
+            log.exception("point layers unavailable for %s %s", key, pollutant)
+        if self.point is not None:
+            self.ens = {**self.ens, "point": self.point}
 
     @property
     def transit(self) -> "transit.Transit":
@@ -98,8 +108,9 @@ class Ctx:
                                             f"({s}–{n}° N, {w}–{e}° E).")
 
     def air(self, ts, lat, lon):
-        """Median outdoor concentration at points."""
-        return dosing.conc(self.med, self.lats, self.lons, self.h(ts), lat, lon)[0]
+        """Median outdoor concentration at points (with the point layers, when there are any)."""
+        c = dosing.conc(self.med, self.lats, self.lons, self.h(ts), lat, lon)[0]
+        return c if self.point is None else c * self.point(self.h(ts), lat, lon)
 
 
 @dataclass

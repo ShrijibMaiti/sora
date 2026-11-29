@@ -188,5 +188,53 @@
    "use": false
   },
   "lag_h": 2
+ },
+ "local_bias": {
+  "model": {
+   "half_life_h": 6,
+   "length_km": 0.25,
+   "shrink": 0.1,
+   "rho": 0.999,
+   "test_mae": {
+    "none": 0.532,
+    "lead_1h": 0.455,
+    "lead_3h": 0.464,
+    "lead_6h": 0.47,
+    "lead_12h": 0.468,
+    "lead_24h": 0.478
+   },
+   "between_stations_mae": {
+    "none": 0.532,
+    "lead_1h": 0.532,
+    "lead_3h": 0.532,
+    "lead_6h": 0.532,
+    "lead_12h": 0.532,
+    "lead_24h": 0.532
+   },
+   "use": true
+  },
+  "cams": {
+   "half_life_h": 6,
+   "length_km": 0.25,
+   "shrink": 0.1,
+   "rho": 0.999,
+   "test_mae": {
+    "none": 0.699,
+    "lead_1h": 0.635,
+    "lead_3h": 0.642,
+    "lead_6h": 0.646,
+    "lead_12h": 0.643,
+    "lead_24h": 0.647
+   },
+   "between_stations_mae": {
+    "none": 0.699,
+    "lead_1h": 0.699,
+    "lead_3h": 0.699,
+    "lead_6h": 0.699,
+    "lead_12h": 0.699,
+    "lead_24h": 0.699
+   },
+   "use": true
+  }
  }
 }

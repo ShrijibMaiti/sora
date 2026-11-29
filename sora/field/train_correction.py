@@ -116,7 +116,7 @@ def error_structure(df: pd.DataFrame, resid: np.ndarray) -> dict:
     return {"share_city": round(min(max(share, 0.05), 0.95), 3), "rho_h": round(min(max(rho, 0.0), 0.99), 3)}
 
 
-LAG_H = 2                       # station readings reach OpenAQ ~1–2 h late
+LAG_H = 4                       # station readings reach OpenAQ ~3–4 h late (measured Nov 2026; older metas used 2)
 LEADS = (1, 3, 6, 12, 24)       # hours after issue
 HALF_LIVES = (3, 6, 12, 24, 48)  # bias filter memory, hours
 RHOS = (0.8, 0.9, 0.95, 0.98)   # how fast the bias's effect fades per hour of lead
@@ -163,6 +163,93 @@ def bias_backtest(df, obs, cams, model, sp) -> dict:
         out[name] = {"half_life_h": H, "rho": rho, "test_mae": {"none": round(mae(base, win["test"]), 3)}}
         for L in LEADS:
             out[name]["test_mae"][f"lead_{L}h"] = round(mae(adjusted(name, base, H, rho, L), win["test"]), 3)
+    return out
+
+
+LOCAL_HALF_LIVES = (6, 24, 72)       # station-error memory, hours
+LOCAL_LENGTHS_KM = (0.25, 0.5, 1.0)  # how far a station's local error spreads (2–10 km only hurt between stations)
+LOCAL_SHRINK = (0.1, 0.5)            # pulls the estimate to 0 where few or far stations inform it
+LOCAL_RHOS = (0.98, 0.995, 0.999)
+LOCAL_GATE = (0.03, 0.01)            # ≥3% better at stations 1 h ahead, ≤1% worse between stations at any lead
+STALE_H = 24                       # a station silent this long stops counting
+SAME_SITE_KM = 0.1                 # instruments this close are one site (co-located operators)
+
+
+def km_matrix(lat, lon):
+    la, lo = np.radians(np.asarray(lat, float)), np.radians(np.asarray(lon, float))
+    x = (lo[:, None] - lo[None, :]) * np.cos((la[:, None] + la[None, :]) / 2)
+    return 6371 * np.hypot(x, la[:, None] - la[None, :])
+
+
+def station_anomalies(time, station, r, half_life):
+    """time × station EWMA of each station's log error, minus the network mean of those (the city-wide part is the
+    recent-bias step's job); a station silent for STALE_H hours drops out."""
+    piv = pd.DataFrame({"time": time, "station": station, "r": r}).dropna() \
+            .pivot_table(index="time", columns="station", values="r").asfreq("h")
+    E = piv.ewm(alpha=1 - 0.5 ** (1 / half_life), ignore_na=True).mean()
+    seen = piv.notna().astype(float).replace(0, np.nan).ffill(limit=STALE_H).notna()
+    E = E.where(seen)
+    return E.sub(E.mean(axis=1), axis=0)
+
+
+def spread(A: pd.DataFrame, D: np.ndarray, length_km: float, shrink: float, own: bool) -> pd.DataFrame:
+    """Kernel-weighted station anomalies at each station's location: Σ w·a / (Σ w + shrink), w = exp(−d²/2L²);
+    own=False leaves out the station and any instrument at the same site (what a place between stations gets)."""
+    W = np.exp(-(D ** 2) / (2 * length_km ** 2))
+    if not own:  # a place between stations: no instrument at the same site either (Pusa has DPCC + IMD at 0 m)
+        W[D < SAME_SITE_KM] = 0
+    M = A.notna().to_numpy(float)
+    num = np.nan_to_num(A.to_numpy()) @ W.T
+    return pd.DataFrame(num / (M @ W.T + shrink), index=A.index, columns=A.columns)
+
+
+def local_backtest(df, obs, base, sp, city_term=None) -> dict:
+    """Does spreading recent station-level errors help, (a) at the stations themselves and (b) between stations?
+    Tuned on the cal months at stations, reported on the test months; `city_term` (rows) is the recent-bias factor
+    already applied to `base`, so this measures what the local step adds on top."""
+    adj = base if city_term is None else base * city_term
+    r = np.log1p(obs) - np.log1p(adj)
+    st = df.groupby("station")[["lat", "lon"]].first()
+    keys = pd.MultiIndex.from_arrays([df.time, df.station])
+    win = {k: part(df, k, sp) & np.isfinite(obs) for k in ("cal", "test")}
+    mae = lambda m, w: float(np.nanmean(np.abs(m[w] - obs[w])))
+    cache = {}
+
+    def pred(H, L, k, rho, lead, own):
+        if H not in cache:
+            A = station_anomalies(df.time, df.station, r, H)
+            cache[H] = (A, km_matrix(st.loc[A.columns, "lat"], st.loc[A.columns, "lon"]))
+        A, D = cache[H]
+        key = (H, L, k, own, lead)
+        if key not in cache:
+            cache[key] = np.nan_to_num(spread(A, D, L, k, own).shift(lead + LAG_H).stack().reindex(keys).to_numpy())
+        return adj * np.exp(cache[key] * rho ** (lead + LAG_H))
+
+    grid = [(H, L, k, rho) for H in LOCAL_HALF_LIVES for L in LOCAL_LENGTHS_KM for k in LOCAL_SHRINK for rho in LOCAL_RHOS]
+    best = min(grid, key=lambda g: np.mean([mae(pred(*g, L_, True), win["cal"]) for L_ in LEADS]))
+    out = {"half_life_h": best[0], "length_km": best[1], "shrink": best[2], "rho": best[3],
+           "test_mae": {"none": round(mae(adj, win["test"]), 3)}, "between_stations_mae": {"none": round(mae(adj, win["test"]), 3)}}
+    for L_ in LEADS:
+        out["test_mae"][f"lead_{L_}h"] = round(mae(pred(*best, L_, True), win["test"]), 3)
+        out["between_stations_mae"][f"lead_{L_}h"] = round(mae(pred(*best, L_, False), win["test"]), 3)
+    return out
+
+
+def local_layer(df, obs, bases: dict, recent: dict, sp) -> dict:
+    """The station layer for each base, measured on top of the recent-bias step where that step is used; gated."""
+    keys = pd.MultiIndex.from_arrays([df.time, df.station])
+    out = {}
+    for name, base in bases.items():
+        rb, city = recent.get(name) or {}, None
+        if rb.get("use"):  # served = base × city bias (at a typical 1 h lead); the local step adds to that
+            cb = _city_bias(df[["time", "station"]].assign(obs=obs), base, rb["half_life_h"]).shift(1 + LAG_H).stack()
+            city = np.exp(np.nan_to_num(cb.reindex(keys).to_numpy()) * rb["rho"] ** (1 + LAG_H))
+        r = local_backtest(df, obs, base, sp, city)
+        t, b = r["test_mae"], r["between_stations_mae"]
+        leads = [k for k in t if k != "none"]
+        r["use"] = bool(t["lead_1h"] <= (1 - LOCAL_GATE[0]) * t["none"] and max(t[k] for k in leads) <= t["none"]
+                        and max(b[k] for k in leads) <= (1 + LOCAL_GATE[1]) * b["none"])
+        out[name] = r
     return out
 
 
@@ -213,6 +300,7 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
     for r in recent.values():
         t = r["test_mae"]
         r["use"] = bool(t["lead_1h"] <= (1 - BIAS_GATE) * t["none"] and max(v for k, v in t.items() if k != "none") <= t["none"])
+    local = local_layer(df, obs, {"model": pred, "cams": df[f"cams_{p}"].to_numpy()}, recent, sp)
 
     q05, q95 = np.nanquantile(resid[cal], [0.05, 0.95])  # honest: calibrated on cal, checked on test
     cover = float(np.mean((resid[te] >= q05) & (resid[te] <= q95)))
@@ -238,6 +326,7 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
                       "test_coverage_90": round(cover, 3), "q05_cal": round(float(q05), 4), "q95_cal": round(float(q95), 4)},
         "error_structure": errors,
         "recent_bias": {**recent, "lag_h": LAG_H},
+        "local_bias": local,
         "top_features": sorted(imp, key=imp.get, reverse=True)[:10],
         "seconds": round(time.time() - t0),
     }

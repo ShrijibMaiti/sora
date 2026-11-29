@@ -71,6 +71,29 @@ def fetch_transit(bbox, path):
     _query(f'[out:json][timeout:180];rel[route~"^(subway|light_rail|monorail)$"]({s},{w},{n},{e});out body;node(r);out;', path)
 
 
+MAJOR_RE = "^(motorway|trunk|primary|secondary|tertiary)(_link)?$"
+
+
+def fetch_major(bbox, path):
+    """Main roads across the whole city box (the street layer's land-use features, spec §15.2)."""
+    s, w, n, e = bbox
+    _query(f'[out:json][timeout:180];way["highway"~"{MAJOR_RE}"]({s},{w},{n},{e});out geom;', path)
+
+
+def load_segments(path):
+    """Road segments as arrays: mid_lat, mid_lon, length_m, major (motorway/trunk/primary) vs minor (secondary/tertiary)."""
+    mid_lat, mid_lon, length, major = [], [], [], []
+    for way in json.loads(path.read_text(encoding="utf-8"))["elements"]:
+        g = way.get("geometry", [])
+        big = way["tags"]["highway"].removesuffix("_link") in ("motorway", "trunk", "primary")
+        for a, b in zip(g, g[1:]):
+            mid_lat.append((a["lat"] + b["lat"]) / 2)
+            mid_lon.append((a["lon"] + b["lon"]) / 2)
+            length.append(float(haversine_m(a["lat"], a["lon"], b["lat"], b["lon"])))
+            major.append(big)
+    return {"mid_lat": mid_lat, "mid_lon": mid_lon, "length": length, "major": major}
+
+
 def load_graph(path):
     """Directed graph; every street has both directions, with motor_ok False against a one-way."""
     G = nx.DiGraph()

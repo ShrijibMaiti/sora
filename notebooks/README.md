@@ -7,7 +7,7 @@ and shared with the server.
 |---|---|---|---|
 | `01_data_prep` | — (data) | `data/{city}_hourly.parquet` (CPCB years), `data/{city}_recent.parquet` (OpenAQ, newest months) | CPU |
 | `02_field_correction` | XGBoost correction of CAMS, conformal ranges, baselines, unseen-station test | `{city}/{pollutant}_correction.ubj` + `.meta.json`, `reports/baselines_{city}.json` | GPU (T4) or CPU |
-| `03_lur` | land-use regression (street level) | `{city}/lur.json` | CPU |
+| `03_lur` | street layer: land-use regression on main-road features | `{city}/lur.json` (Delhi: no signal, off) | GPU (T4) or CPU |
 | `04_mode_inference` | walk / bike / bus / car / train from GPS | `mode_model.json` | CPU |
 | `05_operator` | Geo-FNO neural operator | `{city}/operator.onnx` + `.meta.json` | GPU (T4) |
 
