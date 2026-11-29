@@ -3,7 +3,7 @@ import { ME, MODES, recOf, segs } from '../data/sora';
 import { readDays, useSora } from '../state/store';
 import type { Layout } from '../lib/layout';
 import { eventWhen, sampleField } from '../lib/field';
-import { useRecorder } from '../lib/recorder';
+import { useModeModel, useRecorder } from '../lib/recorder';
 import { segment, type Piece } from '../lib/track';
 import { istDay, istDayStart, istHHMM } from '../lib/time';
 import { Icon } from './Icon';
@@ -162,7 +162,9 @@ export function Insights({ L }: { L: Layout }) {
 }
 
 const PIECE: Record<Piece['kind'], { icon: string; label: string }> = {
-  stay: { icon: 'map-pin', label: 'Stayed' }, walk: { icon: 'footprints', label: 'Walked' }, vehicle: { icon: 'car', label: 'Rode' },
+  stay: { icon: 'map-pin', label: 'Stayed' }, walk: { icon: 'footprints', label: 'Walked' }, cycle: { icon: 'bike', label: 'Cycled' },
+  bus: { icon: 'bus', label: 'Bus' }, car: { icon: 'car', label: 'Car or auto' }, rail: { icon: 'train-front', label: 'Metro or train' },
+  vehicle: { icon: 'car', label: 'Rode' },
 };
 
 /* Today's recorded trips and stays, with a rough dose from the PM2.5 field (lib/track.ts); opt-in, on this device only */
@@ -170,8 +172,9 @@ function Recorded({ rec, card }: { rec: ReturnType<typeof useRecorder>; card: Re
   const { st } = useSora();
   const F = st.fields.pm25 && st.fields.pm25 !== 'unavailable' ? st.fields.pm25 : null;
   const today = istDayStart(new Date().toISOString());
+  const model = useModeModel();
   const pieces = segment(rec.fixes.filter((f) => f.t >= today),
-    (t, lat, lon) => (F ? sampleField(F, (t - Date.parse(F.times[0])) / HOUR_MS, lat, lon).median : 0));
+    (t, lat, lon) => (F ? sampleField(F, (t - Date.parse(F.times[0])) / HOUR_MS, lat, lon).median : 0), model);
   const total = pieces.reduce((a, x) => a + x.dose, 0);
   const span = (x: Piece) => `${istHHMM(new Date(x.start).toISOString())}–${istHHMM(new Date(x.end).toISOString())}`;
   const mins = (x: Piece) => Math.max(1, Math.round((x.end - x.start) / 60e3));
@@ -200,7 +203,7 @@ function Recorded({ rec, card }: { rec: ReturnType<typeof useRecorder>; card: Re
         onClick={() => rec.toggle(!rec.on)}>{rec.on ? 'Stop recording' : 'Record my trips'}</button>
       <p style={{ margin: 0, fontSize: 'var(--fs-micro)', color: 'var(--text-tertiary)' }}>
         Your location stays on this device and is deleted after 48 hours. Browsers pause location when Sora is in the background, so
-        gaps aren't counted. Car, auto, bus and metro count alike, and every stay as a naturally ventilated building: treat the dose as rough.
+        gaps aren't counted. The way you travelled is guessed from your speed pattern by a model trained on Beijing GPS trips, so an auto or two-wheeler mostly shows as a car; every stay counts as a naturally ventilated building. Treat the dose as rough.
       </p>
     </section>
   );

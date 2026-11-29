@@ -5,6 +5,7 @@ Produced by `notebooks/` on Colab, loaded by the server (`sora/field/correction.
 stations) **and** the daily live check (`sora/field/live_check.py`) finds it beating CAMS at the stations.
 `recent_bias` and `local_bias` in each meta hold the backtested network-bias and station-layer settings and whether they help;
 `delhi/lur.json` is the street layer (fitted, no signal in Delhi, `use: false`).
+The travel-mode model runs in the browser, so it lives in `web/public/models/mode_model.json` (notebook 04).
 
 ```
 models/

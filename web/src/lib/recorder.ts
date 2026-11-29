@@ -1,7 +1,7 @@
 /* Records where you go while Sora is open (opt-in, spec §27, §40): fixes stay in this device's storage, 48 h at most.
    shortcut: browsers stop location when the page is in the background; continuous recording needs a native app. */
 import { useEffect, useState } from 'react';
-import { keep, type Fix } from './track';
+import { keep, type Fix, type ModeModel } from './track';
 
 export const TRACK_KEY = 'sora.track', REC_KEY = 'sora.recording';
 const KEEP_MS = 48 * 3600e3, MAX_FIXES = 5000;
@@ -41,4 +41,17 @@ export function useRecorder() {
   }, [on]);
 
   return { on, fixes, err, toggle };
+}
+
+/* The travel-mode model (notebook 04), loaded once on first use; null (speed rule) if it can't be fetched. */
+let modelOnce: Promise<ModeModel | null> | null = null;
+export function useModeModel() {
+  const [model, setModel] = useState<ModeModel | null>(null);
+  useEffect(() => {
+    modelOnce ??= fetch('/models/mode_model.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    let live = true;
+    modelOnce.then((m) => { if (live) setModel(m); });
+    return () => { live = false; };
+  }, []);
+  return model;
 }

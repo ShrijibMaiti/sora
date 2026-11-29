@@ -87,7 +87,8 @@ with sync_playwright() as p:
     rp.reload()
     rp.wait_for_load_state("networkidle", timeout=60000)
     rec = rp.get_by_role("region", name="Recorded today").inner_text()
-    check("µg" in rec and rec.count("Stayed") == 2 and "Rode" in rec, "recording: a seeded hour shows two stays, a ride and a dose")
+    ride = next((k for k in ("Car or auto", "Bus", "Metro or train", "Cycled", "Rode") if k in rec), None)
+    check("µg" in rec and rec.count("Stayed") == 2 and ride is not None, f"recording: a seeded hour shows two stays, a ride ({ride}) and a dose")
     ctx.close()
     b.close()
 

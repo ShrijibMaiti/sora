@@ -45,3 +45,42 @@ test('keep thins fixes to 30 s or 25 m', () => {
   assert.equal(keep(a, { ...a, t: a.t + 5e3, lat: a.lat + 3e-4 }), true);
   assert.equal(keep(a, { ...a, t: a.t + 40e3, acc: 300 }), false);
 });
+
+import { existsSync, readFileSync } from 'node:fs';
+import { classify, modeFeatures, modeScores, windows } from '../src/lib/track.ts';
+
+test('mode windows match training (10 min, short tail joins)', () => {
+  const fx = Array.from({ length: 44 }, (_, k) => ({ t: k * 30e3 })); // 22 min at 30 s
+  const w = windows(fx);
+  assert.equal(w.length, 2);
+  assert.deepEqual([w[0][0], w[w.length - 1][1]], [0, 44]);
+});
+
+// tiny two-class model: median speed (feature 1) over 8 km/h → bus, else walk
+const TOY = { classes: ['walk', 'bus'], features: [], lr: 1, init: [0, 0],
+  trees: [[{ f: [1, -2, -2], t: [8, -2, -2], l: [1, -1, -1], r: [2, -1, -1], v: [0, 1, -1] },
+           { f: [1, -2, -2], t: [8, -2, -2], l: [1, -1, -1], r: [2, -1, -1], v: [0, -1, 1] }]] };
+
+test('a walk then a bus ride become two pieces with their modes', () => {
+  const fx = [];
+  let lon = 77.2, t = T0;
+  for (let k = 0; k < 30; k++) { fx.push({ t, lat: 28.6, lon, acc: 10 }); t += 30e3; lon += 5.0 / 3.6 * 30 / (111320 * Math.cos(28.6 * Math.PI / 180)); }
+  for (let k = 0; k < 40; k++) { fx.push({ t, lat: 28.6, lon, acc: 10 }); t += 30e3; lon += 22 / 3.6 * 30 / (111320 * Math.cos(28.6 * Math.PI / 180)); }
+  const kinds = segment(fx, () => 100, TOY).map((p) => p.kind);
+  assert.deepEqual(kinds, ['walk', 'bus']);
+  assert.deepEqual(segment(fx, () => 100).map((p) => p.kind), ['walk', 'vehicle']); // no model: speed rule
+});
+
+// parity with the Python training code on real GeoLife windows (written by notebook 04)
+const VEC = new URL('./mode_vectors.json', import.meta.url), MODEL = new URL('../public/models/mode_model.json', import.meta.url);
+test('features and scores match mode_inference.py on GeoLife windows', { skip: !existsSync(VEC) || !existsSync(MODEL) }, () => {
+  const cases = JSON.parse(readFileSync(VEC, 'utf8')), model = JSON.parse(readFileSync(MODEL, 'utf8'));
+  assert.ok(cases.length >= 10);
+  for (const c of cases) {
+    const fx = c.t.map((t, k) => ({ t: t * 1000, lat: c.lat[k], lon: c.lon[k] }));
+    const f = modeFeatures(fx), want = model.features.map((n) => c.features[n]);
+    f.forEach((x, k) => assert.ok(Math.abs(x - want[k]) <= 1e-6 * Math.max(1, Math.abs(want[k])), `${model.features[k]}: ${x} vs ${want[k]}`));
+    modeScores(model, want).forEach((s, k) => assert.ok(Math.abs(s - c.raw[k]) < 1e-4));
+    assert.equal(classify(model, want), c.mode);
+  }
+});

@@ -26,7 +26,7 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 | Day planning | Whole-day schedule (07:00–23:00): alternative places and departure shifts within your extra-travel budget, scored on the same risk-aware dose (spec §25). Each leg can use its own mode (car to college, metro home). |
 | What if | Leave later, change mode, change destination / building, stay in during the peak, with the building's lag in the reasoning (spec §26). |
 | Places | Featured places and an example trip and day per city; search over ~2,500 OSM neighbourhoods, stations, destinations and roads, served by Sora's own API. |
-| Web app | Landing page, map app (Live, Trip, Day, What if, Insights), `/styleguide`. Insights shows the days you planned and, if you turn it on, the trips you actually made while Sora was open (stays and rides from GPS, with a rough dose); both stay on your device only. WCAG 2.1 AA clean (axe) on every screen, dark and light, desktop and phone. |
+| Web app | Landing page, map app (Live, Trip, Day, What if, Insights), `/styleguide`. Insights shows the days you planned and, if you turn it on, the trips you actually made while Sora was open: stays and moves from GPS, each 10-minute stretch of a move labelled walk / cycle / bus / car or auto / metro or train by a small model that runs in the browser (notebook 04: gradient-boosted trees trained on GeoLife thinned like the phone records, 75.6% accurate on people it never saw, walk-vs-vehicle 90.6% against the old speed rule's 87.8%; Beijing data, so autos and two-wheelers mostly read as cars), with a rough dose per mode; both stay on your device only. WCAG 2.1 AA clean (axe) on every screen, dark and light, desktop and phone. |
 | Installable + offline | Web app manifest and service worker (`web/public/sw.js`): installable, works offline on the last saved forecast and says so; trip and day planning need a connection. |
 | Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals) and suggestions for your saved trip (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
 | Ops | One process serves API + app, gzip, security headers (CSP with hashed inline script, no framing), per-IP rate limits, `/api/health`, `/api/metrics` (Prometheus), Docker image. CI runs backend tests, the web build, the Docker build, and the browser smoke and accessibility tests on synthetic data (`SORA_FAKE_DATA=1`). |
@@ -223,7 +223,7 @@ sora/
         │                                              behind the mock and the fail-safes
         ├── lib/field.ts · time.ts · layout.ts         field sampling, IST times, layout geometry
         ├── lib/device.ts                              service worker, on-device storage, Web Push
-        ├── lib/track.ts · recorder.ts                 on-device trip recording: stays, rides, dose (npm test)
+        ├── lib/track.ts · recorder.ts                 on-device trip recording: stays, modes (model), dose (npm test)
         ├── styleguide/Styleguide.tsx                  design system page
         └── components/
             ├── Chrome.tsx · MapView.tsx · MapChrome.tsx · SidePanel.tsx · Overlays.tsx · Icon.tsx
