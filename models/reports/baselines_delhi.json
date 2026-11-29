@@ -1,0 +1,87 @@
+{
+ "city": "delhi",
+ "test_period": [
+  "2026-08-24",
+  null
+ ],
+ "pollutants": {
+  "pm25": {
+   "use": true,
+   "mae": {
+    "xgboost": 35.715,
+    "cams": 44.173,
+    "cams_linear": 45.288,
+    "climatology": 38.791,
+    "persistence_24h": 33.965
+   },
+   "mae_gain_vs_cams": 0.191,
+   "leave_stations_out_gain": 0.168,
+   "coverage_90": 0.903
+  },
+  "no2": {
+   "use": true,
+   "mae": {
+    "xgboost": 16.682,
+    "cams": 24.805,
+    "cams_linear": 18.846,
+    "climatology": 19.25,
+    "persistence_24h": 11.954
+   },
+   "mae_gain_vs_cams": 0.327,
+   "leave_stations_out_gain": 0.178,
+   "coverage_90": 0.932
+  },
+  "o3": {
+   "use": true,
+   "mae": {
+    "xgboost": 13.824,
+    "cams": 62.159,
+    "cams_linear": 14.884,
+    "climatology": 15.088,
+    "persistence_24h": 7.643
+   },
+   "mae_gain_vs_cams": 0.778,
+   "leave_stations_out_gain": 0.778,
+   "coverage_90": 0.935
+  },
+  "co": {
+   "use": true,
+   "mae": {
+    "xgboost": 0.532,
+    "cams": 0.699,
+    "cams_linear": 0.655,
+    "climatology": 0.629,
+    "persistence_24h": 0.512
+   },
+   "mae_gain_vs_cams": 0.239,
+   "leave_stations_out_gain": 0.12,
+   "coverage_90": 0.831
+  },
+  "pm10": {
+   "use": true,
+   "mae": {
+    "xgboost": 64.542,
+    "cams": 116.082,
+    "cams_linear": 87.811,
+    "climatology": 70.789,
+    "persistence_24h": 64.33
+   },
+   "mae_gain_vs_cams": 0.444,
+   "leave_stations_out_gain": 0.441,
+   "coverage_90": 0.925
+  },
+  "so2": {
+   "use": true,
+   "mae": {
+    "xgboost": 6.876,
+    "cams": 17.179,
+    "cams_linear": 8.647,
+    "climatology": 8.017,
+    "persistence_24h": 4.758
+   },
+   "mae_gain_vs_cams": 0.6,
+   "leave_stations_out_gain": 0.449,
+   "coverage_90": 0.874
+  }
+ }
+}

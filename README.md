@@ -15,7 +15,8 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 
 | Area | What works |
 |---|---|
-| Forecast | Hourly 0–72 h fields for PM2.5, PM10, NO₂, O₃, SO₂ and CO from the CAMS global forecast (Open-Meteo) on a 12×12 grid, each with a fixed log-normal uncertainty band; rebuilt just after every hour. Labelled degradation **L3** (spec §39: the fallback forecast): no station correction or street-scale downscaling yet (that is the ML work). Trip and day planning use PM2.5. |
+| Forecast | Hourly 0–72 h fields for PM2.5, PM10, NO₂, O₃, SO₂ and CO from the CAMS global forecast (Open-Meteo) on a 12×12 grid, rebuilt just after every hour. Where a station-trained correction is beating CAMS, it is applied (see CAMS correction); otherwise raw CAMS with a fixed log-normal band. Labelled degradation **L3** (spec §39: the fallback forecast): no live station assimilation or street-scale downscaling yet. |
+| CAMS correction (ML, T0) | XGBoost per pollutant learns how far CPCB stations are from CAMS from all six CAMS pollutants, the weather, the time and the place (`field/correction.py`, trained in `notebooks/02` on Colab with `field/train_correction.py`). Delhi, trained on CPCB 2022–2025 + OpenAQ 2026, rows weighted by recency, tested on the newest 3 months (Aug 24 – Nov 22, 2026): MAE vs raw CAMS −19% PM2.5, −44% PM10, −33% NO₂, −78% O₃, −24% CO, −60% SO₂, and better than a linear fix and climatology for all six; 90% ranges calibrated on held-out station-hours. A model is applied only if it passed that offline gate **and** beat CAMS at the stations over the last 72 h in the daily live check (`field/live_check.py`, needs `OPENAQ_API_KEY`): on 29 Nov 2026 five did, PM2.5 did not (CAMS was accurate that week), so PM2.5 serves raw CAMS until it wins again. Corrected fields carry their measured error structure for the sampler. |
 | Alerts | Stagnant air (low mixing height + calm wind), rain washout, smoke from upwind fires (forecast + FIRMS), and festival smoke from a calendar (Diwali, Bhogi; `events/calendar.py`, extend yearly). |
 | Stations, fires | OpenAQ station status and NASA FIRMS fires on the map when their keys are set. Shown, not assimilated. |
 | Trip planning | Routes on the OSM road network × departure times in your window, dose over a common window (indoors before and after included), 128 shared field samples for every range and "chance it's lower" (spec §23, §24, §31). Options compete on a risk-aware dose (mean + CVaR, §31.2); arrival deadlines must hold on 9 days in 10 given each mode's travel-time spread (§31.3); the full Pareto front, a robustness margin (§31.5–31.6) and a breakdown of where the dose comes from (§22.4) come with every plan. Plans follow the pollutant on the map: NO₂, O₃, SO₂, CO and PM10 use their own near-road, indoor and in-vehicle factors (§22.5). |
@@ -30,12 +31,12 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 | Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals) and suggestions for your saved trip (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
 | Ops | One process serves API + app, gzip, security headers (CSP with hashed inline script, no framing), per-IP rate limits, `/api/health`, `/api/metrics` (Prometheus), Docker image. CI runs backend tests, the web build, the Docker build, and the browser smoke and accessibility tests on synthetic data (`SORA_FAKE_DATA=1`). |
 
-Placeholders (empty files in the tree below): the T0 field model (station ML + LUR), physics, neural operator, GNNs,
-generative uncertainty, simulators, mobility inference, personal twin, baselines and evaluation.
+Placeholders (empty files in the tree below): LUR downscaling and live assimilation (the rest of the T0 field model),
+physics, neural operator, GNNs, generative uncertainty, simulators, mobility inference, personal twin.
 
 Shortcuts the answers state in their caveats: fixed microenvironment, near-road, indoor and speed priors instead of
 fitted values and live traffic; one travel-time spread per mode; metro at typical speeds and waits, not the timetable; field uncertainty
-from a fixed prior, not an ensemble; robustness as one uniform perturbation, not per-region sensitivities.
+from calibrated station errors where corrected (a fixed prior otherwise), not an ensemble; robustness as one uniform perturbation, not per-region sensitivities.
 
 ## Run
 
@@ -67,7 +68,7 @@ while every live city has a field to serve, and the image's HEALTHCHECK uses it.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `OPENAQ_API_KEY` | unset | Station status on the map ([free key](https://explore.openaq.org/register)) |
+| `OPENAQ_API_KEY` | unset | Station status on the map and the daily live check that switches the CAMS correction on ([free key](https://explore.openaq.org/register)); without it the forecast stays raw CAMS |
 | `FIRMS_MAP_KEY` | unset | Active fires and the upwind-smoke alert ([free key](https://firms.modaps.eosdis.nasa.gov/api/map_key/)) |
 | `SORA_CACHE` | `data_cache/` (`/data` in Docker) | OSM road graph and place-name cache |
 | `SORA_WEB_DIST` | `web/dist` | Built web app to serve; nothing is served if the folder is missing |
@@ -149,6 +150,7 @@ sora/
 │   │
 │   ├── field/                        T0 field model                                            §43
 │   │   ├── forecast.py               ● 0–72 h fields, six pollutants (CAMS, L3), cache, backoff  §18
+│   │   ├── correction.py · train_correction.py · live_check.py  ● station-trained CAMS correction §43
 │   │   └── correction.py · downscale_lur.py · aqi.py        station ML, LUR, NAQI             T0
 │   │
 │   ├── physics/ · operator/ · gnn/   L4 physics layer, neural operator, street GNN             §14–17  T1/T2

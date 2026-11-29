@@ -47,8 +47,16 @@ def synthetic(stations=8, step_h=3):
 def trained(tmp_path, monkeypatch):
     monkeypatch.setattr(train_correction, "MAX_TREES", 60)
     meta = train_correction.run(synthetic(), "delhi", "pm25", tmp_path / "models" / "delhi")
-    correction.load.cache_clear()
+    passing(tmp_path)
     return meta
+
+
+def passing(tmp_path, ok=True):
+    """A live-check verdict (correction.load needs one before applying a model)."""
+    import json
+    (tmp_path / "live_check_delhi.json").write_text(json.dumps({"checked_at": "2026-11-29T00:00:00+00:00",
+                                                                "pollutants": {"pm25": {"ok": ok}}}))
+    correction.reload()
 
 
 def test_training_beats_cams_and_is_calibrated(trained):
@@ -75,14 +83,43 @@ def test_forecast_applies_a_passing_model(trained, monkeypatch):
     assert s["C"].shape[1:] == med.shape
 
 
+def test_no_live_verdict_means_raw_cams(trained, tmp_path):
+    (tmp_path / "live_check_delhi.json").unlink()
+    correction.reload()
+    assert correction.trained("delhi") and correction.load("delhi") == {}   # passed offline, never checked live
+    passing(tmp_path, ok=False)
+    assert correction.load("delhi") == {}
+
+
 def test_failing_gate_or_bad_file_serves_raw_cams(trained, tmp_path, monkeypatch):
     import json
     meta_path = tmp_path / "models" / "delhi" / "pm25_correction.meta.json"
     json.dump({**trained, "use": False}, meta_path.open("w"))
-    correction.load.cache_clear()
+    correction.reload()
     assert correction.load("delhi") == {}
     (tmp_path / "models" / "delhi" / "pm25_correction.ubj").write_bytes(b"not a model")
     json.dump(trained, meta_path.open("w"))
-    correction.load.cache_clear()
+    correction.reload()
     f = forecast.build("delhi", datetime.now(timezone.utc))["fields"]["pm25"]
     assert f["meta"]["background"] == "CAMS global forecast"        # broken model file → raw CAMS, no outage
+
+
+def test_live_check_turns_a_losing_correction_off_and_back_on(trained, monkeypatch):
+    from sora.field import live_check
+    rows = synthetic(stations=4, step_h=1)
+    rows = rows[rows.time >= "2025-11-01"].head(4000).copy()
+    monkeypatch.setenv("OPENAQ_API_KEY", "test")
+    assert "pm25" in correction.load("delhi")              # the fixture's passing verdict
+
+    rows["obs_pm25"] = rows.cams_pm25                       # this year CAMS is right: the "×1.5" model now loses
+    monkeypatch.setattr(live_check, "recent_table", lambda city, now, ps: rows)
+    v = live_check.run("delhi")["pm25"]
+    assert v["ok"] is False and v["model_mae"] > v["cams_mae"]
+    assert "pm25" not in correction.load("delhi")           # the forecast serves raw CAMS
+    assert not live_check.due("delhi", datetime.now(timezone.utc))
+
+    rows["obs_pm25"] = rows.cams_pm25 * 1.5                 # back to the old relation: the model wins again
+    assert live_check.run("delhi")["pm25"]["ok"] is True and "pm25" in correction.load("delhi")
+
+    monkeypatch.setattr(live_check, "recent_table", lambda city, now, ps: rows.head(50))  # too little data
+    assert live_check.run("delhi")["pm25"]["ok"] is True    # keeps the previous verdict

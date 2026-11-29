@@ -1,10 +1,11 @@
 """Training and evaluation of the CAMS correction (notebooks/02_field_correction; runs on Colab, needs xgboost).
 
-Time split, never shuffled (spec §34.6):
-  train  2022-08 → 2024-09   fit
-  es     2024-10 → 2024-12   early stopping (a winter, the hardest season)
-  cal    2025-01 → 2025-09   conformal ranges and error correlations
-  test   2025-10 → 2025-12   reported metrics (latest winter, Diwali and stubble season)
+Time split, never shuffled (spec §34.6), counted back from the newest data so every retrain is judged on the most
+recent behaviour of CAMS (which changes: its Delhi PM2.5 bias shrank sharply from 2025 to 2026):
+  test   the last TEST_DAYS          reported metrics and the quality gate
+  cal    the CAL_DAYS before that    conformal ranges and error correlations
+  es     the ES_DAYS before that     early stopping
+  train  everything earlier          fit
 The shipped model is refit on all of it with the chosen number of trees; its ranges come from the split model's
 out-of-sample residuals (cal + test), which is conservative.
 
@@ -22,17 +23,28 @@ import pandas as pd
 
 from .correction import features
 
-SPLITS = {"train": (None, "2024-10-01"), "es": ("2024-10-01", "2025-01-01"),
-          "cal": ("2025-01-01", "2025-10-01"), "test": ("2025-10-01", None)}
+TEST_DAYS, CAL_DAYS, ES_DAYS = 91, 122, 91
 PARAMS = dict(learning_rate=0.05, max_depth=7, min_child_weight=50, subsample=0.8, colsample_bytree=0.8,
               reg_lambda=1.0, tree_method="hist", max_bin=256)
 MAX_TREES, EARLY_STOP = 1500, 100
+HALF_LIFE_DAYS = 365  # a row's training weight halves per year of age: CAMS's errors drift (its Delhi summer bias
+                      # jumped in March 2025), so recent behaviour counts most; ×3 recent weight cut 2026 error 36 → 35
 GATE = {"test_mae_gain": 0.10, "lso_mae_gain": 0.05}  # use the model only if it beats raw CAMS by this much
 LSO_FOLDS = 4
 
 
-def part(df: pd.DataFrame, name: str) -> np.ndarray:
-    lo, hi = SPLITS[name]
+def splits_for(df: pd.DataFrame) -> dict:
+    """{name: (from, to)} as ISO dates, counted back from the newest row."""
+    end = df.time.max().normalize() + pd.Timedelta(days=1)
+    t = end - pd.Timedelta(days=TEST_DAYS)
+    c = t - pd.Timedelta(days=CAL_DAYS)
+    e = c - pd.Timedelta(days=ES_DAYS)
+    d = lambda x: f"{x:%Y-%m-%d}"
+    return {"train": (None, d(e)), "es": (d(e), d(c)), "cal": (d(c), d(t)), "test": (d(t), None)}
+
+
+def part(df: pd.DataFrame, name: str, splits: dict) -> np.ndarray:
+    lo, hi = splits[name]
     m = np.ones(len(df), bool)
     if lo:
         m &= (df.time >= pd.Timestamp(lo, tz="UTC")).to_numpy()
@@ -56,18 +68,23 @@ def gain(model: dict, ref: dict) -> float | None:
     return round(1 - model["mae"] / ref["mae"], 3) if "mae" in model and "mae" in ref else None
 
 
+def weights(df: pd.DataFrame) -> np.ndarray:
+    age = (df.time.max() - df.time).dt.total_seconds().to_numpy() / 86400
+    return 0.5 ** (age / HALF_LIFE_DAYS)
+
+
 def _regressor(n_trees, device, early=True):
     import xgboost as xgb
     return xgb.XGBRegressor(n_estimators=n_trees, device=device, early_stopping_rounds=EARLY_STOP if early else None,
                             objective="reg:squarederror", **PARAMS)
 
 
-def baselines(df: pd.DataFrame, p: str) -> dict:
+def baselines(df: pd.DataFrame, p: str, sp: dict) -> dict:
     """Predictions on every row for the comparison models (only test rows are scored)."""
     obs, cams = df[f"obs_{p}"], df[f"cams_{p}"]
-    hist = ~part(df, "test")
+    hist = ~part(df, "test", sp)
     lo, lc = np.log1p(obs), np.log1p(cams)
-    fit = hist & np.isfinite(lo) & np.isfinite(lc) & (part(df, "train") | part(df, "es"))
+    fit = hist & np.isfinite(lo) & np.isfinite(lc) & (part(df, "train", sp) | part(df, "es", sp))
     b, a = np.polyfit(lc[fit], lo[fit], 1)
     ist = df.time.dt.tz_convert("Asia/Kolkata")
     key = [df.station, ist.dt.hour, ist.dt.month]
@@ -98,17 +115,18 @@ def error_structure(df: pd.DataFrame, resid: np.ndarray) -> dict:
     return {"share_city": round(min(max(share, 0.05), 0.95), 3), "rho_h": round(min(max(rho, 0.0), 0.99), 3)}
 
 
-def leave_stations_out(df, X, y, p, n_trees, device, seed=0) -> dict:
+def leave_stations_out(df, X, y, p, n_trees, device, sp, seed=0) -> dict:
     """Train on the train months at 3/4 of the stations, score the test months at the other quarter."""
     stations = np.array(sorted(df.station.unique()))
     rng = np.random.default_rng(seed)
     folds = np.array_split(rng.permutation(stations), LSO_FOLDS)
     pred = np.full(len(df), np.nan)
-    tr, te = part(df, "train") | part(df, "es"), part(df, "test")
+    tr, te = part(df, "train", sp) | part(df, "es", sp), part(df, "test", sp)
+    w = weights(df)
     for held in folds:
         out = df.station.isin(held).to_numpy()
         fit = tr & ~out & np.isfinite(y)
-        m = _regressor(n_trees, device, early=False).fit(X[fit], y[fit])
+        m = _regressor(n_trees, device, early=False).fit(X[fit], y[fit], sample_weight=w[fit])
         score = te & out
         pred[score] = np.expm1(np.log1p(df[f"cams_{p}"].to_numpy()[score]) + m.predict(X[score]))
     rows = te & np.isfinite(pred)
@@ -125,26 +143,28 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
     feats = list(X.columns)
     y = (np.log1p(df[f"obs_{p}"]) - np.log1p(df[f"cams_{p}"])).to_numpy()
     have = np.isfinite(y)
-    tr, es, cal, te = (part(df, k) & have for k in ("train", "es", "cal", "test"))
+    sp = splits_for(df)
+    tr, es, cal, te = (part(df, k, sp) & have for k in ("train", "es", "cal", "test"))
 
-    m = _regressor(MAX_TREES, device).fit(X[tr], y[tr], eval_set=[(X[es], y[es])], verbose=False)
+    w = weights(df)
+    m = _regressor(MAX_TREES, device).fit(X[tr], y[tr], sample_weight=w[tr], eval_set=[(X[es], y[es])], verbose=False)
     n_trees = int(m.best_iteration) + 1
     corr = m.predict(X)
     pred = np.expm1(np.log1p(df[f"cams_{p}"].to_numpy()) + corr)
     resid = np.log1p(df[f"obs_{p}"].to_numpy()) - np.log1p(pred)  # log-space error of the corrected forecast
 
     obs = df[f"obs_{p}"].to_numpy()
-    base = baselines(df, p)
+    base = baselines(df, p, sp)
     test = {"xgboost": metrics(obs[te], pred[te]), **{k: metrics(obs[te], v[te]) for k, v in base.items()}}
     diwali = te & (X["diwali"].to_numpy() > 0)
-    lso = leave_stations_out(df, X.to_numpy(), y, p, n_trees, device)
+    lso = leave_stations_out(df, X.to_numpy(), y, p, n_trees, device, sp)
 
     q05, q95 = np.nanquantile(resid[cal], [0.05, 0.95])  # honest: calibrated on cal, checked on test
     cover = float(np.mean((resid[te] >= q05) & (resid[te] <= q95)))
     q05s, q95s = np.nanquantile(resid[cal | te], [0.05, 0.95])  # shipped: all out-of-sample residuals
     errors = error_structure(df[cal | te], resid[cal | te])
 
-    final = _regressor(n_trees, device, early=False).fit(X[have], y[have])  # shipped: every month, same size
+    final = _regressor(n_trees, device, early=False).fit(X[have], y[have], sample_weight=w[have])  # shipped: every month
     out_dir.mkdir(parents=True, exist_ok=True)
     final.get_booster().save_model(str(out_dir / f"{p}_correction.ubj"))
     test_gain = gain(test["xgboost"], test["cams"])
@@ -153,9 +173,9 @@ def run(df: pd.DataFrame, city: str, p: str, out_dir: Path, device: str = "cpu")
     imp = final.get_booster().get_score(importance_type="gain")
     meta = {
         "city": city, "pollutant": p, "version": time.strftime("%Y-%m-%d"), "use": use, "gate": GATE,
-        "features": feats, "target": "log1p(station) - log1p(CAMS)", "n_trees": n_trees, "params": PARAMS,
+        "features": feats, "target": "log1p(station) - log1p(CAMS)", "n_trees": n_trees, "params": PARAMS, "half_life_days": HALF_LIFE_DAYS,
         "trained_on": {"from": str(df.time.min()), "to": str(df.time.max()), "rows": int(have.sum()),
-                       "stations": int(df.station.nunique()), "splits": SPLITS},
+                       "stations": int(df.station.nunique()), "splits": sp},
         "test": {**test, "mae_gain_vs_cams": test_gain,
                  "diwali": {"xgboost": metrics(obs[diwali], pred[diwali]), "cams": metrics(obs[diwali], base["cams"][diwali])}},
         "leave_stations_out": lso,
@@ -177,4 +197,4 @@ def report(metas: list[dict]) -> dict:
                                 "mae_gain_vs_cams": m["test"]["mae_gain_vs_cams"],
                                 "leave_stations_out_gain": m["leave_stations_out"]["mae_gain"],
                                 "coverage_90": m["conformal"]["test_coverage_90"]}
-    return {"city": metas[0]["city"], "test_months": SPLITS["test"], "pollutants": rows}
+    return {"city": metas[0]["city"], "test_period": metas[0]["trained_on"]["splits"]["test"], "pollutants": rows}

@@ -32,7 +32,7 @@ def fresh(monkeypatch, tmp_path):
     monkeypatch.setattr(osm, "fetch_transit", write_transit)  # synthetic metro: two lines crossing at "Central"
     monkeypatch.setattr(config, "CACHE", tmp_path)  # never read or write the real data_cache
     monkeypatch.setattr(correction, "MODELS", tmp_path / "models")  # synthetic fields: no real trained models
-    correction.load.cache_clear()
+    correction.reload()
     monkeypatch.setattr(osm, "fetch_places", lambda bbox, path: path.write_text(json.dumps(OSM_PLACES), encoding="utf-8"))
     for k in ("OPENAQ_API_KEY", "FIRMS_MAP_KEY"):  # a developer's real keys must not send tests to the network
         monkeypatch.delenv(k, raising=False)

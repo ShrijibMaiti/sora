@@ -18,6 +18,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .. import config, pipeline, push
+from ..field import live_check
 
 if os.environ.get("SORA_FAKE_DATA") == "1":  # before anything fetches: swap every network source for synthetic data
     from .. import fake
@@ -45,6 +46,7 @@ async def lifespan(_: FastAPI):
     stop = threading.Event()
     threading.Thread(target=pipeline.loop, args=(stop,), daemon=True, name="sora-pipeline").start()
     threading.Thread(target=push.loop, args=(stop, cached_events), daemon=True, name="sora-push").start()
+    threading.Thread(target=live_check.loop, args=(stop,), daemon=True, name="sora-live-check").start()
     yield
     stop.set()
 

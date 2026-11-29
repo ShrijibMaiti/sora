@@ -1,16 +1,15 @@
 # Trained models
 
-Produced by `notebooks/` and loaded by the server. Layout:
+Produced by `notebooks/` on Colab, loaded by the server (`sora/field/correction.py`). A model is applied only when its
+`.meta.json` says `"use": true` (offline gate: beats raw CAMS by ≥10% on the newest 3 months and ≥5% at unseen
+stations) **and** the daily live check (`sora/field/live_check.py`) finds it beating CAMS at the stations.
 
 ```
 models/
-├── manifest.json                 # every model: version, city, pollutant, training period, sha256 per file
 ├── delhi/                        # one folder per city
-│   ├── pm25_correction.json      # XGBoost (booster.save_model) · + pm25_correction.meta.json
-│   ├── no2_correction.json · o3_correction.json (+ .meta.json)
-│   ├── conformal.json            # calibrated error ranges per lead hour
-│   ├── lur.json                  # land-use regression coefficients
-│   └── operator.onnx             # neural operator (T1) · + operator.meta.json
-├── mode_model.json               # travel mode from GPS, runs on the phone
-└── reports/baselines.json        # B0–B3 comparison (evaluation only)
+│   ├── pm25_correction.ubj       # XGBoost model (binary JSON) · + pm25_correction.meta.json: features, splits,
+│   ├── pm10 · no2 · o3 · co · so2#   test metrics vs baselines, unseen-station test, conformal ranges, error structure
+└── reports/baselines_delhi.json  # all pollutants vs raw CAMS, linear fix, climatology, persistence
 ```
+
+Retrain: notebook 01 (CPCB years + newest months from OpenAQ), then 02; copy `models/` back and commit.

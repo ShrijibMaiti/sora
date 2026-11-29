@@ -128,6 +128,43 @@ def era5(st, start, end, cache) -> pd.DataFrame:
     return _points(ERA5_URL, st, MET_VARS, start, end, cache, "era5")
 
 
+def recent_obs(city: str, start: str, end: str, cache: Path) -> pd.DataFrame:
+    """Station × hour obs_* from OpenAQ for months the CPCB yearly files don't cover yet (same stations, same QC).
+    Needs OPENAQ_API_KEY. OpenAQ's own clock is UTC (no IST shift)."""
+    from . import openaq
+    st = stations(city)
+    path = cache / f"openaq_{city}_{start}_{end}.parquet"
+    if path.exists():
+        raw = pd.read_parquet(path)
+    else:
+        raw = openaq.fetch_hours(st.openaq_id.tolist(), pd.Timestamp(start, tz="UTC"),
+                                 pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=1))
+        if raw is None:
+            raise RuntimeError("no OpenAQ data (is OPENAQ_API_KEY set?)")
+        cache.mkdir(parents=True, exist_ok=True)
+        raw.to_parquet(path)
+    ids = st.set_index("openaq_id")
+    raw = raw.join(ids[["station_id", "lat", "lon"]], on="openaq_id").rename(columns={"station_id": "station"})
+    out = None
+    for p in OBS:
+        one = raw[raw.pollutant == p][["station", "time", "lat", "lon", "value"]].dropna()
+        if one.empty:
+            continue
+        one = qc.clean(one)[["station", "time", "value"]].rename(columns={"value": f"obs_{p}"})
+        out = one if out is None else out.merge(one, on=["station", "time"], how="outer")
+    return out.sort_values(["station", "time"]).reset_index(drop=True)
+
+
+def build_recent(city: str, start: str, end: str, cache: Path = Path("cache")) -> pd.DataFrame:
+    """Like build(), from OpenAQ: the newest months, appended to the CPCB table before retraining."""
+    st = stations(city)
+    obs = recent_obs(city, start, end, cache)
+    df = (obs.merge(cams(st, start, end, cache), on=["station", "time"], how="left")
+             .merge(era5(st, start, end, cache), on=["station", "time"], how="left")
+             .merge(st[["station_id", "lat", "lon"]].rename(columns={"station_id": "station"}), on="station"))
+    return df.sort_values(["station", "time"]).reset_index(drop=True)
+
+
 def build(city: str, start: str = "2022-08-01", end: str = "2025-12-31", cache: Path = Path("cache")) -> pd.DataFrame:
     """The training table for one city: station, time, lat, lon, obs_*, cams_*, weather."""
     st = stations(city)

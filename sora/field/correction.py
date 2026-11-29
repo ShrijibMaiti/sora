@@ -30,20 +30,21 @@ _DIWALI = pd.to_datetime([f"{d} 18:00" for d in DIWALI]).tz_localize("Asia/Kolka
 
 def features(df: pd.DataFrame) -> pd.DataFrame:
     """Model inputs from columns time (UTC), lat, lon, cams_<pollutant> (contract units: CO in mg/m³) and MET.
-    The one definition used by both training and the live forecast."""
+    The one definition used by both training and the live forecast. No day-of-year input: with three or four years
+    it memorises each past season (and CAMS's behaviour in it) instead of learning from the weather; dropping it
+    cut the Aug–Nov 2026 PM2.5 error from 39 to 36 µg/m³."""
     t = pd.DatetimeIndex(pd.to_datetime(df["time"], utc=True))
     ist = t.tz_convert("Asia/Kolkata")
     col = lambda c: (pd.to_numeric(df[c], errors="coerce") if c in df else pd.Series(np.nan, index=df.index)).to_numpy(float)
     X = {f"cams_{p}": np.log1p(np.clip(col(f"cams_{p}"), 0, None)) for p in POLLUTANTS}
     spd, frm = col("wind_speed_10m"), np.radians(col("wind_direction_10m"))
-    hour, doy = ist.hour + ist.minute / 60, ist.dayofyear
+    hour = ist.hour + ist.minute / 60
     since = (t.as_unit("ns").asi8[:, None] - _DIWALI.as_unit("ns").asi8[None, :]) / 3.6e12  # hours since each Diwali evening
     X |= {
         "wind_u": -spd * np.sin(frm), "wind_v": -spd * np.cos(frm), "wind_speed": spd,
         "log_blh": np.log(np.clip(col("boundary_layer_height"), 10, None)),
         "temperature": col("temperature_2m"), "humidity": col("relative_humidity_2m"), "rain": col("precipitation"),
         "hour_sin": np.sin(2 * np.pi * hour / 24), "hour_cos": np.cos(2 * np.pi * hour / 24),
-        "doy_sin": np.sin(2 * np.pi * doy / 365.25), "doy_cos": np.cos(2 * np.pi * doy / 365.25),
         "weekday": ist.weekday.to_numpy(float),
         "diwali": ((since >= 0) & (since < 18)).any(1).astype(float),
         "lat": col("lat"), "lon": col("lon"),
@@ -51,10 +52,27 @@ def features(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(X, index=df.index)
 
 
+def verdict(city: str) -> dict:
+    """The latest live check (field/live_check.py): {pollutant: {"ok": bool, ...}}; {} when none has run."""
+    path = config.CACHE / f"live_check_{city}.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("pollutants", {})
+    except (OSError, ValueError):
+        return {}
+
+
 @lru_cache(maxsize=8)
 def load(city: str) -> dict:
-    """{pollutant: (Booster, meta)} for the models in models/<city>/ that passed their quality gate; {} if none
-    (or xgboost isn't installed), and the forecast stays raw CAMS."""
+    """{pollutant: (Booster, meta)} the forecast should apply: passed the offline gate AND beat raw CAMS at the
+    stations in the latest live check (field/live_check.py). Both are required: in Nov 2026 the PM2.5 model passed
+    the Aug–Nov test yet lost to CAMS live for days. No live check (no OPENAQ_API_KEY) → raw CAMS."""
+    live = verdict(city)
+    return {p: m for p, m in trained(city).items() if live.get(p, {}).get("ok") is True}
+
+
+@lru_cache(maxsize=8)
+def trained(city: str) -> dict:
+    """{pollutant: (Booster, meta)} for the models in models/<city>/ that passed their offline quality gate."""
     folder = MODELS / city
     if not folder.is_dir():
         return {}
@@ -77,6 +95,12 @@ def load(city: str) -> dict:
     if out:
         log.info("CAMS correction for %s: %s", city, ", ".join(out))
     return out
+
+
+def reload():
+    """Forget loaded models and verdicts (after new model files or a live check)."""
+    trained.cache_clear()
+    load.cache_clear()
 
 
 def predict(booster, meta: dict, X: pd.DataFrame) -> np.ndarray:

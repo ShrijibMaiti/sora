@@ -34,3 +34,28 @@ def test_cams_co_is_converted_to_mg(monkeypatch):
     monkeypatch.setattr(training, "_points", lambda *a, **k: fake.copy())
     df = training.cams(None, "2024-01-01", "2024-01-01", None)
     assert df.cams_co.iloc[0] == 1.0 and df.cams_pm25.iloc[0] == 1000.0
+
+
+def test_openaq_units_match_cpcb():
+    from sora.data.openaq import _to_sora_units
+    assert _to_sora_units("pm25", "Âµg/mÂ³", [50])[0] == 50
+    assert abs(_to_sora_units("no2", "ppb", [10])[0] - 18.82) < 0.01      # 10 ppb NO₂ ≈ 18.8 µg/m³
+    assert abs(_to_sora_units("co", "µg/m³", [1500])[0] - 1.5) < 1e-9     # CO in mg/m³, like CPCB
+    assert abs(_to_sora_units("co", "ppb", [1000])[0] - 1.1456) < 1e-3
+    assert abs(_to_sora_units("o3", "ppm", [0.05])[0] - 98.16) < 0.01
+    assert _to_sora_units("pm25", "ppb", [1]) is None                    # no molar mass for particles: skip
+
+
+def test_openaq_measured_unit_factors_beat_labels(monkeypatch, tmp_path):
+    """CPCB gas feeds labelled 'ppb' on OpenAQ carry µg/m³ (mg/m³ for CO): the measured factor wins over the label."""
+    from sora.data import openaq
+    table = tmp_path / "units.csv"
+    table.write_text("openaq_id,station_id,pollutant,units_label,hours,ratio,conversion,factor\n"
+                     "1,s1,so2,ppb,700,1.0,same,1.0\n2,s2,so2,ppb,700,1.01,same,1.0\n3,s3,co,ppb,700,0.001,÷1000,0.001\n",
+                     encoding="utf-8")
+    monkeypatch.setattr(openaq, "UNITS_TABLE", table)
+    openaq.unit_factors.cache_clear()
+    f = openaq.unit_factors()
+    assert f[(1, "so2", "ppb")] == 1.0 and f[("so2", "ppb")] == 1.0     # unmeasured stations: the city's majority
+    assert f[(3, "co", "ppb")] == 0.001
+    openaq.unit_factors.cache_clear()

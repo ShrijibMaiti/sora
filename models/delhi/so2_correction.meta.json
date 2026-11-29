@@ -1,0 +1,163 @@
+{
+ "city": "delhi",
+ "pollutant": "so2",
+ "version": "2026-11-29",
+ "use": true,
+ "gate": {
+  "test_mae_gain": 0.1,
+  "lso_mae_gain": 0.05
+ },
+ "features": [
+  "cams_pm25",
+  "cams_pm10",
+  "cams_no2",
+  "cams_o3",
+  "cams_so2",
+  "cams_co",
+  "wind_u",
+  "wind_v",
+  "wind_speed",
+  "log_blh",
+  "temperature",
+  "humidity",
+  "rain",
+  "hour_sin",
+  "hour_cos",
+  "weekday",
+  "diwali",
+  "lat",
+  "lon"
+ ],
+ "target": "log1p(station) - log1p(CAMS)",
+ "n_trees": 125,
+ "params": {
+  "learning_rate": 0.05,
+  "max_depth": 7,
+  "min_child_weight": 50,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "tree_method": "hist",
+  "max_bin": 256
+ },
+ "half_life_days": 365,
+ "trained_on": {
+  "from": "2022-08-04 00:00:00+00:00",
+  "to": "2026-11-22 22:00:00+00:00",
+  "rows": 995588,
+  "stations": 40,
+  "splits": {
+   "train": [
+    null,
+    "2026-01-23"
+   ],
+   "es": [
+    "2026-01-23",
+    "2026-04-24"
+   ],
+   "cal": [
+    "2026-04-24",
+    "2026-08-24"
+   ],
+   "test": [
+    "2026-08-24",
+    null
+   ]
+  }
+ },
+ "test": {
+  "xgboost": {
+   "n": 30653,
+   "mae": 6.876,
+   "rmse": 10.205,
+   "bias": -3.258,
+   "corr": 0.455
+  },
+  "cams": {
+   "n": 30653,
+   "mae": 17.179,
+   "rmse": 21.551,
+   "bias": 14.303,
+   "corr": 0.075
+  },
+  "cams_linear": {
+   "n": 30653,
+   "mae": 8.647,
+   "rmse": 12.59,
+   "bias": -6.741,
+   "corr": 0.067
+  },
+  "climatology": {
+   "n": 30653,
+   "mae": 8.017,
+   "rmse": 11.301,
+   "bias": -5.04,
+   "corr": 0.359
+  },
+  "persistence_24h": {
+   "n": 27694,
+   "mae": 4.758,
+   "rmse": 8.865,
+   "bias": 0.024,
+   "corr": 0.66
+  },
+  "mae_gain_vs_cams": 0.6,
+  "diwali": {
+   "xgboost": {
+    "n": 267,
+    "mae": 21.39,
+    "rmse": 37.594,
+    "bias": -13.82,
+    "corr": 0.057
+   },
+   "cams": {
+    "n": 267,
+    "mae": 24.051,
+    "rmse": 34.379,
+    "bias": -0.544,
+    "corr": 0.094
+   }
+  }
+ },
+ "leave_stations_out": {
+  "model": {
+   "n": 30653,
+   "mae": 9.474,
+   "rmse": 12.982,
+   "bias": -5.279,
+   "corr": -0.146
+  },
+  "cams": {
+   "n": 30653,
+   "mae": 17.179,
+   "rmse": 21.551,
+   "bias": 14.303,
+   "corr": 0.075
+  },
+  "mae_gain": 0.449
+ },
+ "conformal": {
+  "q05": -0.8422,
+  "q95": 1.0327,
+  "test_coverage_90": 0.874,
+  "q05_cal": -0.7621,
+  "q95_cal": 1.0243
+ },
+ "error_structure": {
+  "share_city": 0.051,
+  "rho_h": 0.861
+ },
+ "top_features": [
+  "cams_so2",
+  "cams_no2",
+  "lat",
+  "cams_co",
+  "lon",
+  "humidity",
+  "cams_pm10",
+  "diwali",
+  "log_blh",
+  "cams_o3"
+ ],
+ "seconds": 23
+}
