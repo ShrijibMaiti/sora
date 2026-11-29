@@ -72,7 +72,8 @@ async def invalid(_: Request, exc: RequestValidationError):
 
 @app.get("/api/health")
 def health():
-    """For uptime checks: 200 when every live city has a field to serve (current, or under 3 h old), else 503."""
+    """For uptime checks: 200 when the always-refreshed cities (config.ALWAYS_FRESH) have a field to serve (current,
+    or under 3 h old), else 503. Other live cities build on demand and are listed for information."""
     now = datetime.now(timezone.utc)
     cities = {}
     for key, c in config.CITIES.items():
@@ -81,7 +82,7 @@ def health():
             cities[key] = {"fresh": forecast.is_fresh(key, now),
                            "analysis_time": hit[1]["field"]["meta"]["analysis_time"] if hit else None,
                            "usable": bool(hit) and now - hit[0] <= forecast.STALE_OK}
-    ok = all(v["usable"] for v in cities.values())
+    ok = all(v["usable"] for k, v in cities.items() if k in config.ALWAYS_FRESH)
     return JSONResponse({"ok": ok, "cities": cities}, status_code=200 if ok else 503)
 
 

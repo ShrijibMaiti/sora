@@ -30,7 +30,9 @@ def test_steady_indoor_weights_have_no_lag():
 
 
 def test_effects_on_real_plans():
-    out = ablations.run("delhi", PAIRS, pollutants=("pm25",))
+    from datetime import datetime, timedelta, timezone
+    # trips 6 h out: the indoor warm-up before them lies inside the forecast (before its first hour the field is flat)
+    out = ablations.run("delhi", PAIRS, pollutants=("pm25",), now=datetime.now(timezone.utc) + timedelta(hours=4))
     e = out["pm25"]
     assert e["correction"]["n"] == 3 and e["correction"]["median_dose_change_pct"] == 0   # no models in tests
     assert e["indoor_dynamic"]["median_dose_change_pct"] > 0                             # the lag changes doses

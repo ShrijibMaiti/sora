@@ -119,6 +119,9 @@ EXAMPLES = {
 }
 
 GRID_N = 12          # field grid points per side
+FETCH_N = 4          # Open-Meteo points per side, interpolated to GRID_N (CAMS is 0.4°: 4 × 4 over a city box is
+                     # still finer than the data; 16 calls per refresh instead of 144, the free quota is per IP)
+ALWAYS_FRESH = ("delhi",)  # refreshed every hour; other live cities when asked for in the last 6 h
 HISTORY_DAYS = 60    # training window (Open-Meteo past_days limit is 92)
 FORECAST_DAYS = 3    # 0–72 h horizon (spec §18.1)
 N_SAMPLES = 128      # joint field samples (spec §19.2)

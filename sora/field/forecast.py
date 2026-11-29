@@ -32,6 +32,7 @@ POLLUTANTS = {
 UPSTREAM_ERRORS = (httpx.HTTPError, ValueError, KeyError)
 
 log = logging.getLogger("sora.field")
+asked: dict[str, datetime] = {}  # when each city's forecast was last requested (pipeline.py)
 _cache: dict[str, tuple[datetime, dict]] = {}
 _failed: dict[str, datetime] = {}
 _lock = threading.Lock()
@@ -60,15 +61,43 @@ def _ffill(a):
     return a
 
 
+def fetch_grid(lats, lons, past_days, forecast_days, n=None):
+    """Open-Meteo on a coarse n × n grid over the same box, bilinearly interpolated to lats × lons: (times,
+    {variable: (T, len(lats) · len(lons))}) in the same layout as fetching every point."""
+    n = n or config.FETCH_N
+    if n >= len(lats):
+        LA, LO = np.meshgrid(lats, lons, indexing="ij")
+        return openmeteo.fetch_points(LA.ravel(), LO.ravel(), past_days=past_days, forecast_days=forecast_days)
+    cl, co = np.linspace(lats[0], lats[-1], n), np.linspace(lons[0], lons[-1], n)
+    CA, CO = np.meshgrid(cl, co, indexing="ij")
+    times, coarse = openmeteo.fetch_points(CA.ravel(), CO.ravel(), past_days=past_days, forecast_days=forecast_days)
+    fy, fx = np.interp(lats, cl, np.arange(n)), np.interp(lons, co, np.arange(n))
+    iy, ix = np.minimum(fy.astype(int), n - 2), np.minimum(fx.astype(int), n - 2)
+    wy, wx = (fy - iy)[:, None], (fx - ix)[None, :]
+    out = {}
+    for k, a in coarse.items():
+        g = np.asarray(a, float).reshape(len(a), n, n)
+        if k == "wind_direction_10m":  # interpolate the wind as a vector, not the angle
+            th = np.radians(g)
+            parts = [np.sin(th), np.cos(th)]
+            sm = [(p[:, iy][:, :, ix] * (1 - wy) * (1 - wx) + p[:, iy + 1][:, :, ix] * wy * (1 - wx)
+                   + p[:, iy][:, :, ix + 1] * (1 - wy) * wx + p[:, iy + 1][:, :, ix + 1] * wy * wx) for p in parts]
+            out[k] = ((np.degrees(np.arctan2(sm[0], sm[1])) + 360) % 360).reshape(len(a), -1)
+            continue
+        v = (g[:, iy][:, :, ix] * (1 - wy) * (1 - wx) + g[:, iy + 1][:, :, ix] * wy * (1 - wx)
+             + g[:, iy][:, :, ix + 1] * (1 - wy) * wx + g[:, iy + 1][:, :, ix + 1] * wy * wx)
+        out[k] = v.reshape(len(a), -1)
+    return times, out
+
+
 def build(key: str, now: datetime) -> dict:
     """{"field": contract Field, "met": city-mean hourly met for event detection}."""
     city = config.CITIES[key]
     t0 = now.replace(minute=0, second=0, microsecond=0)
     s, w, n, e = city.bbox
     lats, lons = np.linspace(s, n, config.GRID_N), np.linspace(w, e, config.GRID_N)
-    LA, LO = np.meshgrid(lats, lons, indexing="ij")
     # past_days=0 starts at 00 UTC today, so one extra day keeps t0 + 72 h inside the window at any hour
-    times, data = openmeteo.fetch_points(LA.ravel(), LO.ravel(), past_days=0, forecast_days=config.FORECAST_DAYS + 1)
+    times, data = fetch_grid(lats, lons, past_days=0, forecast_days=config.FORECAST_DAYS + 1)
     i0 = int(times.searchsorted(t0))
     T = HORIZON_H + 1
     if i0 >= len(times) or times[i0] != t0 or i0 + T > len(times):
@@ -159,6 +188,7 @@ def get(key: str, now: datetime | None = None) -> dict:
     and don't try again for RETRY, so requests don't each wait out the upstream's timeouts."""
     now = now or datetime.now(timezone.utc)
     hour = now.replace(minute=0, second=0, microsecond=0)
+    asked[key] = now
     with _lock:  # one upstream fetch per city-hour even when the app fires several requests at once
         hit = _cache.get(key)
         if hit and hit[0] == hour:

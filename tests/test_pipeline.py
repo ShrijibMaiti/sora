@@ -135,3 +135,34 @@ def test_pipeline_run_once_and_health(monkeypatch):
     forecast._cache.clear()
     monkeypatch.setattr(openmeteo, "fetch_points", lambda *a, **k: (_ for _ in ()).throw(httpx.ConnectError("down")))
     assert pipeline.run_once() is False  # loop then retries in RETRY_S, not next hour
+
+
+def test_coarse_fetch_interpolates_and_refresh_is_only_what_is_used(monkeypatch):
+    """The forecast fetches a FETCH_N × FETCH_N grid (Open-Meteo's free quota is per IP) and interpolates; the hourly
+    loop refreshes ALWAYS_FRESH plus cities asked for recently; health needs only ALWAYS_FRESH."""
+    from datetime import datetime, timedelta, timezone
+    import numpy as np
+    import pandas as pd
+    from sora import config, pipeline
+    from sora.data import openmeteo
+    from sora.field import forecast
+    seen = []
+
+    def fetch(lats, lons, past_days, forecast_days):
+        seen.append(len(lats))
+        t = pd.date_range("2026-11-29", periods=3, freq="h", tz="UTC")
+        lin = 100 * np.asarray(lats) + 10 * np.asarray(lons)                         # a linear field
+        return t, {"pm2_5": np.tile(lin, (3, 1)), "wind_direction_10m": np.tile(np.where(np.asarray(lons) < 77.1, 350.0, 10.0), (3, 1))}
+    monkeypatch.setattr(openmeteo, "fetch_points", fetch)
+    lats, lons = np.linspace(28.4, 28.88, 12), np.linspace(76.84, 77.35, 12)
+    _, d = forecast.fetch_grid(lats, lons, 0, 1)
+    LA, LO = np.meshgrid(lats, lons, indexing="ij")
+    assert seen == [config.FETCH_N ** 2] and np.allclose(d["pm2_5"][0], (100 * LA + 10 * LO).ravel())   # exact for linear
+    wd = d["wind_direction_10m"][0]
+    assert ((wd > 340) | (wd < 20)).all()                                           # 350° and 10° average near north, not 180°
+    now = datetime.now(timezone.utc)
+    forecast.asked.clear()
+    assert pipeline.wanted(now) == ["delhi"]
+    forecast.asked["mumbai"] = now - timedelta(hours=2)
+    forecast.asked["chennai"] = now - timedelta(hours=9)
+    assert pipeline.wanted(now) == ["delhi", "mumbai"]

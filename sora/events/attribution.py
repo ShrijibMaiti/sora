@@ -123,7 +123,7 @@ def for_city(city: str, now=None) -> list[dict]:
     now = pd.Timestamp(now or pd.Timestamp.now(tz="UTC")).floor("h")
     with _lock:
         hit = _cache.get(city)
-        if hit and time.time() - hit[0] < 3600:
+        if hit and time.time() - hit[0] < 3 * 3600:  # 90 points of weather: keep the Open-Meteo quota for the forecast
             return hit[1]
     try:
         st = training.stations(city)

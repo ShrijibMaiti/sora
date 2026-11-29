@@ -6,6 +6,7 @@ model exists. One process; with several API workers each runs its own loop (fine
 import logging
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 
 from . import config
 from .field import forecast
@@ -16,12 +17,21 @@ AFTER_HOUR_S = 5
 RETRY_S = 300
 
 
+IN_USE = timedelta(hours=6)
+
+
+def wanted(now: datetime | None = None) -> list[str]:
+    """Cities to refresh this hour: ALWAYS_FRESH, plus live cities someone asked for in the last IN_USE (Open-Meteo's
+    free quota is per IP; the others build on their next request)."""
+    now = now or datetime.now(timezone.utc)
+    return [k for k, c in config.CITIES.items()
+            if c.built and (k in config.ALWAYS_FRESH or now - forecast.asked.get(k, now - 2 * IN_USE) <= IN_USE)]
+
+
 def run_once() -> bool:
-    """Refresh every live city; True when all fields are for the current hour."""
+    """Refresh the wanted cities; True when all their fields are for the current hour."""
     ok = True
-    for key, city in config.CITIES.items():
-        if not city.built:
-            continue
+    for key in wanted():
         try:
             forecast.get(key)
             road_graph.get(key)

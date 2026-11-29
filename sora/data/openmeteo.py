@@ -3,6 +3,8 @@
 shortcut: Open-Meteo serves CAMS global (~0.4°) over India, so the background is smooth at city scale;
 upgrade to CAMS ADS / own WRF-Chem fields in T1 (spec §17.4).
 """
+import time
+
 import httpx
 import numpy as np
 import pandas as pd
@@ -24,7 +26,11 @@ def _fetch(url, lats, lons, variables, past_days, forecast_days):
             "hourly": ",".join(variables), "past_days": past_days, "forecast_days": forecast_days,
             "timezone": "GMT", "wind_speed_unit": "ms",
         }
-        r = httpx.get(url, params=params, timeout=120)
+        for wait in (0, 20, 60):  # the free tier answers 429 when an IP's minute or hour quota is used up
+            time.sleep(wait)
+            r = httpx.get(url, params=params, timeout=120)
+            if r.status_code != 429:
+                break
         r.raise_for_status()
         js = r.json()
         out += js if isinstance(js, list) else [js]

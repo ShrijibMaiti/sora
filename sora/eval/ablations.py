@@ -88,16 +88,16 @@ def effects(full: list[dict], ablated: list[dict]) -> dict:
             "confidence_flipped_share": round(float(np.mean(flips)), 3)}
 
 
-def run(city: str, pairs, pollutants=("pm25", "no2"), mode: str = "car_ac") -> dict:
+def run(city: str, pairs, pollutants=("pm25", "no2"), mode: str = "car_ac", now: datetime | None = None) -> dict:
     """{pollutant: {layer: effects}} for each layer switched off alone."""
     out = {}
     for p in pollutants:
         with off():
-            full = plans(city, pairs, p, mode)
+            full = plans(city, pairs, p, mode, now)
         out[p] = {}
         for layer in LAYERS:
             with off(layer):
-                out[p][layer] = effects(full, plans(city, pairs, p, mode))
+                out[p][layer] = effects(full, plans(city, pairs, p, mode, now))
     return out
 
 

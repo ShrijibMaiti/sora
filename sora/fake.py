@@ -29,9 +29,10 @@ def fake_points(blh=None, rain=None, wind_from=270.0, pm=None, gases=None):
         T = len(times)
         h = np.arange(T, dtype=float)
         base = pm(h) if pm else 80 + 40 * np.sin(h / 24 * 2 * np.pi)
-        p = np.asarray(base, float)[:, None] + np.linspace(0, 20, N)[None, :]
+        n = len(lats)  # however many points were asked for (the forecast asks a coarse grid)
+        p = np.asarray(base, float)[:, None] + np.linspace(0, 20, n)[None, :]
         p[-1, 0] = np.nan  # CAMS tail gap
-        col = lambda v: np.repeat(np.asarray(v, float).reshape(-1, 1) if np.ndim(v) else np.full((T, 1), v), N, 1)
+        col = lambda v: np.repeat(np.asarray(v, float).reshape(-1, 1) if np.ndim(v) else np.full((T, 1), v), n, 1)
         return times, {
             **{v: col(x) for v, x in (gases or {}).items()},
             "pm2_5": p, "wind_speed_10m": col(2.0), "wind_direction_10m": col(wind_from),
