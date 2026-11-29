@@ -6,9 +6,10 @@ import {
 } from '../data/sora';
 import { ApiError, api, onSaved, type DayView } from '../api/client';
 import { clearDevice, disablePush, enablePush, pushOn, saveTripContext, scheduleWake } from '../lib/device';
-import type { ApiEvent, Change, CounterfactualResponse, DayRequest, Example, Field, PlanRequest } from '../api/types';
+import type { AqiDay, ApiEvent, Change, CounterfactualResponse, DayRequest, Example, Field, PlanRequest } from '../api/types';
 import { fieldSeries, planDay0 } from '../lib/field';
-import { HOUR_MS, IST_MS, hourIndex, istHHMM, istTimeOnOrAfter } from '../lib/time';
+import { HOUR_MS, IST_MS, hourIndex, istDayStart, istHHMM, istTimeOnOrAfter } from '../lib/time';
+import { readTwin, reminderLead, routineFor, summary } from '../lib/twin';
 
 export type Tab = 'live' | 'trip' | 'day' | 'what' | 'ins';
 export type Demo = 'none' | 'loading' | 'offline' | 'degraded' | 'unreliable' | 'nofeasible' | 'notbuilt';
@@ -46,7 +47,7 @@ export type State = {
   cities: City[]; reload: number;
   places: Place[]; example: Example | null; // the city's places (GET /api/places) plus places picked from search
   fields: Partial<Record<PollKey, Field | 'unavailable'>>;
-  events: ApiEvent[]; day: DayView | null; whatif: WhatIf[];
+  events: ApiEvent[]; aqi: AqiDay[]; day: DayView | null; whatif: WhatIf[];
   dayStops: DayStop[]; toast: string | null;
   savedAt: string | null;  // offline: the forecast on screen is the copy the service worker saved at this time
   notif: { alerts: boolean; proactive: boolean; push: boolean };
@@ -108,7 +109,7 @@ function initialState(): State {
     sheet: 1, drag: null,
     prefs: { mode: 'car_ac', bld: 'naturally_ventilated', extra: 15 },
     sub: { live: 'overview', trip: 'options', day: 'result' },
-    cities: CITIES, reload: 0, places: PLACES, example: null, fields: {}, events: [], day: null, whatif: [],
+    cities: CITIES, reload: 0, places: PLACES, example: null, fields: {}, events: [], aqi: [], day: null, whatif: [],
     toast: null, savedAt: null,
     notif: { alerts: false, proactive: false, ...readJSON<{ alerts: boolean; proactive: boolean }>('sora.notif'), push: pushOn() },
   };
@@ -118,7 +119,7 @@ function initialState(): State {
 type Reminder = { id: string; at: string; title: string; body: string };
 const readList = <T,>(k: string): T[] => { try { return JSON.parse(store.get(k) || '[]') as T[]; } catch { return []; } };
 function readJSON<T>(k: string): Partial<T> { try { return JSON.parse(store.get(k) || '{}') as Partial<T>; } catch { return {}; } }
-const DEVICE_KEYS = ['sora.reminders', 'sora.notify', 'sora.days', 'sora.notif', 'sora.proactive', 'sora.track', 'sora.recording'];
+const DEVICE_KEYS = ['sora.reminders', 'sora.notify', 'sora.days', 'sora.notif', 'sora.proactive', 'sora.track', 'sora.recording', 'sora.twin', 'sora.routine'];
 export const readDays = () => readList<DayRecord>('sora.days');
 const KEEP_DAYS = 30;
 
@@ -161,8 +162,14 @@ export function planRequest(st: State, F: Field): PlanRequest | { error: 'missin
   return {
     city: st.city, origin: o, dest: d, mode: t.mode, planned_departure: dep, earliest, latest_departure: new Date(depMs + win).toISOString(),
     latest_arrival: latestArrival, max_extra_min: +t.maxExtra, origin_building: t.ob, dest_building: t.db,
-    pollutant: planPollutant(st),
+    pollutant: planPollutant(st), ...tradeOff(),
   };
+}
+
+/** The trade-off the twin learned from the options this person acted on, once there are enough choices. */
+export function tradeOff(): { exposure_pct_per_min?: number } {
+  const tw = readTwin(), s = summary(tw.choices.lp, tw.choices.n);
+  return s.use ? { exposure_pct_per_min: s.kappa } : {};
 }
 
 /** Plan for the pollutant on the map when its forecast is loaded, else PM2.5 (spec §22.5). */
@@ -349,6 +356,32 @@ function useSoraStore() {
       body: `About ${rec.reduction_pct.median}% less exposure than leaving at ${t.dep} (${Math.round((rec.p_better ?? 0) * 100)}% chance it helps).` });
   }, [remind]);
 
+  /** Spec §28.2 for the routine (§27): the trip this person usually makes in the next 24 h (≥ 60% of such days), one
+      suggestion a day when another departure or route is clearly and confidently better. */
+  const routine = useCallback(async (s: State) => {
+    const today = new Date(Date.now() + IST_MS).toISOString().slice(0, 10);
+    if (!s.notif.proactive || store.get('sora.routine') === today) return;
+    const tw = readTwin(), now = Date.now(), lead = reminderLead(tw.loop);
+    const day0 = istDayStart(new Date().toISOString());
+    const next = [0, 1].flatMap((k) => {
+      const date = new Date(day0 + k * 86400e3 + IST_MS).toISOString().slice(0, 10);
+      return routineFor(tw, date).filter((r) => r.p >= 0.6 && r.o && r.d).map((r) => ({ ...r, at: day0 + k * 86400e3 + r.dep * 60e3 }));
+    }).find((r) => r.at > now + 30 * 60e3 && r.at < now + 86400e3);
+    if (!next) return;
+    store.set('sora.routine', today);
+    const dep = new Date(next.at).toISOString(), mode = s.prefs.mode;
+    try {
+      const res = await api.plan({ city: s.city, origin: [next.o![0], next.o![1]], dest: [next.d![0], next.d![1]], mode, planned_departure: dep,
+        earliest: new Date(next.at - 3600e3).toISOString(), latest_departure: new Date(next.at + 3600e3).toISOString(), latest_arrival: null,
+        max_extra_min: s.prefs.extra, origin_building: s.prefs.bld, dest_building: s.prefs.bld, pollutant: 'pm25', ...tradeOff() });
+      const rec = res.options.find((o) => o.id === res.recommended);
+      if (!res.reliable || !rec?.departure_iso || rec.reduction_pct.median < PROACTIVE.rMin || (rec.p_better ?? 0) < PROACTIVE.cMin) return;
+      remind({ id: 'routine' + today.replace(/-/g, ''), at: new Date(Date.parse(rec.departure_iso) - (15 + lead) * 60e3).toISOString(),
+        title: `Leave at ${rec.departure} for your usual trip`,
+        body: `You usually leave around ${istHHMM(dep)}. Leaving at ${rec.departure} is estimated to lower your exposure about ${rec.reduction_pct.median}% (${Math.round((rec.p_better ?? 0) * 100)}% chance it helps).` });
+    } catch { /* outside the planner's area or offline: no suggestion today */ }
+  }, [remind]);
+
   /** Notifications: city alerts and proactive suggestions, both off by default (spec §28). Push is enabled on first use. */
   const setNotif = useCallback(async (p: Partial<State['notif']>) => {
     const next = { ...ref.current.notif, ...p };
@@ -456,7 +489,7 @@ function useSoraStore() {
   useEffect(() => {
     let live = true;
     const city = st.city;
-    set({ booting: true, fields: {}, events: [], res: null, day: null, pt: null, t: 0 });
+    set({ booting: true, fields: {}, events: [], aqi: [], res: null, day: null, pt: null, t: 0 });
     (async () => {
       try {
         /* places can fail on their own (e.g. a city without a place list): keep the current ones then */
@@ -475,6 +508,8 @@ function useSoraStore() {
         runPlan(false);
         loadDay(pm, stops);
         api.events(city).then((ev) => live && set({ events: ev }), () => {});
+        api.aqi(city).then((a) => live && set({ aqi: a.days }), () => {});
+        routine(ref.current);
         POLL.filter((p) => p.k !== 'pm25').forEach((p) => api.field(city, p.k).then(
           (f) => live && set((s) => ({ fields: { ...s.fields, [p.k]: f } })),
           () => live && set((s) => ({ fields: { ...s.fields, [p.k]: 'unavailable' }, poll: s.poll === p.k ? 'pm25' : s.poll })),

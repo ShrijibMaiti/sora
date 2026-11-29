@@ -11,24 +11,27 @@ and day plans that lower your dose, with an honest confidence for each suggestio
 
 ## Status
 
-**Live for Delhi, Kolkata, Mumbai and Chennai.** Everything outside the ML layers is built:
+**Live for Delhi, Kolkata, Mumbai and Chennai; the ML layers are trained and evaluated for Delhi** (the other three
+run on raw CAMS). Everything in the spec is either built or documented as not built with the reason
+(`docs/evaluation_report.md` §9). The full evaluation is in **[`docs/evaluation_report.md`](docs/evaluation_report.md)**.
 
 | Area | What works |
 |---|---|
 | Forecast | Hourly 0–72 h fields for PM2.5, PM10, NO₂, O₃, SO₂ and CO from the CAMS global forecast (Open-Meteo) on a 12×12 grid, rebuilt just after every hour. Where a station-trained correction is beating CAMS, it is applied (see CAMS correction); otherwise raw CAMS with a fixed log-normal band. Labelled degradation **L3** (spec §39: the fallback forecast): no live station assimilation or street-scale downscaling yet. |
 | CAMS correction (ML, T0) | XGBoost per pollutant learns how far CPCB stations are from CAMS from all six CAMS pollutants, the weather, the time and the place (`field/correction.py`, trained in `notebooks/02` on Colab with `field/train_correction.py`). Delhi, trained on CPCB 2022–2025 + OpenAQ 2026, rows weighted by recency, tested on the newest 3 months (Aug 24 – Nov 22, 2026): MAE vs raw CAMS −19% PM2.5, −44% PM10, −33% NO₂, −78% O₃, −24% CO, −60% SO₂, and better than a linear fix and climatology for all six; 90% ranges calibrated on held-out station-hours. A model is applied only if it passed that offline gate **and** beat CAMS at the stations over the last 72 h in the daily live check (`field/live_check.py`, needs `OPENAQ_API_KEY`): on 29 Nov 2026 five did, PM2.5 did not (CAMS was accurate that week), so PM2.5 serves raw CAMS until it wins again. Corrected fields carry their measured error structure for the sampler. Every hour the forecast is also scaled by the network's recent city-wide error (`field/recent_bias.py`: latest OpenAQ readings vs what the served base said, an EWMA fading with lead time); backtested on Aug–Nov 2026 it cut PM2.5 error 5–11% on top of the model (13–20% on raw CAMS) and PM10 9%, did nothing for NO₂/CO (local errors), so it is used only where its backtest passed. Trip and day doses also get a **station layer** at exact points (`field/point_layers.py`): each station's own recent error beyond the network's, spread over 0.25–1 km and fading with lead; backtested at stations 1 h ahead it cut error 28% NO₂, 31% SO₂, 15% CO, 14% PM2.5, 15% PM10 on top of the model, with no harm between stations (O₃ failed and stays off); where the learned station error model did better it replaces the fading average, and screened sensors join the PM2.5 layer (Wave 2, below). A **street layer** (land-use regression on main-road features, `notebooks/03`, `field/lur.py`) was fitted and found no signal at Delhi's 40 stations (CV R² ≈ 0), so it is off. Station readings reach OpenAQ ~4 h late, so live gains are nearer the backtests' 3–6 h figures. |
-| Alerts | Stagnant air (low mixing height + calm wind), rain washout, smoke from upwind fires (forecast + FIRMS), and festival smoke from a calendar (Diwali, Bhogi; `events/calendar.py`, extend yearly). |
+| Alerts | Stagnant air (low mixing height + calm wind), rain washout, smoke from upwind fires (forecast + FIRMS), festival smoke from a calendar (Diwali, Bhogi; `events/calendar.py`, extend yearly), **episodes** when the station network reads well off the forecast as served (`events/episodes.py`, each base's spread measured; isolated faulty stations are kept out of the station layer), and **what drives each forecast day's PM2.5** (local sources, upwind crop burning, air from beyond the region, and how the mixing compares with a typical day; `events/attribution.py`). |
+| India AQI | CPCB NAQI (2014) for the city by IST day from all six forecasts (24 h / highest 8 h averaging, AQI = highest sub-index), with the chance of each category from the joint field samples (`field/aqi.py`, `GET /api/aqi`, shown on Live). |
 | Stations, fires | OpenAQ station status and NASA FIRMS fires on the map when their keys are set. Shown, not assimilated. |
 | Trip planning | Routes on the OSM road network × departure times in your window, dose over a common window (indoors before and after included), 128 shared field samples for every range and "chance it's lower" (spec §23, §24, §31). Options compete on a risk-aware dose (mean + CVaR, §31.2); arrival deadlines must hold on 9 days in 10 given each mode's travel-time spread (§31.3); the full Pareto front, a robustness margin (§31.5–31.6) and a breakdown of where the dose comes from (§22.4) come with every plan. Plans follow the pollutant on the map: NO₂, O₃, SO₂, CO and PM10 use their own near-road, indoor and in-vehicle factors (§22.5). |
 | Exposure model | Indoor air follows the dynamic mass-balance model (§21.3): it lags outdoor air by 25–70 min depending on the building, so short peaks are blunted indoors. Breathing rates by activity (§22.2). |
 | Explanations | Template sentences built only from computed numbers (`assistant/explain.py`): why the recommendation wins, which road matters most, how robust the advice is, arrival confidence. |
 | Metro | Real lines from OpenStreetMap route relations in every city: walk or auto to the station, rides, changes at interchanges, walk or auto at the end (mixed-mode), with a dose for each ride and wait. Typical speeds and waits, not the timetable. |
-| Day planning | Whole-day schedule (07:00–23:00): alternative places and departure shifts within your extra-travel budget, scored on the same risk-aware dose (spec §25). Each leg can use its own mode (car to college, metro home). |
+| Day planning | Whole-day schedule (07:00–23:00): alternative places and departure shifts within your extra-travel budget, scored on the same risk-aware dose (spec §25). Each leg can use its own mode (car to college, metro home). Type your day in words ("home till 8:30, college 9 to 5, gym at 6 for an hour, then home") and a parser fills the stops (`assistant/nl_interface.py`, `POST /api/parse`; no language model, never guesses a place). |
 | What if | Leave later, change mode, change destination / building, stay in during the peak, with the building's lag in the reasoning (spec §26). |
 | Places | Featured places and an example trip and day per city; search over ~2,500 OSM neighbourhoods, stations, destinations and roads, served by Sora's own API. |
-| Web app | Landing page, map app (Live, Trip, Day, What if, Insights), `/styleguide`. Insights shows the days you planned and, if you turn it on, the trips you actually made while Sora was open: stays and moves from GPS, each 10-minute stretch of a move labelled walk / cycle / bus / car or auto / metro or train by a small model that runs in the browser (notebook 04: gradient-boosted trees trained on GeoLife thinned like the phone records, 75.6% accurate on people it never saw, walk-vs-vehicle 90.6% against the old speed rule's 87.8%; Beijing data, so autos and two-wheelers mostly read as cars), with a rough dose per mode; both stay on your device only. WCAG 2.1 AA clean (axe) on every screen, dark and light, desktop and phone. |
+| Web app | Landing page, map app (Live, Trip, Day, What if, Insights), `/styleguide`. Insights shows the days you planned and, if you turn it on, the trips you actually made while Sora was open: stays and moves from GPS, each 10-minute stretch of a move labelled walk / cycle / bus / car or auto / metro or train by a small model that runs in the browser (notebook 04: gradient-boosted trees trained on GeoLife thinned like the phone records, 75.6% accurate on people it never saw, walk-vs-vehicle 90.6% against the old speed rule's 87.8%; Beijing data, so autos and two-wheelers mostly read as cars), with a rough dose per mode; both stay on your device only. A **personal twin** learns from those recordings and from the options you act on, on the device only (`web/src/lib/twin.ts`, mirrored and evaluated in `sora/personal/`): your usual trips by weekday ("tomorrow around 08:30: home → college"), how many minutes you trade for less exposure (then used by the planner), and how late you usually leave (reminders come that much earlier); routine-based suggestions follow the same §28.2 rule. WCAG 2.1 AA clean (axe) on every screen, dark and light, desktop and phone. |
 | Installable + offline | Web app manifest and service worker (`web/public/sw.js`): installable, works offline on the last saved forecast and says so; trip and day planning need a connection. |
-| Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals) and suggestions for your saved trip (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
+| Notifications | Opt-in, in settings: alerts for the city (smoke, stagnant air, festivals, episodes) and suggestions for your saved trip and your usual trips (spec §28.2: ≥15% lower, ≥80% likely, at most one a day), delivered by Web Push even when Sora is closed. Reminder texts and your trip stay on the device; the server keeps only where to push and when (`sora/push.py`). |
 | Ops | One process serves API + app, gzip, security headers (CSP with hashed inline script, no framing), per-IP rate limits, `/api/health`, `/api/metrics` (Prometheus), Docker image. CI runs backend tests, the web build, the Docker build, and the browser smoke and accessibility tests on synthetic data (`SORA_FAKE_DATA=1`). |
 
 **Evaluation (Delhi, notebook 06, `sora/eval/`, report `models/reports/evaluation_delhi.json`).** One task for every model: forecast each station's reading 1–72 h ahead from what is known at issue time (station readings 4 h late), test months Aug 24 – Nov 22, 2026.
@@ -56,7 +59,9 @@ Calibration (test months, at the stations): served 90% map ranges cover 90–93%
 
 Research layer (T1), built and evaluated, not used: a Fourier Neural Operator (`sora/operator/`, notebook 05, no API keys: CAMS + ERA5 on a 9 × 10 grid around Delhi from Open-Meteo, plus a toy physics simulator `sora/sim/toy_mixed_layer.py`). It emulates CAMS's evolution better than persistence at every lead (3 h: 7.7 vs 10.7 µg/m³, 72 h: 20.2 vs 27.6), but moving today's station correction downwind lost to Sora's decaying correction (24 h: 42.4 vs 37.2): CAMS's error over Delhi is a persistent bias, not a passing plume. Scores in `models/delhi/operator.meta.json`.
 
-Placeholders (empty files in the tree below): generative sampler, Geo-FNO, the other simulators (WRF-Chem, PALM, SIRANE), satellite, traffic and campaign data, personal twin, event attribution, NAQI, natural-language interface.
+**Wave 3 (Delhi, notebook 10).** India AQI with category chances; event attribution from the inversion's emissions and the forecast weather (modelled vs observed daily PM2.5 correlate at 0.83 over 2025–26; local sources 51–63% in Oct–Feb, air from beyond the region 74–81% in the monsoon; crop burning certainly understated without daily fire data); episodes and sensor faults (PM2.5: ~3% of test hours in episodes, about one a week; faults 0.01–1.2% of station-hours); the personal twin (on GeoLife's held-out days its routine predictions are right 48% of the time against 2% for repeating yesterday or last week; a learned trade-off predicts the next choice of someone who values time differently from the default better: 57% vs 48%); a typed-plan parser.
+
+Not built, by design or for lack of access, with what stands in (details in `docs/evaluation_report.md` §9): WRF-Chem and PALM-4U ensembles (HPC), SIRANE (closed source; R-LINE and the street GNN instead), satellite NO₂/AOD (accounts), live traffic (provider key), a measurement campaign (instruments; screened OpenAQ sensors instead), a generative residual sampler (no dense truth to train it; parametric + GP sampler, calibrated), Geo-FNO (one regular grid suffices), map matching (not needed for mode-level dose), an LLM language layer (optional per ADR-014; rule-based parser and templates instead).
 
 Shortcuts the answers state in their caveats: fixed microenvironment, near-road, indoor and speed priors instead of
 fitted values and live traffic; one travel-time spread per mode; metro at typical speeds and waits, not the timetable; field uncertainty
@@ -137,17 +142,15 @@ repeats across cities.
 
 ## File tree
 
-`●` = implemented; everything else is a placeholder for later tiers.
+Every file is implemented (●); what the spec has that isn't built is listed in `docs/evaluation_report.md` §9.
 
 ```text
 sora/
 ├── README.md · pyproject.toml · Dockerfile · .dockerignore
 ├── .github/workflows/ci.yml          ● tests, web build, Docker build
-├── docs/                             spec, API contract, original plan, session history
-│
-├── configs/                          placeholders for the ML work (cities live in sora/config.py)
-│   ├── sim/wrfchem_namelist.template · ensemble.yaml                                           §17.4, §34.2  T1
-│   └── experiments/operator.yaml                                                               §35
+├── docs/                             spec, API contract, evaluation report, original plan, session history
+├── notebooks/                        ● 01–10: data, models and evaluations (Colab); see notebooks/README.md
+├── models/                           ● trained models, metas and reports (see models/README.md)
 │
 ├── sora/                             ── backend + ML (Python) ──
 │   ├── config.py                     ● cities, featured places, example trip/day, constants   §3.3
@@ -164,44 +167,42 @@ sora/
 │   │   ├── fires.py                  ● FIRMS active fires                                       §11.3
 │   │   ├── training.py               ● CPCB years, OpenAQ recent months, CAMS/ERA5 history (notebook 01)
 │   │   ├── inventories.py            ● EDGAR v8.1 PM2.5 by sector, regridded (inversion prior)  §11.4
-│   │   ├── buildings.py              ● WorldCover land cover, Open Buildings footprints (LUR retry) §11.6
-│   │   └── satellite.py · traffic.py · campaign.py                                             T1
+│   │   └── buildings.py              ● WorldCover land cover, Open Buildings footprints (LUR retry) §11.6
 │   │
 │   ├── fusion/                       L2                                                        §12.3
 │   │   ├── errors.py                 ● learned station error model (replaces the fading average where better)
-│   │   ├── lowcost_calibration.py    ● low-cost / unverified sensors: calibration, screening, station-layer test
-│   │   └── obs_operators.py
+│   │   └── lowcost_calibration.py    ● low-cost / unverified sensors: calibration, screening, station-layer test
 │   ├── representation/               L3                                                        §13
 │   │   ├── road_graph.py             ● OSM graph as arrays, snapping, scipy shortest paths
 │   │   ├── places.py                 ● place search index (featured + OSM names + roads)
 │   │   ├── street.py                 ● main-road features around any point (LUR)               §15.2
-│   │   ├── transit.py                ● metro network: stations, lines, rides, interchanges     §23.6
-│   │   └── grid.py · mapping.py · static_features.py · wind_edges.py
+│   │   └── transit.py                ● metro network: stations, lines, rides, interchanges     §23.6
 │   │
 │   ├── field/                        T0 field model                                            §43
 │   │   ├── forecast.py               ● 0–72 h fields, six pollutants (CAMS, L3), cache, backoff  §18
 │   │   ├── correction.py · train_correction.py · live_check.py · recent_bias.py  ● CAMS correction + network bias §43
 │   │   ├── point_layers.py · lur.py   ● station layer and street layer for the planner's doses   §15.2
-│   │   └── aqi.py                    NAQI
+│   │   └── aqi.py                    ● India NAQI by day with category chances (/api/aqi)      §18.5
 │   │
 │   ├── physics/                      ● PDE residual, learned closure, PM2.5 ≤ PM10 constraint, emission inversion  §14, §16
 │   ├── operator/                     ● regional FNO (notebook 05) + physics-informed training (notebook 09), off  §17
-│   ├── sim/                          ● R-LINE line sources + scenario ensemble, toy mixed layer; wrfchem · palm · sirane placeholders  §11.8
+│   ├── sim/                          ● R-LINE line sources + scenario ensemble, toy mixed-layer simulator  §11.8
 │   │
 │   ├── uncertainty/                  L6                                                        §19
 │   │   ├── ensemble.py               ● joint field samples: lopsided bands, city + local error with measured memory
 │   │   ├── conformal.py · coverage.py · calibration.py  ● ranges, coverage, CRPS, reliability, ECE
-│   │   ├── gp_sampler.py · sobol.py  ● spatially correlated local errors; Sobol shares of a dose's uncertainty
-│   │   └── generative.py
+│   │   └── gp_sampler.py · sobol.py  ● spatially correlated local errors; Sobol shares of a dose's uncertainty
 │   │
 │   ├── events/                       abnormal episodes                                         §30
 │   │   ├── detect.py                 ● stagnation, rain, upwind-smoke alerts from forecasts
 │   │   ├── calendar.py               ● festival smoke alerts (Diwali, Bhogi dates table)
-│   │   └── attribution.py
+│   │   ├── episodes.py               ● episodes and sensor faults from station innovations     §30.3
+│   │   └── attribution.py            ● what drives each forecast day's PM2.5 (sources, mixing)  §30.4
 │   │
 │   ├── mobility/                     L7                                                        §20
 │   │   ├── travel_time.py            ● travel-time spread by mode, late-arrival risk
-│   │   └── trajectory.py · map_matching.py · stay_points.py · mode_inference.py
+│   │   ├── mode_inference.py         ● travel mode from GPS windows (notebook 04)
+│   │   └── stay_points.py            ● stay points, the phone's rule (GeoLife evaluation)
 │   │
 │   ├── exposure/                     L8                                                        §21–22
 │   │   ├── microenv.py               ● modes, buildings, breathing rates, near-road priors
@@ -219,8 +220,8 @@ sora/
 │   │
 │   ├── assistant/                    L10                                                       §28–29
 │   │   ├── explain.py                ● template explanations and caveats
-│   │   └── nl_interface.py
-│   ├── personal/                     L11 personal twin                                         §27
+│   │   └── nl_interface.py           ● typed day / trip → the planner's form (/api/parse)      §29.5
+│   ├── personal/                     ● routine, trade-off, closed loop (mirrored on the device) §27
 │   ├── baselines/                    ● persistence, climatology, seasonal AR, XGBoost, LSTM     §35
 │   ├── gnn/                          ● station graph network (B4), street-network GNN emulating R-LINE (flux form)
 │   ├── eval/                         ● splits, metrics, benchmark panel, calibration study, ablations  §34–37
@@ -229,18 +230,20 @@ sora/
 │       ├── main.py                   ● app, errors, /health, /metrics, serves web/dist, pipeline + push loops
 │       ├── middleware.py             ● security headers (CSP), rate limits, metrics
 │       ├── schemas.py                ● request models, contract errors
-│       └── routes/field.py · events.py · plan.py (plan, day, what-if) · places.py · push.py   ●
+│       └── routes/field.py (field, aqi) · events.py · plan.py (plan, day, what-if) · places.py (places, search, parse) · push.py   ●
 │
 ├── scripts/
 │   ├── smoke.py                      ● end-to-end browser check: every screen, offline mode
 │   ├── a11y.py                       ● WCAG 2.1 AA audit (axe-core), dark/light, desktop/phone
-│   └── build_city.py · run_simulations.py · train_operator.py · train_street_gnn.py
+│   ├── build_city.py                 ● fetch a city's road graph, places, metro and main roads
+│   └── cpcb_stations.py · openaq_units.py  ● station list and OpenAQ unit factors (data prep)
 │
 ├── tests/                            ● synthetic data (sora/fake.py), no network
 │   ├── conftest.py · test_api.py · test_decision.py · test_pipeline.py · test_places.py · test_dose.py · test_ops.py
 │   ├── test_eval.py · test_uncertainty.py · test_ablations.py   benchmark, calibration, ablations
 │   ├── test_station_error.py · test_sensors.py · test_street.py · test_physics.py   Wave 2
-│   └── test_operator.py; test_{qc,aqi}.py placeholders
+│   ├── test_aqi.py · test_attribution.py · test_personal.py · test_nl.py · test_qc.py   Wave 3
+│   └── test_operator.py · test_correction.py · test_recent_bias.py · test_mode.py · test_training.py
 │
 └── web/                              ── Frontend (Vite + React 18 + TypeScript + Leaflet) ──
     ├── package.json · tsconfig.json · vite.config.ts · index.html · scripts/spa-routes.mjs · scripts/make_icons.py
@@ -258,9 +261,11 @@ sora/
         ├── lib/field.ts · time.ts · layout.ts         field sampling, IST times, layout geometry
         ├── lib/device.ts                              service worker, on-device storage, Web Push
         ├── lib/track.ts · recorder.ts                 on-device trip recording: stays, modes (model), dose (npm test)
+        ├── lib/twin.ts                                personal twin on the device: routine, trade-off, closed loop
+        │                                              (parity with sora/personal via scripts/twin_vectors.json)
         ├── styleguide/Styleguide.tsx                  design system page
         └── components/
             ├── Chrome.tsx · MapView.tsx · MapChrome.tsx · SidePanel.tsx · Overlays.tsx · Icon.tsx
-            ├── Insights.tsx                           planned-day history, recorded trips, suggestions (on device)
-            └── panels/LivePanel.tsx · TripPanel.tsx · DayPanel.tsx · WhatIfPanel.tsx · shared.tsx
+            ├── Insights.tsx                           planned-day history, recorded trips, your routine, suggestions (on device)
+            └── panels/LivePanel.tsx (India AQI, events) · TripPanel.tsx · DayPanel.tsx (type your day) · WhatIfPanel.tsx · shared.tsx
 ```

@@ -131,6 +131,9 @@ def local_params(meta: dict | None, base: str) -> dict | None:
 def learned_state(city: str, p: str, base: str, now: float, served_at, met_at) -> dict | None:
     """The learned station error model's forecast table (fusion/errors.py), or None."""
     s = ((state(city).get("pollutants") or {}).get(p) or {}).get(base) or {}
+    bad = faulty(city, p)
+    if bad and s.get("learned"):
+        s = {**s, "learned": {**s["learned"], "stations": {k: v for k, v in s["learned"]["stations"].items() if k not in bad}}}
     return errors.live_table(city, p, base, s, now, FRESH_H, served_at, met_at)
 
 
@@ -139,6 +142,8 @@ def local_state(city: str, p: str, base: str, meta: dict | None, now: float) -> 
     lp = local_params(meta, base)
     st = ((((state(city).get("pollutants") or {}).get(p) or {}).get(base) or {}).get("stations")) or {}
     st = st if isinstance(st, dict) else {}
+    bad = faulty(city, p)
+    st = {k: v for k, v in st.items() if k not in bad}
     rows = [(v["lat"], v["lon"], v["e"], pd.Timestamp(v["hour"]).timestamp(), not str(k).startswith(SENSOR)) for k, v in st.items()
             if now - pd.Timestamp(v["hour"]).timestamp() <= FRESH_H * 3600]
     if not lp or sum(r[4] for r in rows) < MIN_STATIONS:
@@ -174,9 +179,45 @@ def update(city: str, now: datetime | None = None) -> dict | None:
     table = wide.merge(station_forecasts(st, 1), on=["station_id", "time"])
     old = state(city).get("pollutants", {})
     new = {**old, **update_from(table, models, old, learned)}
+    inn = innovations(table, models, correction.load(city), old)
     _path(city).parent.mkdir(parents=True, exist_ok=True)
-    _path(city).write_text(json.dumps({"updated_at": now.isoformat(), "pollutants": new}, indent=1), encoding="utf-8")
+    _path(city).write_text(json.dumps({"updated_at": now.isoformat(), "pollutants": new, "innovations": inn}, indent=1),
+                           encoding="utf-8")
     return new
+
+
+def innovations(table: pd.DataFrame, models: dict, served: dict, old: dict | None = None) -> dict:
+    """{pollutant: {"times", "episodes", "faults"}}: the reference stations' errors against the forecast as served
+    (base × the network bias known before these readings) in units of its spread, the episodes in them and the
+    stations in a fault run at the newest hour (events/episodes.py)."""
+    from ..events import episodes
+    from ..field.train_correction import km_matrix
+    ref = table[~table.station_id.astype(str).str.startswith(SENSOR)]
+    X = correction.features(ref) if len(ref) else None
+    out = {}
+    for p, (booster, meta) in models.items():
+        if f"obs_{p}" not in ref or X is None:
+            continue
+        cams = ref[f"cams_{p}"].to_numpy(float)
+        base = np.expm1(np.log1p(np.clip(cams, 0, None)) + correction.predict(booster, meta, X)) if p in served else cams
+        b = (((old or {}).get(p) or {}).get("model" if p in served else "cams") or {}).get("b") if params(meta, "model" if p in served else "cams") else None
+        r = pd.DataFrame({"time": ref.time, "station": ref.station_id, "lat": ref.lat, "lon": ref.lon,
+                          "r": np.log1p(ref[f"obs_{p}"]) - np.log1p(base) - (b or 0.0)}).dropna()
+        if r.station.nunique() < episodes.MIN_STATIONS:
+            continue
+        piv = r.pivot_table(index="time", columns="station", values="r").sort_index()
+        coords = r.groupby("station")[["lat", "lon"]].first().loc[piv.columns]
+        Z = episodes.zscores(piv.to_numpy(), episodes.sigma(meta, pollutant=p, base="model" if p in served else "cams"))
+        F = episodes.faults(Z, km_matrix(coords.lat, coords.lon))
+        times = [t.isoformat() for t in piv.index]
+        eps = [{**e, "start": times[e["start"]], "end": times[e["end"] - 1]} for e in episodes.episodes(Z)]
+        out[p] = {"times": times, "episodes": eps, "faults": [str(s) for s in piv.columns[F[-1]]]}
+    return out
+
+
+def faulty(city: str, p: str) -> set:
+    """Stations in a fault run at the newest update (kept out of the station layer)."""
+    return set(((state(city).get("innovations") or {}).get(p) or {}).get("faults") or [])
 
 
 def factors(city: str, p: str, base: str, meta: dict, times, now: datetime) -> np.ndarray | None:

@@ -31,3 +31,12 @@ def field(city: str, pollutant: Pollutant = "pm25"):
     if f is None:
         fail(404, "unavailable", f"There is no {pollutant.upper()} forecast for {c.name} right now.")
     return f
+
+
+@router.get("/aqi")
+def aqi_forecast(city: str):
+    """India NAQI for the city by IST day, with the chance of each category (spec §18.5, field/aqi.py)."""
+    from ...field import aqi
+    city_or_fail(city)
+    days = aqi.forecast(forecast_or_fail(city)["fields"])
+    return {"city": city, "basis": "city mean of the forecast field; CPCB NAQI (2014) breakpoints and averaging", "days": days}

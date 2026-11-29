@@ -106,6 +106,7 @@ Request:
   origin_building: "naturally_ventilated" | "ac_sealed" | "ac_filtered";
   dest_building:   "naturally_ventilated" | "ac_sealed" | "ac_filtered";
   pollutant?: Pollutant;         // what to plan for, default "pm25" (spec §22.5); 404 unavailable if not forecast
+  exposure_pct_per_min?: number; // the person's learned trade-off (on-device twin, spec §27.3): % less exposure one extra minute must buy
 }
 ```
 
@@ -217,13 +218,47 @@ Response: `{ delta_pct: Band; p_better: number; verdict: string; reason: string 
 Abnormal-episode alerts (spec §30).
 
 ```ts
-{ kind: "fire" | "inversion" | "dust" | "festival" | "rain" | "traffic" | "industrial";
+{ kind: "fire" | "inversion" | "dust" | "festival" | "rain" | "traffic" | "industrial" | "episode" | "drivers";
   title: string; body: string; start: ISO; end: ISO | null;
-  severity: "warning" | "info" | "success"; probability: number }[]
+  severity: "warning" | "info" | "success"; probability: number;
+  attribution?: { "local sources": number; "crop burning upwind": number; "air from beyond the region": number;
+                  shallow_layer_factor: number } }[]
 ```
 
 Sources today: `inversion` (forecast mixing height + wind), `rain` (forecast precipitation), `fire` (FIRMS detections
-upwind, needs `FIRMS_MAP_KEY`), `festival` (calendar: Diwali, Bhogi; `sora/events/calendar.py`). Sorted by `start`.
+upwind, needs `FIRMS_MAP_KEY`), `festival` (calendar: Diwali, Bhogi; `sora/events/calendar.py`), `episode` (the station
+network reading well above or below the forecast as served for 3+ hours, `sora/events/episodes.py`; needs
+`OPENAQ_API_KEY`), `drivers` (one per forecast day: shares of PM2.5 from local sources, upwind crop burning and air
+from beyond the region, and the mixing-height factor against a typical day; `sora/events/attribution.py`, `info`).
+Sorted by `start`.
+
+## GET /api/aqi?city={key}
+
+India National AQI (CPCB 2014 breakpoints and averaging) for the city by IST day, from the city mean of every forecast
+field; days with fewer than 16 forecast hours are left out; needs at least three pollutants including PM2.5 or PM10.
+
+```ts
+{ city: string; basis: string;
+  days: { date: string;                       // IST, YYYY-MM-DD
+          aqi: number; category: "Good" | "Satisfactory" | "Moderately polluted" | "Poor" | "Very poor" | "Severe";
+          dominant: Pollutant; sub_index: Partial<Record<Pollutant, number>>;
+          probabilities: Record<category, number>;   // share of joint field samples in each band (sums to 1)
+          hours: number }[] }
+```
+
+## POST /api/parse
+
+A typed day or trip filled into the planner's form (spec §29.5; a rule-based parser, no language model, never plans
+or computes exposure). Request `{ city: string; text: string (1–600 chars); known?: Record<string, string> }` where
+`known` maps the person's own stop names ("home") to place keys. Response:
+
+```ts
+{ kind: "day" | "trip";
+  day: Example["day"];                         // stops in the same shape as GET /api/places' example day
+  trip: { origin: string | null; dest: string | null; dep: "HH:MM" | null; mode: Mode | null } | null;
+  places: WirePlace[];                         // places the stops refer to (register them for display)
+  unresolved: string[] }                       // clauses it couldn't place, returned as typed
+```
 
 ## GET /api/places?city={key}
 

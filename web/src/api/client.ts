@@ -4,8 +4,8 @@ import type { DaySeg, Place, PlanOk, PollKey, TripOption } from '../data/sora';
 import { istHHMM, istMinutes } from '../lib/time';
 import * as mock from './mock';
 import {
-  ApiError, type ApiEvent, type Change, type City, type CounterfactualResponse, type DayRequest, type DayResponse, type Example, type Field,
-  type PlacesResponse, type PlanRequest, type PlanResponse, type Segment, type WireOption, type WirePlace,
+  ApiError, type AqiResponse, type ApiEvent, type Change, type City, type CounterfactualResponse, type DayRequest, type DayResponse, type Example, type Field,
+  type ParseResponse, type PlacesResponse, type PlanRequest, type PlanResponse, type Segment, type WireOption, type WirePlace,
 } from './types';
 
 const mockEnv = import.meta.env.VITE_USE_MOCK;
@@ -44,6 +44,8 @@ const remote = {
   day: (body: DayRequest) => http<DayResponse>('/day', body),
   counterfactual: (body: { plan: PlanRequest; change: Change }) => http<CounterfactualResponse>('/counterfactual', body),
   events: (city: string) => http<ApiEvent[]>(`/events?city=${q(city)}`),
+  aqi: (city: string) => http<AqiResponse>(`/aqi?city=${q(city)}`),
+  parse: (city: string, text: string, known: Record<string, string>) => http<ParseResponse>('/parse', { city, text, known }),
   places: (city: string) => http<PlacesResponse>(`/places?city=${q(city)}`),
   search: (city: string, text: string) => http<WirePlace[]>(`/search?city=${q(city)}&q=${q(text)}`),
 };
@@ -65,6 +67,11 @@ export const api = {
   cities: raw.cities,
   field: raw.field,
   events: raw.events,
+  aqi: raw.aqi,
+  async parse(city: string, text: string, known: Record<string, string>) {
+    const r = await raw.parse(city, text, known);
+    return { ...r, places: r.places.map(place) };
+  },
   counterfactual: raw.counterfactual,
   async places(city: string): Promise<{ places: Place[]; example: Example | null }> {
     const r = await raw.places(city);

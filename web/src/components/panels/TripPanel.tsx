@@ -1,6 +1,7 @@
 import { useEffect, type FormEvent } from 'react';
 import { BUILDINGS, MODES, POLL, ROUTE, pareto, recOf, departed, routeColor, sgn, segs, toMin, hhmm, type BuildingKey, type PlanOk, type TripOption } from '../../data/sora';
-import { placeOf, planPollutant, useSora } from '../../state/store';
+import { placeLL, placeOf, planPollutant, useSora } from '../../state/store';
+import { readTwin, recordChoice, reminderLead, saveTwin } from '../../lib/twin';
 import { istDayStart, istHHMM, istMinutes } from '../../lib/time';
 import { Select } from '../Chrome';
 import { Icon } from '../Icon';
@@ -251,17 +252,25 @@ function TripResult({ res }: { res: PlanOk }) {
   /* the trip ends on an action: a reminder 10 min before the chosen departure (today, or tomorrow if that has passed) */
   /* 10 min before the option's real departure; if that moment has passed (or no date is known), the same time tomorrow */
   const today0 = istDayStart(new Date().toISOString());
-  let at = so.departure_iso ? Date.parse(so.departure_iso) - 10 * 60e3 : today0 + (toMin(so.departure) - 10) * 60e3;
+  const lead = reminderLead(readTwin().loop); // typical lateness learned from past trips (closed loop, spec §27.5)
+  let at = so.departure_iso ? Date.parse(so.departure_iso) - (10 + lead) * 60e3 : today0 + (toMin(so.departure) - 10 - lead) * 60e3;
   while (at < Date.now()) at += 86400e3;
   const tomorrow = at >= today0 + 86400e3;
   const remindAt = () => new Date(at).toISOString();
-  const remindLabel = `Remind me ${tomorrow ? 'tomorrow ' : ''}at ${hhmm(toMin(so.departure) - 10)}`;
+  const remindLabel = `Remind me ${tomorrow ? 'tomorrow ' : ''}at ${hhmm(toMin(so.departure) - 10 - lead)}`;
+  /* acting on an option is a revealed choice (spec §27.3) and a trip to compare with what really happens (§27.5) */
+  const learn = () => {
+    const o = placeLL(st, st.trip.origin), d = placeLL(st, st.trip.dest);
+    const opts: [number, number][] = all.map((x) => (x.id === 'plan' ? [0, 0] : [x.reduction_pct.median, x.extra_min]));
+    const planned = o && d && so.departure_iso ? { dep: Date.parse(so.departure_iso) / 1000, minutes: so.travel_min, o: { lat: o[0], lon: o[1] }, d: { lat: d[0], lon: d[1] } } : undefined;
+    saveTwin(recordChoice(readTwin(), opts, all.indexOf(so), planned));
+  };
   const recId = recOf(res);
   const claim = !isP && recId === so.id ? `${so.label} option: about ${so.reduction_pct.median}% lower estimated dose than your plan.` : isP ? 'Your planned trip.' : `${so.label} option.`;
   return (
     <div className="stack g32">
       {/* the commit action sits right under the answer, above the detail */}
-      <button className="btn-primary" style={{ alignSelf: 'flex-start' }} onClick={() => remind({ at: remindAt(), title: `Leave at ${so.departure}`, body: claim })}>
+      <button className="btn-primary" style={{ alignSelf: 'flex-start' }} onClick={() => { learn(); remind({ at: remindAt(), title: `Leave at ${so.departure}`, body: claim }); }}>
         <Icon name="bell" size={16} />{remindLabel}
       </button>
       <SubTabs label="Trip results" items={[['options', 'Options'], ['why', 'Why'], ['chart', 'Chart']]} value={sub} onPick={(k) => set((s) => ({ sub: { ...s.sub, trip: k } }))} />

@@ -8,7 +8,9 @@ import { Icon } from '../Icon';
 import { Disclaimer, Dl, PanelHeader, SubTabs } from './shared';
 
 const SEV = { warning: 'var(--warning)', info: 'var(--info)', success: 'var(--success)' } as const;
-const ICON: Record<string, string> = { fire: 'flame', inversion: 'cloud-fog', dust: 'wind', festival: 'sparkles', rain: 'cloud-rain', traffic: 'car', industrial: 'triangle-alert' };
+const ICON: Record<string, string> = { fire: 'flame', inversion: 'cloud-fog', dust: 'wind', festival: 'sparkles', rain: 'cloud-rain', traffic: 'car', industrial: 'triangle-alert', drivers: 'chart-column', episode: 'trending-up' };
+const POLL_LABEL: Record<string, string> = Object.fromEntries(POLL.map((p) => [p.k, p.label]));
+const dayLabel = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export function LivePanel() {
   const { st, set } = useSora();
@@ -56,6 +58,7 @@ export function LivePanel() {
             </figure>
             <div className="mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-micro)', color: 'var(--text-tertiary)' }}>{dayTicks(F).map((d) => <span key={d}>{d}</span>)}</div>
           </section>
+          <AqiDays />
           {nextEvent && (
             <button className="row-btn ruled" onClick={() => set((s) => ({ sub: { ...s.sub, live: 'events' } }))}
               style={{ display: 'grid', gridTemplateColumns: '20px minmax(0,1fr) auto', gap: 14, alignItems: 'start', padding: 'var(--space-6) 0 0', color: 'var(--text-primary)' }}>
@@ -158,6 +161,36 @@ function SelectedPoint() {
       ) : (
         <p className="lede"><span style={{ color: 'var(--text-primary)' }}>Outside the covered area.</span> Sora's {city.name} model covers {bs}–{bn}° N, {bw}–{be}° E. Pick a point inside the hex field.</p>
       )}
+    </section>
+  );
+}
+
+/** India NAQI for the coming days (GET /api/aqi): the category, its index and pollutant, and how sure the forecast is. */
+function AqiDays() {
+  const { st } = useSora();
+  if (!st.aqi.length) return null;
+  return (
+    <section aria-label="India AQI forecast" className="sec">
+      <span className="eyebrow">India AQI · city average by day</span>
+      <ul className="stack" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {st.aqi.map((d) => {
+          const k = Math.max(0, AQI.findIndex((a) => a.name === d.category)), c = AQI[k];
+          const p = Math.round(100 * (d.probabilities[d.category] ?? 0));
+          const worse = Math.round(100 * AQI.slice(k + 1).reduce((x, a) => x + (d.probabilities[a.name] ?? 0), 0));
+          return (
+            <li key={d.date} style={{ display: 'grid', gridTemplateColumns: '92px minmax(0,1fr) auto', gap: 16, alignItems: 'center', minHeight: 48, borderBottom: '1px solid var(--border-subtle)' }}>
+              <span style={{ fontSize: 'var(--fs-ui)' }}>{dayLabel(d.date)}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-small)' }}>
+                <span className="sw" style={{ background: c.color }} />{d.category}
+                <span className="mono" style={{ color: 'var(--text-tertiary)' }}>{d.aqi} · {POLL_LABEL[d.dominant] ?? d.dominant}</span>
+              </span>
+              <span className="mono" style={{ fontSize: 'var(--fs-label)', color: 'var(--text-secondary)', textAlign: 'right' }}>
+                {p}% likely{worse > 0 && k < 5 ? ` · ${worse}% worse` : ''}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

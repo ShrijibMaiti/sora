@@ -238,5 +238,9 @@
    },
    "use": true
   }
+ },
+ "innovation_sigma": {
+  "model": 0.228,
+  "cams": 0.2834
  }
 }

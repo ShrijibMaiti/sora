@@ -1,12 +1,12 @@
 /* In-browser mock of the Sora API (docs/api_contract.md), built on the deterministic Delhi model in data/sora.ts.
    Same request/response shapes and errors as the real backend, so switching VITE_USE_MOCK off needs no UI change. */
 import {
-  CITIES, DEMO_EXAMPLE, EVENTS, FIRES, PATHS, PLACES, POLL, STATIONS, coverage, hhmm, inBbox, plan as modelPlan, sample,
+  AQI, CITIES, DEMO_EXAMPLE, EVENTS, aqiIndex, cat, FIRES, PATHS, PLACES, POLL, STATIONS, coverage, hhmm, inBbox, plan as modelPlan, sample,
   type BuildingKey, type LatLng, type MeKey, type ModeKey, type PollKey, type RouteId, type TripOption,
 } from '../data/sora';
 import { HOUR_MS, IST_MS, istDayStart, istHHMM, istMinutes } from '../lib/time';
 import {
-  ApiError, type ApiEvent, type Change, type CounterfactualResponse, type DayRequest, type DayResponse, type Field,
+  ApiError, type AqiResponse, type ApiEvent, type ParseResponse, type Change, type CounterfactualResponse, type DayRequest, type DayResponse, type Field,
   type Place, type PlacesResponse, type PlanRequest, type PlanResponse, type WireOption, type WirePlace,
 } from './types';
 
@@ -306,4 +306,41 @@ export async function events(cityKey: string): Promise<ApiEvent[]> {
   return EVENTS.filter((e) => win[e.k]).map((e) => ({
     kind: e.k, title: e.title, body: e.body, start: win[e.k][0], end: win[e.k][1], severity: e.sev, probability: e.sev === 'warning' ? 0.7 : 0.6,
   }));
+}
+
+/** India NAQI by IST day from the mock PM2.5 field (city mean, PM2.5 dominant); chances from its 90% range. */
+export async function aqi(cityKey: string): Promise<AqiResponse> {
+  const c = CITIES.find((x) => x.key === cityKey);
+  if (!c?.built) return { city: cityKey, basis: 'mock', days: [] };
+  const f = await field(cityKey, 'pm25');
+  const T = f.times.length, mean = (a: number[][][], t: number) => a[t].flat().reduce((x, y) => x + y, 0) / a[t].flat().length;
+  const names = AQI.map((a) => a.name), days: AqiResponse['days'] = [];
+  for (let d = 0; d * 24 + 24 <= T; d++) {
+    const hrs = Array.from({ length: 24 }, (_, i) => d * 24 + i);
+    const m = hrs.reduce((x, t) => x + mean(f.median, t), 0) / 24, lo = hrs.reduce((x, t) => x + mean(f.p05, t), 0) / 24, hi = hrs.reduce((x, t) => x + mean(f.p95, t), 0) / 24;
+    const k = cat(m), kl = cat(lo), kh = cat(hi), p: Record<string, number> = {};
+    p[names[k]] = kl === kh ? 1 : 0.6;
+    if (kl !== k) p[names[kl]] = 0.2;
+    if (kh !== k) p[names[kh]] = (p[names[kh]] ?? 0) + 0.2;
+    const date = new Date(Date.parse(f.times[d * 24]) + 5.5 * 3600e3).toISOString().slice(0, 10);
+    days.push({ date, aqi: aqiIndex(m), category: names[k], dominant: 'pm25', sub_index: { pm25: aqiIndex(m) }, probabilities: p, hours: 24 });
+  }
+  return { city: cityKey, basis: 'mock: PM2.5 only', days };
+}
+
+/** A small stand-in for the backend parser (assistant/nl_interface.py): clauses, HH(:MM) times, place names. */
+export async function parse(cityKey: string, text: string, known: Record<string, string>): Promise<ParseResponse> {
+  await delay(150);
+  const day: ParseResponse['day'] = [], unresolved: string[] = [];
+  for (const clause of text.split(/\s*(?:,|;|\n|\bthen\b)\s*/i).filter(Boolean)) {
+    const low = clause.toLowerCase();
+    const own = Object.entries(known).find(([n]) => low.includes(n.toLowerCase()));
+    const p = own ? PLACES.find((x) => x.k === own[1]) : PLACES.find((x) => low.includes(x.name.toLowerCase()));
+    if (!p) { unresolved.push(clause); continue; }
+    const t = [...low.matchAll(/(\d{1,2})(?::(\d{2}))?/g)].map((m) => `${m[1].padStart(2, '0')}:${m[2] ?? '00'}`);
+    day.push({ name: own ? own[0].replace(/^./, (c) => c.toUpperCase()) : p.name, place: p.k, building: p.building ?? 'naturally_ventilated', activity: 'light',
+      ...(t[0] ? { after: t[0] } : {}), ...(t[1] ? { before: t[1] } : {}) });
+  }
+  void cityKey;
+  return { kind: 'day', day, trip: null, places: [], unresolved };
 }

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ME, MODES, recOf, segs } from '../data/sora';
 import { readDays, useSora } from '../state/store';
 import type { Layout } from '../lib/layout';
 import { eventWhen, sampleField } from '../lib/field';
 import { useModeModel, useRecorder } from '../lib/recorder';
-import { segment, type Piece } from '../lib/track';
+import { metres, segment, type Piece } from '../lib/track';
+import { ingest, readTwin, routineFor, saveTwin, summary, reminderLead } from '../lib/twin';
 import { istDay, istDayStart, istHHMM } from '../lib/time';
 import { Icon } from './Icon';
 import { placeName } from './panels/TripPanel';
@@ -20,6 +21,7 @@ export function Insights({ L }: { L: Layout }) {
   const { st, set, remind } = useSora();
   const [dismissed, setDismissed] = useState<string[]>([]);
   const recorder = useRecorder(); // mounted with the app, so recording continues on other tabs
+  useEffect(() => { if (recorder.fixes.length) saveTwin(ingest(readTwin(), recorder.fixes)); }, [recorder.fixes.length]); // the twin learns from recordings
   if (st.tab !== 'ins') return null;
 
   const days = readDays().filter((r) => r.city === st.city).slice(-7);
@@ -136,6 +138,7 @@ export function Insights({ L }: { L: Layout }) {
           </div>
         )}
         <Recorded rec={recorder} card={card} />
+        <Routine card={card} />
         <section aria-label="Suggestions" className="stack g12">
           <span className="card-title">Suggestions</span>
           {shown.length === 0 && <p style={{ margin: 0, fontSize: 'var(--fs-small)', color: 'var(--text-secondary)' }}>Nothing to suggest right now: no option beats your plans with confidence, and no alerts are out.</p>}
@@ -204,6 +207,51 @@ function Recorded({ rec, card }: { rec: ReturnType<typeof useRecorder>; card: Re
       <p style={{ margin: 0, fontSize: 'var(--fs-micro)', color: 'var(--text-tertiary)' }}>
         Your location stays on this device and is deleted after 48 hours. Browsers pause location when Sora is in the background, so
         gaps aren't counted. The way you travelled is guessed from your speed pattern by a model trained on Beijing GPS trips, so an auto or two-wheeler mostly shows as a car; every stay counts as a naturally ventilated building. Treat the dose as rough.
+      </p>
+    </section>
+  );
+}
+
+/* The personal twin (lib/twin.ts, spec §27): the routine it has learned, the trade-off and the closed loop; on this
+   device only, built from recorded stays and the options you set reminders for. */
+function Routine({ card }: { card: React.CSSProperties }) {
+  const { st } = useSora();
+  const tw = readTwin();
+  const name = (c?: [number, number, number]) => {
+    if (!c) return 'a place';
+    const near = st.places.map((p) => ({ p, d: metres({ lat: c[0], lon: c[1] }, { lat: p.ll[0], lon: p.ll[1] }) })).sort((a, b) => a.d - b.d)[0];
+    return near && near.d <= 400 ? near.p.name : `a place near ${c[0].toFixed(3)}, ${c[1].toFixed(3)}`;
+  };
+  const day0 = istDayStart(new Date().toISOString());
+  const tomorrow = new Date(day0 + 86400e3 + 5.5 * HOUR_MS).toISOString().slice(0, 10);
+  const pred = routineFor(tw, tomorrow);
+  const pref = summary(tw.choices.lp, tw.choices.n), lead = reminderLead(tw.loop);
+  const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const places = tw.centres.length, days = new Set(tw.visits.map((v) => new Date((v.start + 5.5 * 3600) * 1000).toISOString().slice(0, 10))).size;
+  return (
+    <section aria-label="Your routine" className="card" style={card}>
+      <div className="stack" style={{ gap: 4 }}>
+        <span className="card-title">Your routine</span>
+        <span style={{ fontSize: 'var(--fs-label)', color: 'var(--text-secondary)' }}>
+          {days ? `Learned on this device from ${days} recorded day${days > 1 ? 's' : ''} at ${places} place${places > 1 ? 's' : ''}.` : 'Record your trips for a few days and Sora learns your usual week, here on this device.'}
+        </span>
+      </div>
+      {pred.length > 0 ? (
+        <ul className="stack g12" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          {pred.map((r) => (
+            <li key={r.from + '-' + r.to + '-' + r.dep} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-small)' }}>
+              <Icon name="route" size={14} />
+              <span style={{ flex: 1 }}>Tomorrow around {hm(r.dep)}: {name(r.o)} → {name(r.d)}</span>
+              <span className="mono" style={{ fontSize: 'var(--fs-label)', color: 'var(--text-secondary)' }}>{Math.round(r.p * 100)}% of such days</span>
+            </li>
+          ))}
+        </ul>
+      ) : days > 0 && <p style={{ margin: 0, fontSize: 'var(--fs-small)', color: 'var(--text-secondary)' }}>No trip yet happens on most days like tomorrow.</p>}
+      <p style={{ margin: 0, fontSize: 'var(--fs-small)', color: 'var(--text-secondary)' }}>
+        {pref.use
+          ? `From the ${pref.n} options you acted on: you take about 1 extra minute for every ${pref.kappa.toFixed(1)}% less exposure (likely ${pref.lo.toFixed(1)}–${pref.hi.toFixed(1)}%). Trip plans now use that.`
+          : `Sora learns how much time you trade for cleaner air from the options you set reminders for (${pref.n} of 5 so far).`}
+        {lead > 0 ? ` You usually leave about ${Math.round(lead)} min after the planned time, so reminders now come that much earlier.` : ''}
       </p>
     </section>
   );

@@ -70,9 +70,30 @@ def _prob(start_h):
 
 def for_city(key: str, built: dict, center) -> list[dict]:
     """Every alert for a city from one forecast build (GET /api/events and push alerts use this)."""
-    from . import calendar
+    from . import attribution, calendar
     found = from_forecast(built["met"], built["field"]["fires"], center) + calendar.upcoming(key, built["met"]["times"])
+    found += live_episodes(key) + attribution.as_events(attribution.for_city(key))
     return sorted(found, key=lambda e: e["start"])
+
+
+NAMES = {"pm25": "PM2.5", "pm10": "PM10", "no2": "NO₂", "o3": "O₃", "co": "CO", "so2": "SO₂"}
+
+
+def live_episodes(key: str, fresh_h: float = 6) -> list[dict]:
+    """Episodes the stations show right now (field/recent_bias.py keeps the innovations; events/episodes.py)."""
+    import pandas as pd
+    from ..field import recent_bias
+    from . import episodes
+    inn = recent_bias.state(key).get("innovations") or {}
+    now = pd.Timestamp.now(tz="UTC")
+    out = []
+    for p, v in inn.items():
+        for e in v.get("episodes") or []:
+            if now - pd.Timestamp(e["end"]) <= pd.Timedelta(hours=fresh_h):
+                times = v["times"]
+                i, j = times.index(e["start"]), times.index(e["end"]) + 1
+                out += episodes.as_events([{**e, "start": i, "end": j}], times, NAMES.get(p, p))
+    return out
 
 
 def from_forecast(met: dict, fires=(), center=None) -> list[dict]:

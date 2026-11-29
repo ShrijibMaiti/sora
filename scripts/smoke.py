@@ -51,6 +51,20 @@ with sync_playwright() as p:
             SHOTS.mkdir(parents=True, exist_ok=True)
             pg.screenshot(path=str(SHOTS / f"{tab.replace(' ', '').lower()}.png"))
 
+    # Wave 3: the India AQI card on Live, and a typed day filling the Day planner's stops
+    pg.get_by_role("button", name="Live").first.click()
+    pg.wait_for_timeout(1500)
+    aqi = pg.get_by_role("region", name="India AQI forecast")
+    check(aqi.count() == 1 and "likely" in aqi.inner_text(), "live: India AQI by day with the chance of each category")
+    pg.get_by_role("button", name="Day").first.click()
+    pg.wait_for_timeout(1000)
+    if pg.get_by_role("button", name="Schedule").count():
+        pg.get_by_role("button", name="Schedule").first.click()
+    pg.get_by_placeholder("home till 8:30, college 9 to 5, gym at 6 for an hour, then home").fill("Lajpat Nagar till 8:30, IIT Delhi 9 to 5, then Lajpat Nagar")
+    pg.get_by_role("button", name="Fill the stops").click()
+    pg.wait_for_timeout(2000)
+    check("Filled 3 stops" in pg.inner_text("body"), "day: a typed day fills the stops")
+
     # installable app: service worker in control, then offline the app opens on the saved forecast and says so
     check(pg.evaluate("fetch('/manifest.webmanifest').then(r => r.ok)"), "web app manifest is served")
     pg.evaluate("navigator.serviceWorker.ready")
@@ -89,10 +103,25 @@ with sync_playwright() as p:
     rec = rp.get_by_role("region", name="Recorded today").inner_text()
     ride = next((k for k in ("Car or auto", "Bus", "Metro or train", "Cycled", "Rode") if k in rec), None)
     check("µg" in rec and rec.count("Stayed") == 2 and ride is not None, f"recording: a seeded hour shows two stays, a ride ({ride}) and a dose")
+    # the personal twin: four past weeks of the same weekday as tomorrow, home → IIT Delhi at 08:30, show as tomorrow's routine
+    rp.evaluate("""() => {
+      const IST = 5.5 * 3600, now = Date.now() / 1000, day0 = now + IST - ((now + IST) % 86400) - IST, visits = [];
+      for (let w = 1; w <= 4; w++) {
+        const d = day0 + 86400 - w * 7 * 86400;
+        visits.push({ start: d, end: d + 8.5 * 3600, lat: 28.5677, lon: 77.2433, place: 0 });
+        visits.push({ start: d + 9 * 3600, end: d + 17 * 3600, lat: 28.545, lon: 77.1926, place: 1 });
+        visits.push({ start: d + 17.5 * 3600, end: d + 23 * 3600, lat: 28.5677, lon: 77.2433, place: 0 });
+      }
+      localStorage.setItem('sora.twin', JSON.stringify({ centres: [[28.5677, 77.2433, 1], [28.545, 77.1926, 1]], visits, lastFix: now, planned: [], loop: null }));
+    }""")
+    rp.reload()
+    rp.wait_for_load_state("networkidle", timeout=60000)
+    routine = rp.get_by_role("region", name="Your routine").inner_text()
+    check("Tomorrow around 08:30" in routine and "IIT Delhi" in routine, "insights: the twin shows tomorrow's usual trip")
     ctx.close()
     b.close()
 
-for name in ("cities", "places", "field", "events", "plan", "day", "counterfactual"):
+for name in ("cities", "places", "field", "events", "aqi", "parse", "plan", "day", "counterfactual"):
     got = [s for m, n, s in calls if n == name and not (name == "field" and s == 404)]  # other pollutants: 404 unavailable
     check(bool(got) and all(s == 200 for s in got), f"/api/{name}: {sorted(set(got)) or 'not called'}")
 check(not [x for x in problems if x.startswith("page error")], "no page errors")

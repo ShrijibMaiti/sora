@@ -1,0 +1,779 @@
+{
+ "routine": {
+  "p \u2265 0.5 (suggestions use 0.6)": {
+   "people": 29,
+   "routine model": {
+    "precision": 0.477,
+    "recall": 0.015,
+    "f1": 0.029,
+    "departure_mae_min": 26.9,
+    "matched_trips": 21
+   },
+   "last active day": {
+    "precision": 0.018,
+    "recall": 0.018,
+    "f1": 0.018,
+    "departure_mae_min": 31.4,
+    "matched_trips": 25
+   },
+   "last same weekday": {
+    "precision": 0.021,
+    "recall": 0.021,
+    "f1": 0.021,
+    "departure_mae_min": 21.5,
+    "matched_trips": 30
+   }
+  },
+  "p \u2265 0.3": {
+   "people": 29,
+   "routine model": {
+    "precision": 0.135,
+    "recall": 0.022,
+    "f1": 0.038,
+    "departure_mae_min": 25.8,
+    "matched_trips": 31
+   },
+   "last active day": {
+    "precision": 0.018,
+    "recall": 0.018,
+    "f1": 0.018,
+    "departure_mae_min": 31.4,
+    "matched_trips": 25
+   },
+   "last same weekday": {
+    "precision": 0.021,
+    "recall": 0.021,
+    "f1": 0.021,
+    "departure_mae_min": 21.5,
+    "matched_trips": 30
+   }
+  }
+ },
+ "preferences": {
+  "0.2": {
+   "5": {
+    "median_abs_log_error": 0.839,
+    "next_choice_hit_learned": 0.736,
+    "next_choice_hit_default": 0.733
+   },
+   "10": {
+    "median_abs_log_error": 0.763,
+    "next_choice_hit_learned": 0.744,
+    "next_choice_hit_default": 0.737
+   },
+   "20": {
+    "median_abs_log_error": 0.534,
+    "next_choice_hit_learned": 0.754,
+    "next_choice_hit_default": 0.739
+   },
+   "40": {
+    "median_abs_log_error": 0.378,
+    "next_choice_hit_learned": 0.771,
+    "next_choice_hit_default": 0.752
+   }
+  },
+  "0.67": {
+   "5": {
+    "median_abs_log_error": 0.293,
+    "next_choice_hit_learned": 0.698,
+    "next_choice_hit_default": 0.71
+   },
+   "10": {
+    "median_abs_log_error": 0.345,
+    "next_choice_hit_learned": 0.685,
+    "next_choice_hit_default": 0.701
+   },
+   "20": {
+    "median_abs_log_error": 0.293,
+    "next_choice_hit_learned": 0.711,
+    "next_choice_hit_default": 0.719
+   },
+   "40": {
+    "median_abs_log_error": 0.245,
+    "next_choice_hit_learned": 0.724,
+    "next_choice_hit_default": 0.721
+   }
+  },
+  "2.0": {
+   "5": {
+    "median_abs_log_error": 0.461,
+    "next_choice_hit_learned": 0.533,
+    "next_choice_hit_default": 0.471
+   },
+   "10": {
+    "median_abs_log_error": 0.149,
+    "next_choice_hit_learned": 0.545,
+    "next_choice_hit_default": 0.448
+   },
+   "20": {
+    "median_abs_log_error": 0.082,
+    "next_choice_hit_learned": 0.56,
+    "next_choice_hit_default": 0.467
+   },
+   "40": {
+    "median_abs_log_error": 0.082,
+    "next_choice_hit_learned": 0.572,
+    "next_choice_hit_default": 0.48
+   }
+  }
+ },
+ "attribution": {
+  "by_month": [
+   {
+    "month": "2025-01",
+    "local sources": 0.535,
+    "crop burning upwind": 0.054,
+    "air from beyond the region": 0.41,
+    "factor": 1.311,
+    "modelled": 146.848,
+    "observed": 162.461
+   },
+   {
+    "month": "2025-02",
+    "local sources": 0.468,
+    "crop burning upwind": 0.048,
+    "air from beyond the region": 0.484,
+    "factor": 1.02,
+    "modelled": 127.568,
+    "observed": 97.635
+   },
+   {
+    "month": "2025-03",
+    "local sources": 0.434,
+    "crop burning upwind": 0.021,
+    "air from beyond the region": 0.545,
+    "factor": 1.795,
+    "modelled": 75.432,
+    "observed": 70.257
+   },
+   {
+    "month": "2025-04",
+    "local sources": 0.406,
+    "crop burning upwind": 0.014,
+    "air from beyond the region": 0.581,
+    "factor": 1.491,
+    "modelled": 69.2,
+    "observed": 76.646
+   },
+   {
+    "month": "2025-05",
+    "local sources": 0.358,
+    "crop burning upwind": 0.013,
+    "air from beyond the region": 0.629,
+    "factor": 1.245,
+    "modelled": 64.261,
+    "observed": 66.723
+   },
+   {
+    "month": "2025-06",
+    "local sources": 0.18,
+    "crop burning upwind": 0.023,
+    "air from beyond the region": 0.797,
+    "factor": 1.106,
+    "modelled": 36.903,
+    "observed": 48.77
+   },
+   {
+    "month": "2025-07",
+    "local sources": 0.206,
+    "crop burning upwind": 0.023,
+    "air from beyond the region": 0.77,
+    "factor": 1.313,
+    "modelled": 38.445,
+    "observed": 29.279
+   },
+   {
+    "month": "2025-08",
+    "local sources": 0.193,
+    "crop burning upwind": 0.024,
+    "air from beyond the region": 0.783,
+    "factor": 1.245,
+    "modelled": 37.674,
+    "observed": 32.632
+   },
+   {
+    "month": "2025-09",
+    "local sources": 0.234,
+    "crop burning upwind": 0.027,
+    "air from beyond the region": 0.739,
+    "factor": 1.608,
+    "modelled": 40.177,
+    "observed": 35.283
+   },
+   {
+    "month": "2025-10",
+    "local sources": 0.573,
+    "crop burning upwind": 0.025,
+    "air from beyond the region": 0.403,
+    "factor": 1.141,
+    "modelled": 153.697,
+    "observed": 106.355
+   },
+   {
+    "month": "2025-11",
+    "local sources": 0.603,
+    "crop burning upwind": 0.031,
+    "air from beyond the region": 0.367,
+    "factor": 1.369,
+    "modelled": 169.373,
+    "observed": 215.488
+   },
+   {
+    "month": "2025-12",
+    "local sources": 0.569,
+    "crop burning upwind": 0.058,
+    "air from beyond the region": 0.373,
+    "factor": 1.476,
+    "modelled": 162.355,
+    "observed": 213.033
+   },
+   {
+    "month": "2026-01",
+    "local sources": 0.518,
+    "crop burning upwind": 0.054,
+    "air from beyond the region": 0.429,
+    "factor": 1.202,
+    "modelled": 141.248,
+    "observed": 138.998
+   },
+   {
+    "month": "2026-02",
+    "local sources": 0.555,
+    "crop burning upwind": 0.044,
+    "air from beyond the region": 0.401,
+    "factor": 1.292,
+    "modelled": 146.007,
+    "observed": 101.96
+   },
+   {
+    "month": "2026-03",
+    "local sources": 0.454,
+    "crop burning upwind": 0.02,
+    "air from beyond the region": 0.526,
+    "factor": 1.865,
+    "modelled": 76.845,
+    "observed": 75.962
+   },
+   {
+    "month": "2026-04",
+    "local sources": 0.384,
+    "crop burning upwind": 0.014,
+    "air from beyond the region": 0.602,
+    "factor": 1.402,
+    "modelled": 66.29,
+    "observed": 68.437
+   },
+   {
+    "month": "2026-05",
+    "local sources": 0.296,
+    "crop burning upwind": 0.012,
+    "air from beyond the region": 0.692,
+    "factor": 0.955,
+    "modelled": 56.887,
+    "observed": 51.922
+   },
+   {
+    "month": "2026-06",
+    "local sources": 0.205,
+    "crop burning upwind": 0.02,
+    "air from beyond the region": 0.774,
+    "factor": 1.258,
+    "modelled": 38.06,
+    "observed": 44.256
+   },
+   {
+    "month": "2026-07",
+    "local sources": 0.171,
+    "crop burning upwind": 0.02,
+    "air from beyond the region": 0.809,
+    "factor": 1.11,
+    "modelled": 36.455,
+    "observed": 39.94
+   },
+   {
+    "month": "2026-08",
+    "local sources": 0.215,
+    "crop burning upwind": 0.021,
+    "air from beyond the region": 0.764,
+    "factor": 1.419,
+    "modelled": 38.523,
+    "observed": 38.57
+   },
+   {
+    "month": "2026-09",
+    "local sources": 0.225,
+    "crop burning upwind": 0.029,
+    "air from beyond the region": 0.746,
+    "factor": 1.466,
+    "modelled": 39.873,
+    "observed": 38.164
+   },
+   {
+    "month": "2026-10",
+    "local sources": 0.511,
+    "crop burning upwind": 0.026,
+    "air from beyond the region": 0.463,
+    "factor": 0.955,
+    "modelled": 134.935,
+    "observed": 73.397
+   },
+   {
+    "month": "2026-11",
+    "local sources": 0.626,
+    "crop burning upwind": 0.03,
+    "air from beyond the region": 0.344,
+    "factor": 1.433,
+    "modelled": 175.9,
+    "observed": 177.413
+   }
+  ],
+  "corr_modelled_observed_daily": 0.829,
+  "corr_factor_observed_daily": 0.221,
+  "top_crop_days": [
+   {
+    "date": "2025-01-04",
+    "crop burning upwind": "0.077",
+    "observed": "246.93774251497007"
+   },
+   {
+    "date": "2026-01-13",
+    "crop burning upwind": "0.075",
+    "observed": "nan"
+   },
+   {
+    "date": "2025-01-20",
+    "crop burning upwind": "0.073",
+    "observed": "141.57511750986725"
+   },
+   {
+    "date": "2025-12-19",
+    "crop burning upwind": "0.073",
+    "observed": "214.73037114845937"
+   },
+   {
+    "date": "2026-01-17",
+    "crop burning upwind": "0.071",
+    "observed": "nan"
+   }
+  ]
+ },
+ "episodes": {
+  "pm25, model": {
+   "sigma": 0.5167,
+   "test_hours": 2183,
+   "episodes": 14,
+   "episode_hours_share": 0.0289,
+   "above": 2,
+   "below": 12,
+   "diwali_2026_flagged": false,
+   "longest": [
+    {
+     "start_ist": "2026-10-11 18:30:00",
+     "hours": 11,
+     "sign": -1,
+     "median_z": -1.95,
+     "share": 0.98
+    },
+    {
+     "start_ist": "2026-11-15 11:30:00",
+     "hours": 11,
+     "sign": -1,
+     "median_z": -2.09,
+     "share": 0.95
+    },
+    {
+     "start_ist": "2026-09-26 20:30:00",
+     "hours": 6,
+     "sign": -1,
+     "median_z": -2.04,
+     "share": 0.94
+    },
+    {
+     "start_ist": "2026-10-15 11:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -2.02,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-10-29 08:30:00",
+     "hours": 4,
+     "sign": 1,
+     "median_z": 2.25,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-08-24 12:30:00",
+     "hours": 3,
+     "sign": -1,
+     "median_z": -1.83,
+     "share": 1.0
+    }
+   ],
+   "fault_station_hours_share": 0.0017,
+   "stations_ever_faulty": 5
+  },
+  "pm25, cams": {
+   "sigma": 0.652,
+   "test_hours": 2183,
+   "episodes": 10,
+   "episode_hours_share": 0.0202,
+   "above": 3,
+   "below": 7,
+   "diwali_2026_flagged": false,
+   "longest": [
+    {
+     "start_ist": "2026-11-15 10:30:00",
+     "hours": 7,
+     "sign": -1,
+     "median_z": -2.12,
+     "share": 0.99
+    },
+    {
+     "start_ist": "2026-09-03 05:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 2.22,
+     "share": 0.94
+    },
+    {
+     "start_ist": "2026-10-15 10:30:00",
+     "hours": 6,
+     "sign": -1,
+     "median_z": -2.11,
+     "share": 0.99
+    },
+    {
+     "start_ist": "2026-11-16 03:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 1.74,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-08-29 02:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -1.9,
+     "share": 0.91
+    },
+    {
+     "start_ist": "2026-08-30 05:30:00",
+     "hours": 3,
+     "sign": -1,
+     "median_z": -1.69,
+     "share": 0.91
+    }
+   ],
+   "fault_station_hours_share": 0.0006,
+   "stations_ever_faulty": 2
+  },
+  "pm10, model": {
+   "sigma": 0.4949,
+   "test_hours": 2183,
+   "episodes": 12,
+   "episode_hours_share": 0.0206,
+   "above": 3,
+   "below": 9,
+   "diwali_2026_flagged": false,
+   "longest": [
+    {
+     "start_ist": "2026-10-15 20:30:00",
+     "hours": 5,
+     "sign": -1,
+     "median_z": -1.68,
+     "share": 0.99
+    },
+    {
+     "start_ist": "2026-11-15 12:30:00",
+     "hours": 5,
+     "sign": -1,
+     "median_z": -2.04,
+     "share": 0.91
+    },
+    {
+     "start_ist": "2026-08-24 12:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -2.37,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-09-26 20:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -1.94,
+     "share": 0.93
+    },
+    {
+     "start_ist": "2026-09-27 01:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -2.14,
+     "share": 0.98
+    },
+    {
+     "start_ist": "2026-10-15 11:30:00",
+     "hours": 4,
+     "sign": -1,
+     "median_z": -1.97,
+     "share": 0.87
+    }
+   ],
+   "fault_station_hours_share": 0.0004,
+   "stations_ever_faulty": 3
+  },
+  "pm10, cams": {
+   "sigma": 0.7854,
+   "test_hours": 2183,
+   "episodes": 8,
+   "episode_hours_share": 0.0183,
+   "above": 2,
+   "below": 6,
+   "diwali_2026_flagged": false,
+   "longest": [
+    {
+     "start_ist": "2026-09-24 22:30:00",
+     "hours": 9,
+     "sign": -1,
+     "median_z": -1.96,
+     "share": 0.99
+    },
+    {
+     "start_ist": "2026-08-28 22:30:00",
+     "hours": 8,
+     "sign": -1,
+     "median_z": -2.13,
+     "share": 0.96
+    },
+    {
+     "start_ist": "2026-08-30 05:30:00",
+     "hours": 6,
+     "sign": -1,
+     "median_z": -1.87,
+     "share": 0.94
+    },
+    {
+     "start_ist": "2026-09-03 05:30:00",
+     "hours": 5,
+     "sign": 1,
+     "median_z": 2.43,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-08-31 05:30:00",
+     "hours": 3,
+     "sign": -1,
+     "median_z": -1.93,
+     "share": 0.98
+    },
+    {
+     "start_ist": "2026-09-27 09:30:00",
+     "hours": 3,
+     "sign": 1,
+     "median_z": 1.83,
+     "share": 1.0
+    }
+   ],
+   "fault_station_hours_share": 0.0001,
+   "stations_ever_faulty": 1
+  },
+  "no2, model": {
+   "sigma": 0.6751,
+   "test_hours": 2183,
+   "episodes": 0,
+   "episode_hours_share": 0.0,
+   "above": 0,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [],
+   "fault_station_hours_share": 0.0018,
+   "stations_ever_faulty": 6
+  },
+  "no2, cams": {
+   "sigma": 1.0,
+   "test_hours": 2183,
+   "episodes": 0,
+   "episode_hours_share": 0.0,
+   "above": 0,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [],
+   "fault_station_hours_share": 0.0001,
+   "stations_ever_faulty": 2
+  },
+  "o3, model": {
+   "sigma": 0.8824,
+   "test_hours": 2183,
+   "episodes": 0,
+   "episode_hours_share": 0.0,
+   "above": 0,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [],
+   "fault_station_hours_share": 0.0008,
+   "stations_ever_faulty": 2
+  },
+  "o3, cams": {
+   "sigma": 0.9679,
+   "test_hours": 2183,
+   "episodes": 17,
+   "episode_hours_share": 0.0408,
+   "above": 15,
+   "below": 2,
+   "diwali_2026_flagged": true,
+   "longest": [
+    {
+     "start_ist": "2026-11-12 21:30:00",
+     "hours": 11,
+     "sign": 1,
+     "median_z": 2.24,
+     "share": 0.97
+    },
+    {
+     "start_ist": "2026-11-21 20:30:00",
+     "hours": 11,
+     "sign": 1,
+     "median_z": 1.82,
+     "share": 0.88
+    },
+    {
+     "start_ist": "2026-09-06 23:30:00",
+     "hours": 7,
+     "sign": 1,
+     "median_z": 2.18,
+     "share": 1.0
+    },
+    {
+     "start_ist": "2026-08-31 20:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 2.11,
+     "share": 0.97
+    },
+    {
+     "start_ist": "2026-10-04 00:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 1.9,
+     "share": 0.94
+    },
+    {
+     "start_ist": "2026-10-28 20:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 1.95,
+     "share": 0.92
+    }
+   ],
+   "fault_station_hours_share": 0.0,
+   "stations_ever_faulty": 0
+  },
+  "co, model": {
+   "sigma": 0.228,
+   "test_hours": 2183,
+   "episodes": 2,
+   "episode_hours_share": 0.0055,
+   "above": 2,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [
+    {
+     "start_ist": "2026-10-13 21:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 1.7,
+     "share": 0.87
+    },
+    {
+     "start_ist": "2026-11-14 23:30:00",
+     "hours": 6,
+     "sign": 1,
+     "median_z": 1.91,
+     "share": 0.86
+    }
+   ],
+   "fault_station_hours_share": 0.0121,
+   "stations_ever_faulty": 13
+  },
+  "co, cams": {
+   "sigma": 0.2834,
+   "test_hours": 2183,
+   "episodes": 16,
+   "episode_hours_share": 0.0577,
+   "above": 16,
+   "below": 0,
+   "diwali_2026_flagged": true,
+   "longest": [
+    {
+     "start_ist": "2026-11-01 19:30:00",
+     "hours": 12,
+     "sign": 1,
+     "median_z": 2.24,
+     "share": 0.92
+    },
+    {
+     "start_ist": "2026-11-05 18:30:00",
+     "hours": 12,
+     "sign": 1,
+     "median_z": 2.01,
+     "share": 0.92
+    },
+    {
+     "start_ist": "2026-11-06 18:30:00",
+     "hours": 12,
+     "sign": 1,
+     "median_z": 1.78,
+     "share": 0.96
+    },
+    {
+     "start_ist": "2026-11-02 18:30:00",
+     "hours": 11,
+     "sign": 1,
+     "median_z": 2.34,
+     "share": 0.89
+    },
+    {
+     "start_ist": "2026-11-08 19:30:00",
+     "hours": 11,
+     "sign": 1,
+     "median_z": 2.02,
+     "share": 0.93
+    },
+    {
+     "start_ist": "2026-10-13 18:30:00",
+     "hours": 10,
+     "sign": 1,
+     "median_z": 1.95,
+     "share": 0.91
+    }
+   ],
+   "fault_station_hours_share": 0.0089,
+   "stations_ever_faulty": 13
+  },
+  "so2, model": {
+   "sigma": 0.543,
+   "test_hours": 2183,
+   "episodes": 0,
+   "episode_hours_share": 0.0,
+   "above": 0,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [],
+   "fault_station_hours_share": 0.0058,
+   "stations_ever_faulty": 12
+  },
+  "so2, cams": {
+   "sigma": 0.7739,
+   "test_hours": 2183,
+   "episodes": 0,
+   "episode_hours_share": 0.0,
+   "above": 0,
+   "below": 0,
+   "diwali_2026_flagged": false,
+   "longest": [],
+   "fault_station_hours_share": 0.0014,
+   "stations_ever_faulty": 5
+  }
+ }
+}

@@ -21,6 +21,7 @@ from ..exposure.microenv import ACCESS_VENT, MAIN_ROADS, MODES, POLLUTANT, VENT,
 from ..field import correction, forecast, point_layers
 from ..geo import haversine_m
 from ..mobility.travel_time import LATE_RISK
+from ..personal import preferences
 from ..representation import road_graph, transit
 from ..uncertainty import ensemble, sobol
 from . import confidence, risk, voi
@@ -396,7 +397,9 @@ def plan(req) -> dict:
     b_rk, half = risk.risk(d_base), max(1.0, (late - early) / 2 / 60)
     # knee point with unknown weights (§31.1). The user's window and detour budget already say what is acceptable,
     # so the time terms only break near-ties: using the whole budget must save > 10%, moving across half the window > 5%
-    score = lambda i: rk[i] / b_rk + 0.1 * max(0, extra[i]) / max(1, req.max_extra_min) + 0.05 * abs(trips[i][1].dep - dep0) / 60 / half
+    # a person's own trade-off replaces the 10% when the device has learned it (personal/preferences.py)
+    tw = preferences.time_weight(req.exposure_pct_per_min, req.max_extra_min) if getattr(req, "exposure_pct_per_min", None) else 0.1
+    score = lambda i: rk[i] / b_rk + tw * max(0, extra[i]) / max(1, req.max_extra_min) + 0.05 * abs(trips[i][1].dep - dep0) / 60 / half
     A = min(ok, key=lambda i: rk[i])
     B = min(ok, key=score)
     C = min(ok, key=lambda i: (round(trips[i][1].minutes), abs(trips[i][1].dep - dep0), rk[i]))

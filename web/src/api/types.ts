@@ -23,6 +23,8 @@ export type PlanRequest = {
   planned_departure: ISO; earliest: ISO; latest_departure: ISO; latest_arrival: ISO | null;
   max_extra_min: number; origin_building: BuildingKey; dest_building: BuildingKey;
   pollutant?: PollKey; // what to plan for; PM2.5 when absent
+  /** the person's learned trade-off (on-device twin, spec §27.3): % less exposure an extra minute must buy */
+  exposure_pct_per_min?: number;
 };
 export type WireOption = {
   id: RouteId; label: string; departure: ISO; travel_min: number; distance_km: number;
@@ -76,7 +78,16 @@ export type PlacesResponse = { places: WirePlace[]; example: Example | null };
 export type ApiEvent = {
   kind: string; title: string; body: string; start: ISO; end: ISO | null;
   severity: 'warning' | 'info' | 'success'; probability: number;
+  /** kind "drivers": shares of the day's PM2.5 by source, and how the mixing compares with a typical day */
+  attribution?: Record<string, number>;
 };
+
+/** GET /api/aqi: India NAQI by IST day (city mean), with the chance of each category from the forecast samples. */
+export type AqiDay = {
+  date: string; aqi: number; category: string; dominant: PollKey; sub_index: Partial<Record<PollKey, number>>;
+  probabilities: Record<string, number>; hours: number;
+};
+export type AqiResponse = { city: string; basis: string; days: AqiDay[] };
 
 /** Thrown for any non-2xx response (body `{detail:{code,message,...}}`) and for network failures (status 0). */
 export class ApiError extends Error {
@@ -84,3 +95,9 @@ export class ApiError extends Error {
     super(message);
   }
 }
+
+/** POST /api/parse: a typed day or trip filled into the planner's form (spec §29.5); unplaced phrases come back as-is. */
+export type ParseResponse = {
+  kind: 'day' | 'trip'; day: Example['day']; trip: { origin: string | null; dest: string | null; dep: string | null; mode: ModeKey | null } | null;
+  places: WirePlace[]; unresolved: string[];
+};

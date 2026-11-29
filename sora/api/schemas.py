@@ -39,6 +39,9 @@ class PlanRequest(BaseModel):
     origin_building: Building
     dest_building: Building
     pollutant: Pollutant = "pm25"  # what to plan for (spec §22.5)
+    # the person's learned trade-off (spec §27.3, personal/preferences.py, kept on the device): % less exposure one
+    # extra minute must buy; absent = the planner's default
+    exposure_pct_per_min: float | None = Field(default=None, gt=0, le=10)
 
 
 class Place(BaseModel):

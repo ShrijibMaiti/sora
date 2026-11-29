@@ -119,7 +119,9 @@ def install():
     grids: dict[str, road_graph.RoadGraph] = {}
     config.CACHE = Path(tempfile.gettempdir()) / "sora_fake_cache"
     correction.MODELS = config.CACHE / "no_models"  # trained models are for real CAMS, not the synthetic forecast
-    openmeteo.fetch_points = fake_points()
+    # every pollutant, so the browser tests see the pollutant list and the India AQI card filled
+    openmeteo.fetch_points = fake_points(gases={"pm10": 150.0, "nitrogen_dioxide": 60.0, "ozone": 50.0,
+                                                "sulphur_dioxide": 15.0, "carbon_monoxide": 1200.0})
     road_graph.get = lambda key: grids.setdefault(key, street_grid(key))
     osm.fetch_places = write_places
     osm.fetch_transit = write_transit

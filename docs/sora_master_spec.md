@@ -16,8 +16,8 @@
 | Field | Value |
 |---|---|
 | Project name | **Sora** |
-| Version | 2.1 |
-| Date | 2026-11-21 |
+| Version | 2.2 (status update; design unchanged from 2.1) |
+| Date | 2026-11-29 |
 | Supersedes | v1 "Detailed Research & Competition Planning Document" (53 sections) |
 | Target cities | Delhi, Kolkata, Mumbai, Chennai |
 | Implementation state | **Nothing is implemented yet.** Every component is Planned, Experimental, Research-only or Future. |
@@ -28,7 +28,7 @@ Used in every section heading table, the Feature Matrix and the ADR log.
 
 | Tag | Meaning |
 |---|---|
-| **Existing** | Implemented and tested in the repository. (Currently: none.) |
+| **Existing** | Implemented and tested in the repository (as of v2.2: see the component cards and `docs/evaluation_report.md`). |
 | **Planned** | Committed; in the MVP or Competition Version scope. |
 | **Experimental** | Committed to build, but its inclusion in the final system depends on an experiment/ablation outcome. |
 | **Research-only** | Part of the Research Version; not required for the competition. |
@@ -45,6 +45,11 @@ Scope tiers: **T0 = MVP**, **T1 = Competition Version**, **T2 = Research Version
 5. Record the change in §0.4.
 
 ## 0.4 Changelog
+
+### v2.1 → v2.2
+
+- Status update after the build (Nov 2026, Delhi): component cards now say what exists, what was evaluated and what
+  is switched off and why. Results live in `docs/evaluation_report.md`; nothing in the design was changed.
 
 ### v2.0 → v2.1
 
@@ -815,7 +820,7 @@ QC-flagged observation tensors $\{y_k\}$, their operators $H_k$, error covarianc
 | Output | $y_k, H_k, R_k$, masks, QC flags |
 | Connects to | L4 training loss and real-time assimilation; event detection |
 | Evaluation | Leave-station-out error; satellite-holdout error; calibration of innovations ($y - H(\hat C)$ consistent with $R + HPH^\top$) |
-| Status / Tier | Planned / T0 (stations) → T1 (satellites, low-cost) |
+| Status / Tier | **Existing**: stations (QC, network bias, station layer, learned station error model `fusion/errors.py`), screened low-cost / unverified sensors in the PM2.5 station layer (`fusion/lowcost_calibration.py`). Satellites: not built (accounts) |
 
 ---
 
@@ -967,7 +972,7 @@ $$
 | Output | Street-level concentration (and residual uncertainty) per segment and hour |
 | Connects to | L6 corridor samples → L8 exposure → L9 routing |
 | Evaluation | Mobile-campaign error vs LUR and vs no downscaling (A6); fraction of route decisions that change and whether measurements confirm them |
-| Status / Tier | Planned / T1 (LUR in T0) |
+| Status / Tier | **Existing, off**: LUR (twice: roads; land cover + buildings + R-LINE) and the street GNN emulating R-LINE (`gnn/street_gnn.py`) found no signal at Delhi's stations; the gate keeps them off until campaign data exist |
 
 ---
 
@@ -1043,7 +1048,7 @@ This generalizes v1's $\lambda_d\mathcal L_{data} + \lambda_p\mathcal L_{physics
 | Output | Loss terms, constrained fields, corrected emissions |
 | Connects to | Trains L4; corrected emissions feed forecasting and event attribution |
 | Evaluation | Ablations A2/A4/A5: with vs without each mechanism, especially on the held-out city; physics-residual magnitude on test data |
-| Status / Tier | Planned / T1 (hard + residual), T2 (inversion) |
+| Status / Tier | **Existing**: PM2.5 ≤ PM10 constraint served; PDE residual + closure (`physics/pde.py`, operator 4–12% better than data-only, operator off); emission inversion against stations (`physics/inversion.py`) |
 
 ---
 
@@ -1110,7 +1115,7 @@ Zero-shot super-resolution cannot invent sub-grid physics absent from training d
 | Output | Future field (mean / latent state) at hourly steps |
 | Connects to | L5 forecasting, L6 uncertainty (conditioning), street GNN (background) |
 | Evaluation | Leave-one-city-out error vs GNN baselines (A1–A4); rollout stability to 72 h; resolution transfer; agreement with WRF-Chem on held-out simulations |
-| Status / Tier | **Committed core component (ADR-003)** / T1 (interim CAMS-pretrained + single-city WRF-Chem), T2 (four-city ensembles) |
+| Status / Tier | **Existing, off** (ADR-003): FNO on a CAMS + ERA5 regional grid with a toy simulator for pretraining, physics-informed variant; it lost the decision test (moving the correction downwind) and stays off. WRF-Chem ensembles: not built (HPC) |
 
 ---
 
@@ -1261,7 +1266,7 @@ A Sobol sensitivity analysis attributes exposure variance to each source (met, e
 | Output | $N$ joint field samples (grid + corridors) |
 | Connects to | L8 exposure, L9 decisions, L10 confidence text |
 | Evaluation | Calibration table above; ablation A7 (joint vs marginal vs none) |
-| Status / Tier | Planned / T0 (ensemble + met ensemble), T1 (generative sampler + conformal), T2 (full emission posterior) |
+| Status / Tier | **Existing**: parametric joint sampler (split log-normal, city + local AR(1), GP correlation for NO₂), conformal ranges, calibration at every level, Sobol shares. Generative sampler: not built (no dense truth) |
 
 
 ---
@@ -1313,7 +1318,7 @@ In-vehicle factors come from Indian commuter-exposure studies where available, n
 | Output | $p(x(t), m(t), a(t)\mid\pi)$ |
 | Connects to | L8 exposure, L9 optimization, §27 personalization |
 | Evaluation | Map-matching accuracy; mode-inference accuracy (labelled trips); travel-time calibration |
-| Status / Tier | Planned / T0 (planned trajectories), T1 (GPS processing, mode inference) |
+| Status / Tier | **Existing**: planned trajectories, on-device GPS stays/moves and mode model (notebook 04). Map matching: not needed for mode-level dose |
 
 ---
 
@@ -1384,7 +1389,7 @@ In many Indian buildings $F_{\text{inf}}$ is close to 1, so "stay indoors" saves
 | Output | Indoor/in-vehicle concentration samples |
 | Connects to | L8 exposure |
 | Evaluation | Ablation A8 (outdoor-only vs indoor+outdoor) against personal-sensor trips; fraction of decisions changed |
-| Status / Tier | Planned / T1 (T0: fixed infiltration factors by type) |
+| Status / Tier | **Existing**: dynamic mass-balance indoor model with prior factors by building type (fitted factors need indoor sensors) |
 
 ---
 
@@ -1450,7 +1455,7 @@ Daily, weekly and monthly exposure from observed trajectories; comparison with t
 | Output | Samples of $E_i(\pi)$, $X_i(\pi)$, per-segment contributions |
 | Connects to | L9 decision, L10 explanation |
 | Evaluation | Against personal-sensor trips (concentration-time); bias, correlation, interval coverage |
-| Status / Tier | Planned / T0 |
+| Status / Tier | **Existing** |
 
 ---
 
@@ -1502,7 +1507,7 @@ The same machinery evaluates the same origin–destination over modes (walk+metr
 | Output | Pareto set of routes with exposure distributions |
 | Connects to | §25 schedule optimizer, §31 risk/multi-objective selection, L10 |
 | Evaluation | Exposure reduction, extra time/distance, constraint violations, robustness under uncertainty; vs shortest-time and lowest-AQI baselines |
-| Status / Tier | Planned / T0 |
+| Status / Tier | **Existing** |
 
 ---
 
@@ -1534,7 +1539,7 @@ Departure times discretized (e.g., 5–10 min steps) within the user's window; f
 | Output | Pareto set over (departure time, route) |
 | Connects to | §25, §31 |
 | Evaluation | Ablation A10 (route-only vs route+time) |
-| Status / Tier | Planned / T0 |
+| Status / Tier | **Existing** |
 
 ---
 
@@ -1592,7 +1597,7 @@ Exercise is where dose rises fastest. Options: different time, different locatio
 | Output | Pareto set of day plans |
 | Connects to | §31 selection, §26 counterfactuals, L10 |
 | Evaluation | Single-trip vs whole-day reduction at equal travel-time budget; constraint satisfaction |
-| Status / Tier | Planned / T1 |
+| Status / Tier | **Existing** |
 
 ---
 
@@ -1621,7 +1626,7 @@ An individual's choices do not change the city's pollution (exogenous field). Th
 
 ## 26.4 Status
 
-Planned / T1.
+**Existing** (`decision/counterfactual.py`, What if tab).
 
 ---
 
@@ -1676,7 +1681,7 @@ Predict → Recommend → User acts → Observe trajectory → Compare predictio
 | Output | Predicted schedules with probabilities; personal weights |
 | Connects to | §28 proactive assistant; L9 weights |
 | Evaluation | Next-day schedule prediction accuracy on held-out weeks; recommendation acceptance; benefit retained vs user-entered schedules (A14) |
-| Status / Tier | Research-only / T2 (T1 demo with synthetic history) |
+| Status / Tier | **Existing, on device** (`web/src/lib/twin.ts`, evaluated in `sora/personal/` on GeoLife and synthetic choices; notebook 10) |
 
 ---
 
@@ -1710,7 +1715,7 @@ Abnormal events (§30) can trigger proactive messages even outside the routine (
 
 ## 28.4 Status
 
-Proactive: Research-only / T2 (T1 demo with a synthetic routine). Reactive: Planned / T0.
+Proactive: **Existing** (saved trip and routine-based suggestions, Web Push, §28.2 rule). Reactive: **Existing**.
 
 ---
 
@@ -1749,7 +1754,7 @@ An LLM may be used **only as an interface**: parsing a free-text schedule into a
 
 ## 29.6 Status
 
-Planned / T0 (templates + segment attribution), T1 (cause/driver attribution, optional NL interface).
+**Existing**: templates, segment attribution, uncertainty sources (Sobol), a rule-based typed-plan parser (`/api/parse`). The optional LLM layer is not built (needs a provider key).
 
 ---
 
@@ -1800,7 +1805,7 @@ Inflate uncertainty; update the source term in assimilation; prefer robust optio
 | Output | Event flags with type, location, probability, attribution |
 | Connects to | L2 QC, L4 assimilation, L6 uncertainty inflation, L9 robustness, L10 alerts |
 | Evaluation | Precision/recall and lead time on a labelled catalogue of past events (Diwali, stubble seasons, dust storms); fault vs event discrimination |
-| Status / Tier | Planned / T1 |
+| Status / Tier | **Existing**: forecast-driven alerts, calendar, innovation episodes and sensor faults, source attribution of each forecast day (`events/`) |
 
 ---
 
@@ -1884,7 +1889,7 @@ If $\mathrm{Conf} < c_{\min}$ (e.g., 0.7) or the reduction interval contains zer
 | Output | Pareto set, recommended plan, confidence metrics |
 | Connects to | L10 |
 | Evaluation | A12: expected-value vs CVaR vs DRO on held-out "reality" (later analysis fields / measurements): mean, P90 exposure, regret; reliability of $\mathrm{Conf}$ |
-| Status / Tier | Planned / T0 (Pareto + paired confidence), T1 (CVaR, chance constraints), T2 (DRO, VOI) |
+| Status / Tier | **Existing**: Pareto front, paired confidence, CVaR, chance constraints, robustness margin, learned personal trade-off. DRO: Future |
 
 ---
 

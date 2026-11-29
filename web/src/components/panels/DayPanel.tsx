@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BUILDINGS, ME, MODES, dayBars, hhmm, type BuildingKey, type DaySeg, type ModeKey } from '../../data/sora';
 import { NEW_STOP, activeField, placeOf, useSora, type DayStop } from '../../state/store';
+import { api } from '../../api/client';
 import { istDay } from '../../lib/time';
 import { planDay0 } from '../../lib/field';
 import { Select } from '../Chrome';
@@ -105,6 +106,7 @@ export function DayPanel() {
             })}
           </ol>
           {dirty && <p className="lede" role="status" style={{ fontSize: 'var(--fs-ui)' }}>Schedule changed. Optimize to update the result.</p>}
+          <TypedDay />
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button className="btn-outline" onClick={addStop} disabled={n >= 10}><Icon name="plus" size={14} />Add a stop</button>
             <button className="btn-primary" onClick={optimize} aria-busy={st.dayBusy}>
@@ -186,6 +188,40 @@ export function DayPanel() {
         </section>
       )}
       <Disclaimer />
+    </div>
+  );
+}
+
+/* "Type your day" (spec §29.5): the backend parser fills the stops; nothing is planned until you press Optimize, and
+   anything it couldn't place is shown, never guessed. Your own names (Home, College) come from the current stops. */
+function TypedDay() {
+  const { st, set, addPlace } = useSora();
+  const [text, setText] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState('');
+  const fill = async () => {
+    if (!text.trim()) return;
+    setBusy(true); setNote('');
+    const known = Object.fromEntries(st.dayStops.filter((s) => s.name && s.place).map((s) => [s.name.toLowerCase(), s.place]));
+    try {
+      const r = await api.parse(st.city, text, known);
+      r.places.forEach(addPlace);
+      if (r.kind === 'day' && r.day.length >= 2) {
+        set({ dayStops: r.day.map((s) => ({ name: s.name, place: s.place, alt: s.alt ?? '', altBld: s.alt_building ?? 'naturally_ventilated', after: s.after ?? '',
+          before: s.before ?? '', dur: s.duration_min ?? 60, bld: s.building, activity: s.activity })) });
+        setNote(r.unresolved.length ? `Couldn't place: ${r.unresolved.join('; ')}. Add those stops by hand.` : `Filled ${r.day.length} stops. Check them, then optimize.`);
+      } else setNote(r.unresolved.length ? `Couldn't place: ${r.unresolved.join('; ')}.` : 'Write at least two stops, e.g. "home till 8:30, college 9 to 5, then home".');
+    } catch { setNote("Couldn't read that right now. Try again, or edit the stops below."); }
+    setBusy(false);
+  };
+  return (
+    <div className="stack g12" style={{ paddingTop: 8 }}>
+      <label className="field"><span className="eyebrow">Or type your day</span>
+        <div className="input-box"><Icon name="message-circle-question" size={15} />
+          <input value={text} maxLength={600} placeholder="home till 8:30, college 9 to 5, gym at 6 for an hour, then home" onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') fill(); }} />
+        </div>
+      </label>
+      <button className="btn-outline" style={{ alignSelf: 'flex-start' }} onClick={fill} disabled={busy || !text.trim()} aria-busy={busy}>{busy ? 'Reading…' : 'Fill the stops'}</button>
+      {note && <p role="status" style={{ margin: 0, fontSize: 'var(--fs-small)', color: 'var(--text-secondary)' }}>{note}</p>}
     </div>
   );
 }
